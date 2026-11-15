@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {pageRoutes,resolveRoute,legacyPages,articlePath} from '../src/routes.js';
+
+test('each website section has its own distinct route',()=>{
+ const expected={'/':'home','/mashaariicda':'projects','/wararka':'news','/nagu-saabsan':'about','/sawirrada':'photos','/ardayda':'graduates','/hawlaha':'activities','/sakada':'zakat','/xiriir':'contact'};
+ assert.equal(new Set(pageRoutes.map(p=>p.path)).size,9);
+ for(const [path,id]of Object.entries(expected)){assert.equal(resolveRoute(path).id,id);assert.ok(resolveRoute(path).description);assert.equal(resolveRoute(path+'/').id,id);}
+});
+
+test('old section bookmarks resolve to their new full pages',()=>{
+ for(const [hash,path]of Object.entries(legacyPages))assert.equal(resolveRoute('/',hash).path,path);
+ assert.equal(resolveRoute('/','#main').id,'home');
+});
+
+test('news stories have shareable routes, and missing stories show a real not-found state',async()=>{
+ const news=JSON.parse(await readFile(new URL('../src/news.json',import.meta.url),'utf8'));
+ for(const article of news){const route=resolveRoute(articlePath(article.id));assert.equal(route.id,'article');assert.equal(route.article.id,article.id);assert.equal(route.label,article.title);}
+ for(const path of ['/unknown','/wararka/unknown','/wararka/%E0%A4%A','/wararka/new-mosque/extra'])assert.equal(resolveRoute(path).id,'not-found');
+});
+
+test('home is an overview rather than the full archive, calculator and cohort lists',async()=>{
+ const source=await readFile(new URL('../src/Home.jsx',import.meta.url),'utf8');
+ assert.doesNotMatch(source,/<(?:Campaigns|Scholarships|Graduates|ActivitySummary|Zakat|About|News)\b/);
+ assert.match(source,/<HeroSlideshow\/>/);assert.match(source,/href="\/mashaariicda"/);assert.match(source,/href="\/ardayda"/);assert.match(source,/href="\/wararka"/);
+});

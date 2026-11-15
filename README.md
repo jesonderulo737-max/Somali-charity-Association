@@ -1,6 +1,6 @@
 # Somali Charity Organization (SCO)
 
-Responsive website using SCO’s logo, navy/blue/orange palette and Arial system typography. Includes a ten-photo hero with synchronized copy, animated photo swaps, decorative motion graphics and ten-second automatic rotation, seven program videos, 28 original school/Eid photos, a source-linked activity summary, photo viewer, program filters, a Zakat estimate, and amount-filled mobile-money donation instructions.
+Somali website with a focused home page and dedicated content pages, using SCO’s logo, navy/blue/orange palette and Arial system typography. Includes a ten-photo hero with synchronized copy, animated photo swaps, decorative motion graphics and ten-second automatic rotation, seven program videos, 28 original school/Eid photos, a source-linked activity summary, photo viewer, program filters, a Zakat estimate, and amount-filled mobile-money donation instructions.
 
 ## Local development
 
@@ -35,6 +35,10 @@ The feature/somali-interface branch contains the localization audit and regressi
 
 ## Updating the news section
 
-News content lives in `src/news.json`. Each item contains a unique `id`, Somali `category`, `title`, `summary`, local `image`, Somali `alt`, `context`, full `body` paragraphs and a `sourceNote`. An optional `link` and `linkLabel` can point to a verified HTTPS source or an existing section such as `#graduates`. Categories appear automatically in the news filters. Copy an existing item to add a story, use confirmed SCO facts and original media, and omit publication dates unless confirmed. Run the build/tests before committing the content update.
+News content lives in `src/news.json`. Each item contains a unique `id`, Somali `category`, `title`, `summary`, local `image`, Somali `alt`, `context`, full `body` paragraphs and a `sourceNote`. An optional `link` and `linkLabel` can point to a verified HTTPS source or an existing page such as `/ardayda`. Categories appear automatically in the news filters. Copy an existing item to add a story, use confirmed SCO facts and original media, and omit publication dates unless confirmed. Run the build/tests before committing the content update.
 
-The website displays news cards and full article dialogs. This is repository-managed content, not a connected staff CMS. A future authenticated editor can use the same fields when SCO chooses a backend. Mission and vision copy in `src/About.jsx` is a new draft grounded in SCO's existing work, for SCO to refine.
+The website displays news cards and full article pages. This is repository-managed content, not a connected staff CMS. A future authenticated editor can use the same fields when SCO chooses a backend. Mission and vision copy in `src/About.jsx` is a new draft grounded in SCO's existing work, for SCO to refine.
+
+## Website pages
+
+The homepage is a short overview. Full projects, news, photos, graduates, mission/vision, activity evidence, Zakat and contact content each have their own URL. Stories use /wararka/:id and support direct loading and browser Back/Forward. See [the page map and verification](docs/site-structure.md). The existing worker serves index.html for app routes; other hosting must provide the same app fallback. Original section bookmarks redirect to the corresponding new paths.
