@@ -20,6 +20,6 @@ test('news articles have real local images, unique identities and safe optional 
 });
 
 test('old project and donation labels do not return to the visible source',async()=>{
- for(const file of ['App.jsx','HeroSlideshow.jsx','Campaigns.jsx','Donations.jsx','About.jsx','News.jsx','SiteNavigation.jsx','hero-content.js','localization.js'])assert.doesNotMatch(await readFile(new URL('../src/'+file,import.meta.url),'utf8'),/Barnaamijyada|barnaamijyada|Deeq bixi|deeq bixi/);
- const app=await readFile(new URL('../src/App.jsx',import.meta.url),'utf8');assert.match(app,/<About page\/>/);assert.match(app,/<News page\/>/);assert.match(app,/Sadaqa bixi/);
+ for(const file of ['App.jsx','HeroSlideshow.jsx','Campaigns.jsx','Donations.jsx','About.jsx','News.jsx','SiteNavigation.jsx','SiteHeader.jsx','hero-content.js','localization.js'])assert.doesNotMatch(await readFile(new URL('../src/'+file,import.meta.url),'utf8'),/Barnaamijyada|barnaamijyada|Deeq bixi|deeq bixi/);
+ const app=await readFile(new URL('../src/App.jsx',import.meta.url),'utf8');assert.match(app,/<About page\/>/);assert.match(app,/<News page\/>/);assert.match(await readFile(new URL('../src/SiteHeader.jsx',import.meta.url),'utf8'),/Sadaqa bixi/);
 });

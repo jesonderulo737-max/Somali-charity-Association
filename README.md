@@ -42,3 +42,6 @@ The website displays news cards and full article pages. This is repository-manag
 ## Website pages
 
 The homepage is a short overview. Full projects, news, photos, graduates, mission/vision, activity evidence, Zakat and contact content each have their own URL. Stories use /wararka/:id and support direct loading and browser Back/Forward. See [the page map and verification](docs/site-structure.md). The existing worker serves index.html for app routes; other hosting must provide the same app fallback. Original section bookmarks redirect to the corresponding new paths.
+
+### Navigation and appearance
+Desktop navigation remains visible; mobile uses an icon-labelled menu. The shared header hides during scrolling and returns after 350ms idle, with focus/open-menu safeguards. The sun/moon control switches light/dark mode, persists locally, and initially follows system appearance. Theme tokens cover content, fields, menus and dialogs. The root URL opens Home; page links, refresh and browser history keep their normal route behavior.

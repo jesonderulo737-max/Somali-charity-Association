@@ -2,7 +2,7 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {Campaigns,VideoDialog} from './Campaigns.jsx';
 import {About} from './About.jsx';
 import {News,NewsArticle} from './News.jsx';
-import {SiteNavigation} from './SiteNavigation.jsx';
+import {SiteHeader} from './SiteHeader.jsx';
 import {SiteFooter} from './SiteFooter.jsx';
 import {Home} from './Home.jsx';
 import {Zakat} from './Zakat.jsx';
@@ -32,7 +32,7 @@ function PageContent({route,onWatch,onSupport}){
 }
 export function App(){
  const [screen,setScreen]=useState(()=>({route:resolveRoute(window.location.pathname,window.location.hash),key:0}));
- const [menu,setMenu]=useState(false),[cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
+ const [cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
  const scrollTarget=useRef(window.history.state?.scoScrollY??0);
  const route=screen.route;
  useEffect(()=>{
@@ -56,7 +56,7 @@ export function App(){
   return()=>{window.removeEventListener('popstate',pop);document.removeEventListener('click',follow);window.history.scrollRestoration=oldRestoration;};
  },[]);
  useLayoutEffect(()=>{
-  setMenu(false);setDonation(false);setVideo(null);
+  setDonation(false);setVideo(null);
   document.title=(route.id==='home'?'SCO — Ururka Samafalka Soomaaliyeed':route.label+' — SCO');
   document.querySelector('meta[name="description"]')?.setAttribute('content',route.description??route.label);
   const target=route.id==='home'?document.querySelector('main'):document.querySelector('main h1');target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true});window.scrollTo({top:scrollTarget.current,left:0,behavior:'instant'});
@@ -64,5 +64,5 @@ export function App(){
  function changeCause(name){setCause(name);const program=selectedProgram(name);setAmount(program.minimumUSD===null?'':String(program.minimumUSD));}
  function supportProgram(category){changeCause(campaignProgram(category));setDonation(true);}
  const giving=<section className="giving giving-direct" id="giving" aria-label="Dooro deeqdaada"><div><h2>Taageer mashruuc</h2><p>Dooro mashruuc si aad u aragto hababka deeq-bixinta.</p></div><label className="sr-only" htmlFor="cause">Dooro mashruuc aad taageerayso</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>Dooro mashruuc</option>{causes.map(c=><option key={c} value={c}>{programLabel(c)}{selectedProgram(c).minimumUSD===null?' — xaqiiji cadadka':' — laga bilaabo $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>Hadda sadaqa bixi →</button></section>;
- return <><a className="skip" href="#main">U gudub nuxurka</a><header><a className="brand" href="/" aria-label="Bogga hore ee SCO"><img src="/sco-logo.jpeg" alt="Astaanta SCO"/><span>SCO<small>Ururka Samafalka Soomaaliyeed</small></span></a><button className="menu" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>Liiska</button><SiteNavigation open={menu} currentPath={route.path} onNavigate={()=>setMenu(false)}/><button className="primary header-donate" onClick={()=>setDonation(true)}>Sadaqa bixi</button></header><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
+ return <><a className="skip" href="#main">U gudub nuxurka</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
 }
