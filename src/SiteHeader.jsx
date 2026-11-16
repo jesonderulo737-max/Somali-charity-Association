@@ -16,7 +16,7 @@ export function SiteHeader({currentPath,onDonate}){
    window.clearTimeout(timer);
    const engaged=open||header.current?.querySelector(':focus-visible,details[open]')||document.querySelector('dialog[open]');
    setHidden(window.scrollY>90&&!engaged);
-   timer=window.setTimeout(()=>setHidden(false),350);
+   timer=window.setTimeout(()=>setHidden(false),1500);
   }
   function focus(){setHidden(false);}
   window.addEventListener('scroll',scroll,{passive:true});
