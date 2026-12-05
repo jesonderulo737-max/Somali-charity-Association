@@ -292,3 +292,5 @@ dialog {
   .activity-table th, .activity-table td { font-size: 14px; }
   .activity-table summary { min-height: 36px; line-height: 36px; }
 }
+
+@media (max-width: 390px) { .page-content h1 { overflow-wrap: anywhere; } }
