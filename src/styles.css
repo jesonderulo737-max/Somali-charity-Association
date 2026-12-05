@@ -184,3 +184,22 @@ input,select,textarea{color:var(--ink);background:var(--surface);border-color:va
   .site-header .menu span { display: none; }
   .header-actions { gap: 4px; }
 }
+
+.zakat-language { display: block; margin-bottom: 14px; }
+.zakat-guide {
+  padding: 18px 20px;
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.zakat-guide h2 { font-size: 21px; }
+.zakat-guide h3 { font-size: 16px; }
+.zakat .zakat-guide p { margin: 8px 0 14px; max-width: none; }
+.zakat .zakat-example { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 0; color: var(--ink); }
+.zakat-source { display: inline-block; margin-top: 12px; }
+.zakat-field { margin-bottom: 20px; }
+.zakat-field label { margin-bottom: 4px; font-size: 14px; }
+.zakat .zakat-field p, .zakat .zakat-result-note { margin: 0; font-size: 13px; }
+.zakat .zakat-result-note p { margin: 0 0 4px; font-size: inherit; }
+.zakat .estimate { margin-bottom: 0; padding-bottom: 8px; }

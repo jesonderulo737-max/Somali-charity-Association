@@ -29,7 +29,7 @@ export function Sponsorship() {
               <article key={name}>
                 <h2>{name}</h2>
                 <p className="sponsorship-price"><strong>${amount}</strong><span> / bishii</span></p>
-                <ul>{services.map(service => <li key={service}>{service}</li>)}</ul>
+                <ul>{services.map(service => <li key={service}>{service === "Jiif" ? <span translate="no" className="notranslate">Jiif / <span lang="en">Sleep</span></span> : service}</li>)}</ul>
                 <a
                   className="text-button"
                   href={whatsappLink('Salaan SCO, waxaan rabaa faahfaahin ku saabsan ' + name + ' ($' + amount + ' bishii).')}
