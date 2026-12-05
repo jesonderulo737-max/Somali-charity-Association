@@ -1,9 +1,12 @@
+import {orphanageSlides} from './orphanage-content.js';
+
 export const SLIDE_INTERVAL_MS=10000;
 
 export const slides=[
  {id:'happy-children',image:'/slides/happy-children.jpg',label:'Carruurta iyo bulshada',title:'Carruur faraxsan\nSoomaaliya faraxsan',description:'Waxaan carruurta ku taageernaa waxbarasho, daryeel iyo deeqaha bulshada.',figure:'148,000+',unit:'qof oo la taageeray',scope:'Mashaariicda waxbarashada iyo Ciidda',alt:'Xubin ka tirsan SCO oo carruur faraxsan la taagan.'},
  {id:'eid',image:'/slides/eid-support.jpg',label:'Taageerada Ciidda',title:'Waxaan carruurta la wadaagnaa farxadda Ciidda.',description:'Waxaan carruurta siinnaa lacag ay ku iibsadaan dharka iyo kabaha Ciidda.',figure:'148,000+',unit:'qof oo la taageeray',scope:'Mashaariicda waxbarashada iyo Ciidda',alt:'Carruur sita baqshado ay ku jirto deeqda Ciidda.'},
  {id:'education',image:'/slides/graduates.jpg',label:'Waxbarashada',title:'Ardaydeennii qalinjabisay 2026.',description:'Deeqihiinnu waxay ardayda ka caawiyaan inay waxbarashada sii wataan oo qalinjabiyaan.',figure:'148,000+',unit:'qof oo la taageeray',scope:'Mashaariicda waxbarashada iyo Ciidda',alt:'Arday ka qaybgalaya xaflad qalinjabin oo ay SCO qabatay.'},
+ ...orphanageSlides,
  {id:'food-packages',image:'/slides/food-packages.jpg',label:'Mashruuca quudinta',title:'Taageerada cuntada ee qoysaska.',description:'Deeqihiinnu waxay qoysaska baahan gaarsiiyaan raashin.',figure:'544,000+',unit:'qoys oo cunto helay',scope:'Mashruuceenna quudinta',alt:'Baakado raashin ah oo loo diyaariyey qaybinta.'},
  {id:'food-distribution',image:'/slides/food-distribution.jpg',label:'Mashruuca quudinta',title:'Gaarsiinta raashinka qoysaska.',description:'Waxaan raashin u qaybinnaa qoysaska annagoo kaashanayna deeq-bixiyeyaasha.',figure:'544,000+',unit:'qoys oo cunto helay',scope:'Mashruuceenna quudinta',alt:'Qoysas ag fadhiya raashinkii loo qaybiyey.'},
  {id:'mosque-exterior',image:'/slides/mosque-exterior.jpg',label:'Sadaqo jaariya',title:'Masjidka cusub.',description:'Masjid lagu dhisay caawimaaddaada iyo sadaqada aad bixisay.',detail:'Goob lagu tukado salaadda',scope:'Sadaqo jaariya oo bulshada u adeegta',alt:'Bannaanka masaajid caddaan iyo buluug ah oo minaarad leh.'},

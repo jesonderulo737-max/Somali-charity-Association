@@ -1,5 +1,6 @@
 import React from 'react';
 import {whatsappLink} from './donations.js';
+import {orphanageName, orphanageSlides} from './orphanage-content.js';
 
 const packages = [
   {
@@ -68,6 +69,31 @@ export function Sponsorship() {
           <a className="text-button" href="/sawirrada">Eeg sawirrada SCO →</a>
         </div>
       </div>
+      <section className="orphanage-evidence" aria-labelledby="orphanage-evidence-title">
+        <h2 id="orphanage-evidence-title">{orphanageName}</h2>
+        <p>Daawo muuqaalka dhismaha xarunta ama fur sawirrada hoyga iyo goobaha waxbarashada.</p>
+        <video
+          controls
+          playsInline
+          preload="none"
+          poster={orphanageSlides[0].image}
+          aria-label="Fiidiyowga xarunta daryeelka agoonta"
+        >
+          <source src="/videos/orphanage-centre.mp4" type="video/mp4" />
+          <a href="/videos/orphanage-centre.mp4">Fur fiidiyowga xarunta</a>
+        </video>
+        <details className="orphanage-gallery">
+          <summary>Eeg {orphanageSlides.length} sawir oo xarunta ah</summary>
+          <div className="orphanage-gallery-grid">
+            {orphanageSlides.map(({id, image, alt, title}) => (
+              <figure key={id}>
+                <img src={image} alt={alt} loading="lazy" />
+                <figcaption>{title}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </details>
+      </section>
     </section>
   );
 }
