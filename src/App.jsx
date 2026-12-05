@@ -10,6 +10,7 @@ import {Graduates} from './Graduates.jsx';
 import {Scholarships} from './Scholarships.jsx';
 import {ActivitySummary} from './ActivitySummary.jsx';
 import {Contact} from './SocialStories.jsx';
+import {Sponsorship} from './Sponsorship.jsx';
 import {DonationDialog} from './Donations.jsx';
 import {givingPrograms,selectedProgram,amountText,programLabel} from './donations.js';
 import {campaignProgram} from './localization.js';
@@ -26,6 +27,7 @@ function PageContent({route,onWatch,onSupport}){
   case 'graduates':return <Graduates page/>;
   case 'activities':return <ActivitySummary page/>;
   case 'zakat':return <Zakat/>;
+  case 'sponsorship':return <Sponsorship/>;
   case 'contact':return <Contact page/>;
   default:return <section className="section not-found"><span className="eyebrow">404</span><h1>Boggan lama helin.</h1><p>Bogga aad raadineyso ma jiro ama cinwaankiisa ayaa is beddelay.</p><a className="primary" href="/">Ku noqo bogga hore</a></section>;
  }

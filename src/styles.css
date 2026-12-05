@@ -101,3 +101,86 @@ input,select,textarea{color:var(--ink);background:var(--surface);border-color:va
 .give-button{background:#fff;color:#126eae}.giving select{background:#fff;color:#092448}
 
 .header-donate{color:#08264c}.school-photo>span{color:var(--ink)}
+
+.header-sponsorship {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--link);
+  background: var(--surface-soft);
+  font-size: 12px;
+  font-weight: 700;
+}
+.header-sponsorship[aria-current="page"] { border-color: var(--link); }
+.header-sponsorship svg { width: 25px; height: 25px; }
+.sponsorship { background: var(--surface-soft); }
+.sponsorship-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1250px;
+  margin: 0 auto;
+}
+.sponsorship-organization { color: var(--link); font-weight: 700; margin-bottom: 0; }
+.sponsorship-organization + p { margin-top: 6px; }
+.sponsorship-packages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.sponsorship-packages article,
+.sponsorship-accounts,
+.sponsorship-photos figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.sponsorship-packages article {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 2.3vw, 26px);
+  border-top: 3px solid var(--link);
+}
+.sponsorship h2 { font-size: 20px; letter-spacing: -0.02em; }
+.sponsorship-price { color: var(--ink); margin: 10px 0 0; }
+.sponsorship-price strong { font-size: 38px; font-variant-numeric: tabular-nums; }
+.sponsorship-packages ul { margin: 4px 0 18px; padding-left: 20px; color: var(--muted); line-height: 1.65; }
+.sponsorship-packages .text-button { margin-top: auto; }
+.sponsorship-accounts { padding: 20px; }
+.sponsorship-accounts dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+}
+.sponsorship-accounts dl > div { padding: 14px; background: var(--surface-soft); border-radius: 8px; }
+.sponsorship-accounts dt { color: var(--muted); font-size: 14px; font-weight: 700; }
+.sponsorship-accounts dd { display: grid; gap: 4px; margin: 5px 0 0; }
+.sponsorship-accounts dd strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.sponsorship-accounts dd span { font-size: 14px; }
+.sponsorship-photos { display: grid; align-content: start; gap: 14px; }
+.sponsorship-photos figure { margin: 0; overflow: hidden; }
+.sponsorship-photos img { display: block; width: 100%; height: auto; }
+.sponsorship-photos figcaption { padding: 10px 14px; color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) {
+  .header-sponsorship { padding: 8px; }
+  .header-sponsorship span { display: none; }
+  .sponsorship-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .sponsorship-packages, .sponsorship-accounts dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 390px) {
+  .site-header { padding-inline: 8px; gap: 6px; }
+  .site-header .brand img { width: 28px; height: 28px; }
+  .site-header .brand span { font-size: 20px; }
+  .site-header .menu span { display: none; }
+  .header-actions { gap: 4px; }
+}

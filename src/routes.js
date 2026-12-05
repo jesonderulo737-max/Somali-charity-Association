@@ -8,6 +8,7 @@ export const pageRoutes=[
  {id:'graduates',path:'/ardayda',label:'Ardayda qalinjabisay',description:'Dufcadaha 2025 iyo 2026 ee ardayda qalinjabisay.'},
  {id:'activities',path:'/hawlaha',label:'Hawlaha',description:'Waxqabadka SCO iyo ilaha warbixinnada.'},
  {id:'zakat',path:'/sakada',label:'Sakada',description:'Qiyaas sakada adigoo gelinaya hantida, deynta iyo nisaabka.'},
+ {id:'sponsorship',path:'/kafaala-qaadka',label:'Kafaala-qaadka agoonta',description:'Kafaala-qaadka guud iyo waxbarashada ee Xarumaha Daryeelka Agoonta ee SCO.'},
  {id:'contact',path:'/xiriir',label:'Nala soo xiriir',description:'Xiriirka, cinwaanka iyo goobaha ay SCO ka hawlgasho.'}
 ];
 export const legacyPages={'#home':'/','#programs':'/mashaariicda','#news':'/wararka','#about':'/nagu-saabsan','#scholarships':'/sawirrada','#graduates':'/ardayda','#activities':'/hawlaha','#zakat':'/sakada','#contact':'/xiriir'};
