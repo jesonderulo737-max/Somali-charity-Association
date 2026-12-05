@@ -203,3 +203,92 @@ input,select,textarea{color:var(--ink);background:var(--surface);border-color:va
 .zakat .zakat-field p, .zakat .zakat-result-note { margin: 0; font-size: 13px; }
 .zakat .zakat-result-note p { margin: 0 0 4px; font-size: inherit; }
 .zakat .estimate { margin-bottom: 0; padding-bottom: 8px; }
+
+/* Safe areas and touch controls for phones and tablets. */
+body {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+.site-header {
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+.site-footer {
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+}
+dialog {
+  max-width: calc(100% - 24px);
+  max-height: calc(100dvh - max(24px, env(safe-area-inset-top, 0px)) - max(24px, env(safe-area-inset-bottom, 0px)));
+  overscroll-behavior: contain;
+}
+@media (pointer: coarse) {
+  input:not([type="checkbox"]), select, textarea,
+  .giving-direct select, .donation-dialog select, .donation-dialog input:not([type="checkbox"]) {
+    font-size: 16px;
+  }
+  .filters button, .payment-methods button, .cohort-filters button {
+    min-height: 44px;
+  }
+  .close { min-height: 44px; min-width: 44px; }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .hero.hero-slideshow {
+    height: auto;
+    min-height: 460px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+  .hero-slideshow .hero-copy { padding: 32px 18px 32px 5vw; }
+  .hero-slideshow h1 { font-size: clamp(30px, 4vw, 42px); }
+  .giving-direct {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 16px;
+  }
+  .giving-direct > div { grid-column: 1 / -1; }
+  .giving-direct select { width: 100%; min-width: 0; }
+  .giving-direct .give-button { min-height: 48px; }
+  .site-header nav { gap: clamp(12px, 2.1vw, 26px); }
+}
+@media (max-width: 760px) {
+  .site-header nav.open {
+    max-height: calc(100dvh - 68px - env(safe-area-inset-top, 0px));
+    padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+  }
+  .giving-direct .give-button { min-height: 48px; }
+  .activity-table table { min-width: 0; table-layout: fixed; }
+  .activity-table th, .activity-table td { overflow-wrap: anywhere; }
+}
+@media (min-width: 391px) and (max-width: 430px) {
+  .site-header .menu span { display: none; }
+}
+
+@media (max-width: 350px) {
+  .site-header .brand > span { display: none; }
+  .site-header .brand { min-width: 44px; min-height: 44px; }
+  .site-header .brand img { width: 34px; height: 34px; }
+}
+@media (max-width: 820px) {
+  .activity-table table { min-width: 0; }
+}
+@media (max-width: 620px) {
+  .activity-table table, .activity-table tbody, .activity-table caption { display: block; }
+  .activity-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .activity-table tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .activity-table th:first-child, .activity-table td:nth-child(2) { width: auto; }
+  .activity-table th, .activity-table td { padding: 0; border: 0; }
+  .activity-table th, .activity-table td { font-size: 14px; }
+  .activity-table summary { min-height: 36px; line-height: 36px; }
+}
