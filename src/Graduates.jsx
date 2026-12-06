@@ -1,17 +1,14 @@
-import React,{useState} from 'react';
+import React from 'react';
 import {useLanguage} from './Language.jsx';
-import cohorts from './graduate-cohorts.json';
-
+// Aggregate-only public outcomes. Individual names are intentionally not imported into the frontend.
+const cohorts=[{year:2025,count:20,label:'Dufcadda 1aad'},{year:2026,count:20,label:'Dufcadda 2aad'}];
 export function Graduates({page=false}){
  const {t}=useLanguage();
-
- const Heading=page?'h1':'h2',CohortHeading=page?'h2':'h3';
- const [year,setYear]=useState('2025');
- const cohort=cohorts.find(c=>c.id===year);
+ const Heading=page?'h1':'h2';
  return <section className="section graduates" id="graduates" aria-labelledby="graduates-title">
-  <div className="section-heading"><div><span className="eyebrow">{t("WAXBARASHADA")}</span><Heading id="graduates-title">{t("Ardayda qalinjabisay")}</Heading></div><p>{t("Labada dufcadood waxaa ka qalin-jabiyey 40 arday.")}</p></div>
-  <p className="graduate-intro">{t("Deeqaha aad bixiseen ayaa ardayda ka caawiyey inay waxbarashadooda dhammaystaan.")}</p>
-  <div className="cohort-filters" aria-label={t("Dooro sannadkii ay ardaydu qalin-jabiyeen")}>{cohorts.map(c=><button key={c.id} className={year===c.id?'selected':''} aria-pressed={year===c.id} aria-controls="cohort-students" onClick={()=>setYear(c.id)}><span>{t(c.label)}</span><strong>{c.year}</strong><small>{c.students.length} {t("arday oo qalinjabisay")}</small></button>)}</div>
-  <div className="cohort-panel" id="cohort-students"><div className="cohort-heading"><div><span className="eyebrow">{t(cohort.label)} · {cohort.year}</span><CohortHeading>{t(cohort.heading)}</CohortHeading></div><span className="cohort-count">{cohort.students.length} {t("arday oo qalinjabisay")}</span></div><ol className="graduate-list" aria-label={cohort.year+' '+t('ardayda qalinjabisay')}>{cohort.students.map(name=><li key={name} lang="so" translate="no">{name}</li>)}</ol></div>
+  <div className="section-heading"><div><span className="eyebrow">{t("WAXBARASHADA")}</span><Heading id="graduates-title">{t("Natiijooyinka waxbarashada")}</Heading></div><p>{t("Labada dufcadood waxaa ka qalin-jabiyey 40 arday.")}</p></div>
+  <div className="graduate-feature"><img src="/slides/graduates.jpg" alt={t("Xafladda qalinjabinta ardayda SCO")} loading="lazy"/><div><span className="eyebrow">{t("Xogta guud ee waxbarashada")}</span><strong>40</strong><h2>{t("arday oo qalin-jabisay")}</h2><p>{t("Deeqaha aad bixiseen ayaa ardayda ka caawiyey inay waxbarashadooda dhammaystaan.")}</p><a className="primary" href="/kafaala-qaadka">{t("Kafaala-qaadka agoonta")}</a></div></div>
+  <div className="graduate-cohorts">{cohorts.map(c=><article key={c.year}><span className="eyebrow">{t(c.label)}</span><h2>{c.year}</h2><strong>{c.count}</strong><p>{t("arday oo qalin-jabisay")}</p></article>)}</div>
+  <p className="source-footnote">{t("Magacyada ardayda halkan laguma soo bandhigo si loo ilaaliyo asturnaantooda.")}</p>
  </section>;
 }

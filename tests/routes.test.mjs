@@ -23,5 +23,5 @@ test('news stories have shareable routes, and missing stories show a real not-fo
 test('home is an overview rather than the full archive, calculator and cohort lists',async()=>{
  const source=await readFile(new URL('../src/Home.jsx',import.meta.url),'utf8');
  assert.doesNotMatch(source,/<(?:Campaigns|Scholarships|Graduates|ActivitySummary|Zakat|About|News)\b/);
- assert.match(source,/<HeroSlideshow\/>/);assert.match(source,/href="\/mashaariicda"/);assert.match(source,/href="\/ardayda"/);assert.match(source,/href="\/wararka"/);
+ assert.match(source,/<HeroSlideshow\b/);assert.match(source,/href="\/mashaariicda"/);assert.match(source,/href="\/ardayda"/);assert.match(source,/href="\/wararka"/);
 });

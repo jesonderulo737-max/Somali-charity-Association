@@ -148,7 +148,7 @@ export function ServiceAreas() {
         </div>
         <figcaption className="service-credits">
           <details>
-            <summary>{t('Xogta khariidadda')}</summary>
+            <summary>{t('Khariidadda iyo ilaha')}</summary>
             <div className="service-credit-sources">
               <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a>{' · '}
               <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>{' · '}

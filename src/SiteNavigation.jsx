@@ -1,12 +1,33 @@
 import React,{useEffect,useRef} from 'react';
 import {useLanguage} from './Language.jsx';
-export const primaryLinks=[['Bogga hore','/'],['Mashaariicda','/mashaariicda'],['Wararka','/wararka'],['Nagu saabsan','/nagu-saabsan'],['Sawirrada','/sawirrada'],['Ardayda qalinjabisay','/ardayda']];
+export const primaryLinks=[['Bogga hore','/'],['Wararka','/wararka']];
 export const moreLinks=[['Hawlaha','/hawlaha'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']];
+const groups=[
+ ['Annaga nagu saabsan',[['Nagu saabsan','/nagu-saabsan'],['Nala soo xiriir','/xiriir']]],
+ ['Waxqabadkeenna',[['Mashaariicda','/mashaariicda'],['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sawirrada','/sawirrada']]],
+ ['Saameynteenna',[['Hawlaha','/hawlaha'],['Ardayda qalinjabisay','/ardayda'],['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
+ ['Ka qayb qaado',[['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']]]
+];
 export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
  const {t}=useLanguage();
-
- const more=useRef(null);
- useEffect(()=>{function close(event){if(event.type==='keydown'&&event.key==='Escape'){if(more.current?.open){more.current.open=false;more.current.querySelector('summary').focus();}}else if(event.type==='pointerdown'&&!more.current?.contains(event.target)){if(more.current)more.current.open=false;}}document.addEventListener('pointerdown',close);document.addEventListener('keydown',close);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close);};},[]);
- function navigate(){if(more.current)more.current.open=false;onNavigate();}
- return <nav id="main-nav" className={open?'open':''} aria-label={t("Liiska bogagga SCO")}>{primaryLinks.map(([name,href])=><a key={href} href={href} aria-current={currentPath===href?'page':undefined} onClick={navigate}>{t(name)}</a>)}<details className="nav-more" ref={more}><summary>{t("Wax dheeraad ah")}<svg className="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></summary><div>{moreLinks.map(([name,href])=><a key={href} href={href} aria-current={currentPath===href?'page':undefined} onClick={navigate}>{t(name)}</a>)}</div></details><div className="menu-theme">{mobileTools}</div></nav>;
+ const nav=useRef(null);
+ const closeAll=()=>nav.current?.querySelectorAll('details[open]').forEach(d=>{d.open=false;});
+ useEffect(()=>{
+  function close(event){
+   if(event.type==='keydown'&&event.key==='Escape'){const d=nav.current?.querySelector('details[open]');if(d){d.open=false;d.querySelector('summary').focus();}}
+   else if(event.type==='pointerdown'&&!nav.current?.contains(event.target))closeAll();
+  }
+  document.addEventListener('pointerdown',close);document.addEventListener('keydown',close);
+  return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',close);};
+ },[]);
+ function navigate(){closeAll();onNavigate();}
+ return <nav ref={nav} id="main-nav" className={open?'open':''} aria-label={t("Liiska bogagga SCO")}>
+  <a href="/" aria-current={currentPath==='/'?'page':undefined} onClick={navigate}>{t("Bogga hore")}</a>
+  {groups.map(([name,links])=><details key={name} className="nav-more" onToggle={e=>{if(e.currentTarget.open)nav.current?.querySelectorAll('details[open]').forEach(d=>{if(d!==e.currentTarget)d.open=false;});}}>
+   <summary>{t(name)}<svg className="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></summary>
+   <div>{links.map(([label,href])=><a key={href} href={href} aria-current={currentPath===href?'page':undefined} onClick={navigate}>{t(label)}</a>)}</div>
+  </details>)}
+  <a href="/wararka" aria-current={currentPath==='/wararka'?'page':undefined} onClick={navigate}>{t("Wararka")}</a>
+  <div className="menu-theme">{mobileTools}</div>
+ </nav>;
 }

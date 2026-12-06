@@ -2,12 +2,9 @@ import React,{useEffect,useState} from 'react';
 import {useLanguage} from './Language.jsx';
 import {slides,SLIDE_INTERVAL_MS} from './hero-content.js';
 
-
-
-export function HeroSlideshow(){
+export function HeroSlideshow({onDonate}){
  const {t}=useLanguage();
-
- const [index,setIndex]=useState(0);
+ const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),[engaged,setEngaged]=useState(false);
  const [reducedMotion,setReducedMotion]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  const [visible,setVisible]=useState(()=>!document.hidden);
  useEffect(()=>{
@@ -17,11 +14,27 @@ export function HeroSlideshow(){
   media.addEventListener('change',motionChanged);document.addEventListener('visibilitychange',visibilityChanged);
   return ()=>{media.removeEventListener('change',motionChanged);document.removeEventListener('visibilitychange',visibilityChanged);};
  },[]);
- useEffect(()=>{if(reducedMotion||!visible)return;const timer=setInterval(()=>setIndex(i=>(i+1)%slides.length),SLIDE_INTERVAL_MS);return ()=>clearInterval(timer);},[reducedMotion,visible]);
+ useEffect(()=>{if(reducedMotion||!visible)return;if(paused||engaged)return;const timer=setInterval(()=>setIndex(i=>(i+1)%slides.length),SLIDE_INTERVAL_MS);return ()=>clearInterval(timer);},[reducedMotion,visible,paused,engaged,index]);
  const current=slides[index];
- return <section className="hero hero-slideshow" id="home" aria-label={t("Mashaariicda SCO")} aria-roledescription={t("sawirro is beddelaya")}>
-  <div className="hero-motion" aria-hidden="true"><span className="hero-glow hero-glow-blue"/><span className="hero-glow hero-glow-orange"/><svg viewBox="0 0 800 500" focusable="false"><ellipse className="hero-orbit" cx="420" cy="250" rx="310" ry="170"/><ellipse className="hero-orbit hero-orbit-second" cx="420" cy="250" rx="255" ry="210"/><circle cx="730" cy="250" r="5"/></svg></div>
-  <div className="hero-copy"><div className="hero-slide-copy" key={current.id} aria-live="off"><span className="eyebrow orange">{t(current.label)}</span><h1>{t(current.title)}</h1><p>{t(current.description)}</p><div className={'hero-reach'+(current.figure?'':' hero-detail')}><strong>{t(current.figure??current.detail)}</strong>{current.unit&&<span>{t(current.unit)}</span>}<small>{t(current.scope)}</small></div><span className="hero-cycle-line" aria-hidden="true"/></div><div className="hero-actions">{current.id.startsWith("orphanage-") ? <a className="primary" href="/kafaala-qaadka">{t("Taageer xarunta agoonta →")}</a> : <a className="primary" href="/mashaariicda">{t("Eeg mashaariicdeenna →")}</a>}</div></div>
-  <div className="hero-visual"><div className="hero-slides" aria-live="off">{slides.map((slide,i)=><img key={slide.id} src={slide.image} alt={t(slide.alt)} aria-hidden={i!==index} className={i===index?'active':''} fetchPriority={i===0?'high':'auto'}/>)}</div></div>
+ const move=delta=>{setPaused(true);setIndex(i=>(i+delta+slides.length)%slides.length);};
+ return <section className="sco-hero" id="home" aria-label={t("Mashaariicda SCO")}>
+  <div className="sco-hero-copy">
+   <span className="eyebrow">SOMALI CHARITY ORGANIZATION</span>
+   <h1>{t("Taageer bulshooyinka Soomaaliyeed.")}</h1>
+   <p>{t("Biyo nadiif ah, raashin, waxbarasho iyo daryeelka agoonta — sadaqadaadu waxay naga caawisaa inaan taageerno qoysaska Soomaaliyeed.")}</p>
+   <div className="sco-hero-actions"><button type="button" className="primary" onClick={onDonate}>{t("Sadaqa bixi")}</button><a className="sco-hero-secondary" href="/mashaariicda">{t("Eeg mashaariicdeenna →")}</a></div>
+  </div>
+  <div className="sco-hero-media" onMouseEnter={()=>setEngaged(true)} onMouseLeave={()=>setEngaged(false)} onFocusCapture={()=>setEngaged(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setEngaged(false);}}>
+   <div className="sco-hero-image"><img key={current.id} src={current.image} alt={t(current.alt)} fetchPriority={index===0?'high':'auto'}/></div>
+   <div className="sco-hero-caption">
+    <div aria-live={paused?'polite':'off'}><span className="eyebrow">{t(current.label)}</span><strong>{t(current.title)}</strong></div>
+    <div className="sco-slide-controls">
+     <button type="button" aria-label={t("Sawirka hore")} onClick={()=>move(-1)}>‹</button>
+     <span aria-label={t("Sawirka")+' '+(index+1)+' / '+slides.length}>{index+1}/{slides.length}</span>
+     <button type="button" aria-label={t("Sawirka xiga")} onClick={()=>move(1)}>›</button>
+     {!reducedMotion&&<button type="button" aria-label={t(paused?"Sii wad sawirrada":"Jooji sawirrada")} onClick={()=>setPaused(v=>!v)}>{paused?'▶':'Ⅱ'}</button>}
+    </div>
+   </div>
+  </div>
  </section>;
 }
