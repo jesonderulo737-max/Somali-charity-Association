@@ -3,6 +3,7 @@ import {useLanguage} from './Language.jsx';
 import {HeroSlideshow} from './HeroSlideshow.jsx';
 import news from './news.json';
 import {articlePath} from './routes.js';
+import {SupporterSignup} from './SupporterSignup.jsx';
 
 const causes=[
  {image:'/campaigns/water-project.jpg',title:'Biyo nadiif ah',description:'Taageer gurmadka biyaha iyo helitaanka biyo nadiif ah.',href:'/mashaariicda'},
@@ -32,6 +33,7 @@ export function Home({giving,onDonate}){
   </section>
   <section className="section home-engagement" aria-labelledby="home-engagement-title"><div className="section-heading"><h2 id="home-engagement-title">{t('Baro waxqabadkeenna iyo sida aad uga qayb qaadan karto')}</h2></div><ul>{waysToEngage.map(([href,title,description,action])=><li key={href}><h3>{t(title)}</h3><p>{t(description)}</p><a className="text-button" href={href}>{t(action)}</a></li>)}</ul></section>
   <section className="section home-news" aria-labelledby="home-news-title"><div className="section-heading"><div><span className="eyebrow">{t("LA SOCO SCO")}</span><h2 id="home-news-title">{t("Wararka iyo sheekooyinka")}</h2></div><a className="text-button" href="/wararka">{t("Dhammaan wararka →")}</a></div><div className="news-grid">{news.slice(0,3).map(item=><article key={item.id}><a className="news-image" href={articlePath(item.id)}><img src={item.image} alt={t(item.alt)} loading="lazy"/></a><div className="news-card-copy"><span className="eyebrow">{t(item.category)}</span><h3><a href={articlePath(item.id)}>{t(item.title)}</a></h3><p>{t(item.summary)}</p><a className="text-button" href={articlePath(item.id)}>{t("Akhri warkan →")}</a></div></article>)}</div></section>
+  <SupporterSignup/>
   <section className="section sco-final-cta"><div><h2>{t("Taageer hadafkeenna")}</h2><p>{t("Nala soo xiriir si aad uga qayb qaadato.")}</p></div><div className="sco-hero-actions"><button className="primary" onClick={onDonate}>{t("Sadaqa bixi")}</button><a href="/xiriir" className="text-button">{t("Nala soo xiriir")}</a></div></section>
  </>;
 }
