@@ -1,5 +1,12 @@
 // English display copy. Somali source text stays in the relevant components and content files.
 export const english = {
+  "Baro waxqabadkeenna iyo sida aad uga qayb qaadan karto": "See our work and get involved",
+  "Eeg fursadaha aad ku taageeri karto waxbarashada iyo daryeelka carruurta.": "Explore ways to support children’s education and care.",
+  "Eeg fursadaha kafaala-qaadka →": "Explore sponsorship options →",
+  "Khariidadda ka eeg magaalooyinka iyo gobollada ay SCO ka shaqayso.": "See the towns and regions where SCO works.",
+  "Eeg khariidadda →": "View the map →",
+  "Eeg hawlihii aan qabannay iyo ilaha la socda.": "Browse completed activities and their source material.",
+  "Eeg waxqabadka →": "Explore our activities →",
   "NAGU SAABSAN": "ABOUT SCO",
   "Himilada iyo aragtida SCO": "Our mission and vision",
   "Annaga oo ah Ururka Samafalka Soomaaliyeed (SCO), deeqaha bulshada ayaan ku taageernaa carruurta iyo qoysaska Soomaaliyeed.": "Somali Charity Organization (SCO) brings community donations to projects that support Somali children and families.",

@@ -602,3 +602,18 @@ dialog::backdrop {background:#091f2bcc;backdrop-filter:blur(4px);}
  .home-destinations>a,.program-grid article,.news-grid article {transition:none;}
  .home-destinations>a:hover,.program-grid article:hover,.news-grid article:hover {transform:none;}
 }
+
+/* Keep legal attribution discoverable without competing with the map. */
+.service-credits summary { cursor: pointer; width: fit-content; padding: 4px 0; }
+.service-credits summary:focus-visible { outline: 2px solid #ffe0aa; outline-offset: 3px; }
+.service-credit-sources { padding-block-start: 5px; }
+
+.home-engagement ul {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+  list-style: none; margin: 1.1rem 0 0; padding: 0;
+}
+.home-engagement li { border-block-start: 2px solid #e98732; padding: 1rem .25rem 0; }
+.home-engagement h3 { margin: 0; }
+.home-engagement p { margin: .5rem 0 .65rem; }
+.home-engagement a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 640px) { .home-engagement ul { grid-template-columns: 1fr; } }

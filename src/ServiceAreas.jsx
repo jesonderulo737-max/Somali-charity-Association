@@ -147,10 +147,14 @@ export function ServiceAreas() {
           </div>
         </div>
         <figcaption className="service-credits">
-          {t('Xogta khariidadda')}{' · '}
-          <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a>{' · '}
-          <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>{' · '}
-          <a href="https://faoswalim.org/resources/water/Water_Resources_Assessment%20_Water_supply_Planning_Rehabilitation_Survey.pdf#page=124" target="_blank" rel="noopener noreferrer">FAO SWALIM</a>
+          <details>
+            <summary>{t('Xogta khariidadda')}</summary>
+            <div className="service-credit-sources">
+              <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener noreferrer">geoBoundaries</a>{' · '}
+              <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>{' · '}
+              <a href="https://faoswalim.org/resources/water/Water_Resources_Assessment%20_Water_supply_Planning_Rehabilitation_Survey.pdf#page=124" target="_blank" rel="noopener noreferrer">FAO SWALIM</a>
+            </div>
+          </details>
         </figcaption>
       </figure>
     </section>
