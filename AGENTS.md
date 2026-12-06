@@ -42,3 +42,28 @@ SCO identified both new team photographs as Ramadan feeding heroes who distribut
 Selecting a program in the Support a program chooser opens the donation options immediately, without Continue. Keep amount presets and frequency inside the dialog. Add optional sadaqah dedication and include it in the donor verification draft. Replace payment references with the phone number the donation was sent from, using phone validation. Optional confirmation email and separately unchecked updates consent remain; email activation is deferred. Never mark payment verified from the donor number alone. Graduated students navigation and two cohorts requested; names and classification are awaiting SCO clarification.
 
 SCO clarified the two graduate cohorts: cohort 1 is 2025 and cohort 2 is 2026, with 20 names supplied for each. Preserve the spelling and capitalization exactly as supplied in src/graduate-cohorts.json. Do not infer names from photographs or attach individual names to faces. Add Graduated students to desktop/mobile navigation and expose both year lists.
+
+## Somali localization — 13 November 2026
+The complete application interface, metadata, alt text, accessibility labels, validation and WhatsApp drafts must be natural Somali. Keep brand/payment-provider names and user-supplied personal names unchanged. Persist internal category, gallery-batch and giving-program keys separately from Somali labels in src/localization.js and programLabel. Use feature/somali-interface and PR #1 for this work; do not merge or deploy without explicit approval. Maintain exact payment codes, calculations, media, source links, dates and figures. Documents and internal identifiers need not be translated.
+
+## Mosque wording, purpose and news — 13 November 2026
+
+SCO corrected the mosque photographs: the exterior is a newly built mosque funded through donors' support and sadaqah; the interior is its prayer area, and the washing photograph is its ablution area. Use clear Somali captions naming the mosque/prayer/ablution context, not generic community facilities. Describe it as sadaqo jaariya. Replace visible Barnaamijyada/related forms with Mashaariicda/mashruuc and donation CTAs with Sadaqa bixi; stable internal English keys remain unchanged.
+
+Retain the existing navy/blue/orange branding, Arial typography, real media, full contained hero photos and synchronized ten-second motion. Add a Somali mission/vision section and repository-managed news with filterable cards and readable article dialogs. Do not invent dates or report unverified totals; keep 75,600+ Ramadan portions distinct from unique people and the broader feeding-family figure. A staff CMS and automated email/backend remain unconnected. Continue in feature/somali-interface and PR #1; no merge or production deployment without approval.
+
+## Dedicated pages — 15 November 2026
+
+SCO explicitly asked to stop putting all content on one long page. This supersedes the previous single-page section arrangement. Keep a focused homepage with the existing hero, direct donation shortcut, brief section introductions and one featured news story. Give full projects, news, about/mission/vision, photos, graduates, activity evidence, Zakat and contact their own paths. News stories also get shareable full pages. Keep the shared header/footer and donation dialog accessible across pages. Navigation needs active-page labels, breadcrumbs, proper headings, browser history and refresh support; old section bookmarks must still work. Preserve Somali copy, original media, verified counts, student names, calculations and payment instructions. Work remains on feature/somali-interface / PR #1, with no merge or production deployment authorized.
+
+## Header and appearance — 15 November 2026
+Keep desktop navigation visible without Liiska, with an explicit dropdown chevron. Compact mobile menu has an icon. Hide the header during scrolling and reveal after 1.5 seconds idle, keeping focused/open menus available. Persist light/dark mode and keep forms, dialogs, and content readable. Root URL starts on Home while direct links and history remain usable.
+
+## Site-wide Somali and English — 6 December 2026
+Use English as the default for first-time visitors, honor saved language choices, and put a site-owned language switch in the shared header on phones, tablets, and desktop. Persist the choice across navigation and reloads. Use the selected language for page content, controls, accessibility labels, donation instructions, and the Zakat calculator. Add English copy in src/english.js when updating Somali content. Preserve names, place names, payment details, and original source excerpts.
+
+## Somali wording and service areas — 6 December 2026
+Use plain, idiomatic Somali and proof each surface in both languages when editing copy. Use masjid for a single mosque and masaajid in the plural. Keep the 22 SCO-supplied service areas on the About page. Draw Gedo as a region with its listed towns and place Jigjiga in Ethiopia. Keep contact details and full-name spellings as supplied by SCO.
+
+## Service map display
+Show service-area names on the map itself in both languages, with a Gedo inset for the clustered towns. Label the city Jigjiga without a country suffix and keep its verified coordinates. Use a night palette with visual depth and keep location selection controls out of the map.

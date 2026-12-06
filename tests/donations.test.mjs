@@ -24,15 +24,15 @@ test('SCO transfer codes retain the complete recipient and chosen amount',()=>{
 test('payment reports remain verification requests and update consent stays separate',()=>{
   const data={program:selectedProgram('Water relief'),amount:'25',method:paymentMethods[0],senderPhone:' 0612345678 ',dedication:' My parents ',email:' donor@example.com ',updates:false};
   const message=reportMessage(data);
-  assert.match(message,/Please verify my donation/);
-  assert.match(message,/Sent from phone number: 0612345678/);
+  assert.match(message,/Fadlan iga hubiya deeq aan idiin soo diray/);
+  assert.match(message,/Lambarka aan lacagta ka diray: 0612345678/);
   assert.match(message,/donor@example.com/);
-  assert.match(message,/Sadaqah dedicated to: My parents/);
+  assert.match(message,/Qofka aan sadaqada u bixiyey: My parents/);
   assert.doesNotMatch(message,/Payment reference/);
-  assert.doesNotMatch(reportMessage({...data,dedication:''}),/Sadaqah dedicated to/);
-  assert.doesNotMatch(message,/new donation rounds/);
-  assert.match(reportMessage({...data,updates:true}),/new donation rounds/);
-  assert.doesNotMatch(reportMessage({...data,email:'',updates:true}),/new donation rounds/);
+  assert.doesNotMatch(reportMessage({...data,dedication:''}),/Qofka aan sadaqada u bixiyey/);
+  assert.doesNotMatch(message,/marka aad bilowdaan ururin cusub oo deeqo ah/);
+  assert.match(reportMessage({...data,updates:true}),/marka aad bilowdaan ururin cusub oo deeqo ah/);
+  assert.doesNotMatch(reportMessage({...data,email:'',updates:true}),/marka aad bilowdaan ururin cusub oo deeqo ah/);
   assert.equal(new URL(whatsappLink(message)).searchParams.get('text'),message);
 });
 

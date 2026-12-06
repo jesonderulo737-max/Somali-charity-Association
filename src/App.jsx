@@ -1,26 +1,84 @@
-import React,{useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useLanguage} from './Language.jsx';
 import {Campaigns,VideoDialog} from './Campaigns.jsx';
-import {HeroSlideshow} from './HeroSlideshow.jsx';
+import {About} from './About.jsx';
+import {News,NewsArticle} from './News.jsx';
+import {SiteHeader} from './SiteHeader.jsx';
+import {SiteFooter} from './SiteFooter.jsx';
+import {Home} from './Home.jsx';
+import {Zakat} from './Zakat.jsx';
 import {Graduates} from './Graduates.jsx';
 import {Scholarships} from './Scholarships.jsx';
 import {ActivitySummary} from './ActivitySummary.jsx';
-import {Contact,SocialLinks} from './SocialStories.jsx';
-import {zakatEstimate} from './calculations.js';
+import {Contact} from './SocialStories.jsx';
+import {Sponsorship} from './Sponsorship.jsx';
 import {DonationDialog} from './Donations.jsx';
-import {givingPrograms,selectedProgram,amountText} from './donations.js';
+import {givingPrograms,selectedProgram,amountText,programLabel} from './donations.js';
+import {campaignProgram} from './localization.js';
+import {resolveRoute,legacyPages} from './routes.js';
 const causes=givingPrograms.map(p=>p.name);
+function Breadcrumb({route}){
+ const {t}=useLanguage();
+ return <nav className="breadcrumbs" aria-label={t("Bogga aad joogto")}><a href="/">{t("Bogga hore")}</a><span aria-hidden="true">/</span>{route.id==='article'&&<><a href="/wararka">{t("Wararka")}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(route.id==='article'?'Warka':route.label)}</span></nav>;}
+function PageContent({route,onWatch,onSupport}){
+ const {t}=useLanguage();
+
+ switch(route.id){
+  case 'projects':return <Campaigns page onWatch={onWatch} onSupport={onSupport}/>;
+  case 'news':return <News page/>;
+  case 'article':return <NewsArticle article={route.article}/>;
+  case 'about':return <About page/>;
+  case 'photos':return <Scholarships page/>;
+  case 'graduates':return <Graduates page/>;
+  case 'activities':return <ActivitySummary page/>;
+  case 'zakat':return <Zakat/>;
+  case 'sponsorship':return <Sponsorship/>;
+  case 'contact':return <Contact page/>;
+  default:return <section className="section not-found"><span className="eyebrow">404</span><h1>{t("Boggan lama helin.")}</h1><p>{t("Bogga aad raadinayso lama helin. Waxaa laga yaabaa in cinwaankiisu is beddelay.")}</p><a className="primary" href="/">{t("Ku noqo bogga hore")}</a></section>;
+ }
+}
 export function App(){
- const [menu,setMenu]=useState(false),[cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
- const [assets,setAssets]=useState(''),[debts,setDebts]=useState(''),[threshold,setThreshold]=useState('');
- const estimate=zakatEstimate(assets,debts,threshold);
+ const {t}=useLanguage();
+
+ const [screen,setScreen]=useState(()=>({route:resolveRoute(window.location.pathname,window.location.hash),key:0}));
+ const [cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
+ const scrollTarget=useRef(window.history.state?.scoScrollY??0);
+ const route=screen.route;
+ useEffect(()=>{
+  const oldRestoration=window.history.scrollRestoration;window.history.scrollRestoration='manual';
+  const initial=resolveRoute(window.location.pathname,window.location.hash);
+  if(window.location.pathname!==initial.path||legacyPages[window.location.hash]){window.history.scrollRestoration=oldRestoration;window.location.replace(initial.path+window.location.search);return;}
+  function pop(event){scrollTarget.current=event.state?.scoScrollY??0;setScreen(previous=>({route:resolveRoute(window.location.pathname,window.location.hash),key:previous.key+1}));}
+  function follow(event){
+   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const anchor=event.target.closest?.('a[href]');if(!anchor||anchor.target||anchor.hasAttribute('download'))return;
+   const href=anchor.getAttribute('href');if(href==='#main')return;
+   const url=new window.URL(anchor.href,window.location.href);if(url.origin!==window.location.origin)return;
+   if(url.hash&&!legacyPages[url.hash])return;
+   const next=resolveRoute(url.pathname,url.hash);event.preventDefault();
+   window.history.replaceState({...window.history.state,scoScrollY:window.scrollY},'',window.location.href);
+   const destination=next.path+url.search;
+   if(window.location.pathname+window.location.search+window.location.hash!==destination)window.history.pushState({scoScrollY:0},'',destination);
+   scrollTarget.current=0;setScreen(previous=>({route:next,key:previous.key+1}));
+  }
+  window.addEventListener('popstate',pop);document.addEventListener('click',follow);
+  return()=>{window.removeEventListener('popstate',pop);document.removeEventListener('click',follow);window.history.scrollRestoration=oldRestoration;};
+ },[]);
+ useLayoutEffect(()=>{
+  setDonation(false);setVideo(null);
+  const mapSection=route.id==='about'&&window.location.hash==='#goobaha'?document.getElementById('goobaha'):null;
+  const target=mapSection?.querySelector('h2')??document.querySelector(route.id==='home'?'main':'main h1');
+  target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true});
+  if(mapSection)mapSection.scrollIntoView({block:'start',behavior:'instant'});
+  else window.scrollTo({top:scrollTarget.current,left:0,behavior:'instant'});
+ },[screen.key,route]);
+ useEffect(()=>{
+  const label=t(route.label);
+  document.title=route.id==='home'?'SCO — '+t('Ururka Samafalka Soomaaliyeed'):label+' — SCO';
+  document.querySelector('meta[name="description"]')?.setAttribute('content',t(route.description??route.label));
+ },[route,t]);
  function changeCause(name){setCause(name);const program=selectedProgram(name);setAmount(program.minimumUSD===null?'':String(program.minimumUSD));}
- function supportProgram(category){const map={'Water':'Water relief','Eid':'Eid support','Ramadan iftar':'Ramadan iftar','Zakat al-Fitr':'Zakat al-Fitr'};changeCause(map[category]||'Where most needed');setDonation(true);}
- return <><a className="skip" href="#main">Skip to content</a><header><a className="brand" href="#home" aria-label="SCO home"><img src="/sco-logo.jpeg" alt="SCO logo"/><span>SCO<small>Somali Charity Organization</small></span></a><button className="menu" aria-expanded={menu} aria-controls="main-nav" onClick={()=>setMenu(!menu)}>Menu</button><nav id="main-nav" className={menu?'open':''} aria-label="Main navigation">{[['Programs','#programs'],['Photos','#scholarships'],['Graduated students','#graduates'],['Activities','#activities'],['Zakat','#zakat'],['Contact','#contact']].map(([name,href])=><a key={href} href={href} onClick={()=>setMenu(false)}>{name}</a>)}</nav><button className="primary header-donate" onClick={()=>setDonation(true)}>Donate</button></header>
- <main id="main"><HeroSlideshow/>
- <section className="giving giving-direct" id="giving" aria-label="Choose your donation"><div><h2>Support a program</h2><p>Choose a program to see donation options.</p></div><label className="sr-only" htmlFor="cause">Choose a program to support</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>Choose a program</option>{causes.map(c=><option key={c} value={c}>{c}{selectedProgram(c).minimumUSD===null?' — confirm rate':' — from $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>Donate now →</button></section>
- <Campaigns onWatch={setVideo} onSupport={supportProgram}/><Scholarships/><Graduates/><ActivitySummary/>
- <section className="zakat section" id="zakat"><div><span className="eyebrow">ZAKAT</span><h2>Zakat estimate</h2><p>Enter eligible assets, deductible liabilities and a current Nisab threshold in USD.</p><small>This 2.5% estimate assumes the required lunar holding period has been met. Check eligibility and the current Nisab with a qualified adviser. Zakat al-Fitr is a separate obligation.</small></div><form onSubmit={e=>e.preventDefault()}><label>Eligible assets ($)<input type="number" min="0" step="0.01" value={assets} onChange={e=>setAssets(e.target.value)} placeholder="0.00"/></label><label>Deductible liabilities ($)<input type="number" min="0" step="0.01" value={debts} onChange={e=>setDebts(e.target.value)} placeholder="0.00"/></label><label>Current Nisab threshold ($)<input type="number" min="0.01" step="0.01" value={threshold} onChange={e=>setThreshold(e.target.value)} placeholder="Enter the current threshold"/></label><div className="estimate" aria-live="polite"><span>Estimated Zakat</span><strong>{estimate===null?'—':estimate.toLocaleString('en-US',{style:'currency',currency:'USD'})}</strong></div></form></section>
- <Contact/></main><footer><a className="brand" href="#home"><img src="/sco-logo.jpeg" alt=""/><span>SCO<small>Somali Charity Organization</small></span></a><p>Taleh, Mogadishu, Somalia</p><div><SocialLinks/></div><small>© {new Date().getFullYear()} Somali Charity Organization · Donate through your mobile-money service.</small></footer>
- <VideoDialog program={video} onClose={()=>setVideo(null)}/>
- <DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
+ function supportProgram(category){changeCause(campaignProgram(category));setDonation(true);}
+ const giving=<section className="giving giving-direct" id="giving" aria-label={t("Dooro deeqdaada")}><div><h2>{t("Mashruuc taageer")}</h2><p>{t("Dooro mashruuca aad rabto inaad sadaqadaada ku bixiso.")}</p></div><label className="sr-only" htmlFor="cause">{t("Dooro mashruuca aad taageerayso")}</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>{t("Dooro mashruuc")}</option>{causes.map(c=><option key={c} value={c}>{t(programLabel(c))}{selectedProgram(c).minimumUSD===null?' — '+t("hubi qaddarka"):' — '+t('laga bilaabo')+' $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>{t("Hadda sadaqa bixi →")}</button></section>;
+ return <><a className="skip" href="#main">{t("U gudub qoraalka bogga")}</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
 }
