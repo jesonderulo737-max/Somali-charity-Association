@@ -48,10 +48,10 @@ test('every JSX file parses and has no unbound non-browser identifiers',async()=
  }
 });
 
-test('Somali remains the default and its source has no stale English interface copy',async()=>{
+test('English is the default document language and Somali source copy stays localized',async()=>{
  const files=await readdir(new URL('../src',import.meta.url));
  for(const file of files.filter(f=>f.endsWith('.json')))await json('src/'+file);
- const html=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.match(html,/<html lang="so">/);
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.match(html,/<html lang="en">/);
  const english=/\b(?:We distributed|We have started|Our Halyeeyada|Children holding|Payment reference|Choose how to donate|View photo|Show all|people supported|families fed|e\.g\.)\b/;
  for(const file of files.filter(f=>f!=='english.js'&&/\.(jsx|js|json)$/.test(f))){assert.doesNotMatch(await readFile(new URL('../src/'+file,import.meta.url),'utf8'),english,file);}
 });

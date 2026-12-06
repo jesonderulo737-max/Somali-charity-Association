@@ -8,9 +8,9 @@ const LanguageContext = createContext(null);
 export function LanguageProvider({children}) {
   const [language, setLanguage] = useState(() => {
     try {
-      return window.localStorage.getItem(storageKey) === 'en' ? 'en' : 'so';
+      return window.localStorage.getItem(storageKey) === 'so' ? 'so' : 'en';
     } catch {
-      return 'so';
+      return 'en';
     }
   });
   useLayoutEffect(() => {
