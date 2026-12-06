@@ -64,3 +64,6 @@ Use English as the default for first-time visitors, honor saved language choices
 
 ## Somali wording and service areas — 6 December 2026
 Use plain, idiomatic Somali and proof each surface in both languages when editing copy. Use masjid for a single mosque and masaajid in the plural. Keep the 22 SCO-supplied service areas on the About page. Draw Gedo as a region with its listed towns and place Jigjiga in Ethiopia. Keep contact details and full-name spellings as supplied by SCO.
+
+## Service map display
+Show service-area names on the map itself in both languages, with a Gedo inset for the clustered towns. Label the city Jigjiga without a country suffix and keep its verified coordinates. Use a night palette with visual depth and keep location selection controls out of the map.
