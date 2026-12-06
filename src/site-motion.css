@@ -1,0 +1,34 @@
+/* SCO motion: lightweight, one-time scroll reveals and restrained interaction feedback. */
+:root{--sco-motion-ease:cubic-bezier(.22,.75,.25,1);}
+.sco-scroll-progress{position:fixed;z-index:45;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;background:#ffb04f;pointer-events:none;}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes sco-reveal{from{opacity:.32;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+ @keyframes sco-enter{from{opacity:.5;transform:translateY(9px);}to{opacity:1;transform:translateY(0);}}
+ @keyframes sco-image-enter{from{opacity:.4;transform:scale(1.025);}to{opacity:1;transform:scale(1);}}
+ @keyframes sco-menu-enter{from{opacity:.6;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+ .sco-reveal-in{animation:sco-reveal 540ms var(--sco-motion-ease) var(--sco-reveal-delay,0ms) backwards;}
+ .sco-reveal-in:focus-within{animation:none;}
+ .sco-hero-copy>.eyebrow{animation:sco-enter 450ms var(--sco-motion-ease);}
+ .sco-hero-copy>h1{animation:sco-enter 560ms var(--sco-motion-ease) 65ms backwards;}
+ .sco-hero-copy>p{animation:sco-enter 560ms var(--sco-motion-ease) 125ms backwards;}
+ .sco-hero-copy>.sco-hero-actions{animation:sco-enter 500ms var(--sco-motion-ease) 175ms backwards;}
+ .sco-hero-image{overflow:hidden;}
+ .sco-hero-image img{animation:sco-image-enter 650ms var(--sco-motion-ease);}
+ .page-content .section-heading h1,.page-content .about-intro h1,.page-content>.section>h1{animation:sco-enter 350ms var(--sco-motion-ease);}
+ .site-header .nav-more[open]>div{animation:sco-menu-enter 170ms var(--sco-motion-ease);}
+ dialog[open]{animation:sco-enter 200ms var(--sco-motion-ease);}
+ .primary,.give-button,.sco-hero-secondary,.sco-slide-controls button{transition:transform 180ms var(--sco-motion-ease),background 180ms ease,box-shadow 180ms ease;}
+ .primary:active,.give-button:active,.sco-slide-controls button:active{transform:scale(.98);}
+ @media(hover:hover) and (pointer:fine){
+  .sco-cause,.activity-cards article{transition:transform 220ms var(--sco-motion-ease),box-shadow 220ms ease;}
+  .sco-cause:hover,.activity-cards article:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);}
+  .sco-cause>a{overflow:hidden;}
+  .sco-cause img{transition:transform 500ms var(--sco-motion-ease);}
+  .sco-cause>a:hover img{transform:scale(1.035);}
+  .sco-hero .primary:hover,.sco-final-cta .primary:hover{transform:translateY(-2px);}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .sco-reveal-in,.sco-hero-copy>*,.sco-hero-image img,dialog[open],.site-header .nav-more[open]>div{animation:none!important;}
+ .sco-scroll-progress{display:none;}
+}

@@ -16,6 +16,7 @@ import {DonationDialog} from './Donations.jsx';
 import {givingPrograms,selectedProgram,amountText,programLabel} from './donations.js';
 import {campaignProgram} from './localization.js';
 import {resolveRoute,legacyPages} from './routes.js';
+import {installSiteMotion} from './site-motion.js';
 const causes=givingPrograms.map(p=>p.name);
 function Breadcrumb({route}){
  const {t}=useLanguage();
@@ -44,6 +45,8 @@ export function App(){
  const [cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
  const scrollTarget=useRef(window.history.state?.scoScrollY??0);
  const route=screen.route;
+ const progress=useRef(null);
+ useEffect(()=>installSiteMotion(document.getElementById('root'),progress.current),[screen.key]);
  useEffect(()=>{
   const oldRestoration=window.history.scrollRestoration;window.history.scrollRestoration='manual';
   const initial=resolveRoute(window.location.pathname,window.location.hash);
@@ -80,5 +83,5 @@ export function App(){
  function changeCause(name){setCause(name);const program=selectedProgram(name);setAmount(program.minimumUSD===null?'':String(program.minimumUSD));}
  function supportProgram(category){changeCause(campaignProgram(category));setDonation(true);}
  const giving=<section className="giving giving-direct" id="giving" aria-label={t("Dooro deeqdaada")}><div><h2>{t("Mashruuc taageer")}</h2><p>{t("Dooro mashruuca aad rabto inaad sadaqadaada ku bixiso.")}</p></div><label className="sr-only" htmlFor="cause">{t("Dooro mashruuca aad taageerayso")}</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>{t("Dooro mashruuc")}</option>{causes.map(c=><option key={c} value={c}>{t(programLabel(c))}{selectedProgram(c).minimumUSD===null?' — '+t("hubi qaddarka"):' — '+t('laga bilaabo')+' $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>{t("Hadda sadaqa bixi →")}</button></section>;
- return <><a className="skip" href="#main">{t("U gudub qoraalka bogga")}</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving} onDonate={()=>setDonation(true)}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
+ return <><div ref={progress} className="sco-scroll-progress" aria-hidden="true"/><a className="skip" href="#main">{t("U gudub qoraalka bogga")}</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving} onDonate={()=>setDonation(true)}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
 }
