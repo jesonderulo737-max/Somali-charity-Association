@@ -3,6 +3,7 @@ import {useLanguage} from './Language.jsx';
 import {Campaigns,VideoDialog} from './Campaigns.jsx';
 import {About} from './About.jsx';
 import {News,NewsArticle} from './News.jsx';
+import {PublishedNewsArticle,PublishedProjects} from './PublishedContent.jsx';
 import {SiteHeader} from './SiteHeader.jsx';
 import {SiteFooter} from './SiteFooter.jsx';
 import {Home} from './Home.jsx';
@@ -20,14 +21,15 @@ import {installSiteMotion} from './site-motion.js';
 const causes=givingPrograms.map(p=>p.name);
 function Breadcrumb({route}){
  const {t}=useLanguage();
- return <nav className="breadcrumbs" aria-label={t("Bogga aad joogto")}><a href="/">{t("Bogga hore")}</a><span aria-hidden="true">/</span>{route.id==='article'&&<><a href="/wararka">{t("Wararka")}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(route.id==='article'?'Warka':route.label)}</span></nav>;}
+ return <nav className="breadcrumbs" aria-label={t("Bogga aad joogto")}><a href="/">{t("Bogga hore")}</a><span aria-hidden="true">/</span>{['article','published-article'].includes(route.id)&&<><a href="/wararka">{t("Wararka")}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(['article','published-article'].includes(route.id)?'Warka':route.label)}</span></nav>;}
 function PageContent({route,onWatch,onSupport}){
  const {t}=useLanguage();
 
  switch(route.id){
-  case 'projects':return <Campaigns page onWatch={onWatch} onSupport={onSupport}/>;
+  case 'projects':return <><Campaigns page onWatch={onWatch} onSupport={onSupport}/><PublishedProjects/></>;
   case 'news':return <News page/>;
   case 'article':return <NewsArticle article={route.article}/>;
+  case 'published-article':return <PublishedNewsArticle slug={route.slug}/>;
   case 'about':return <About page/>;
   case 'photos':return <Scholarships page/>;
   case 'graduates':return <Graduates page/>;

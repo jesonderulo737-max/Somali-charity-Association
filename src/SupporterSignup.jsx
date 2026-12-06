@@ -1,12 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {useLanguage} from './Language.jsx';
 
-export const preferenceLabels=[
- ['monthly','Xusuusinta sadaqada bil kasta'],
- ['sponsorship','Fursadaha kafaala-qaadka'],
- ['emergency','Baaqyada gurmadka'],
- ['impact','Warbixinnada waxqabadka']
-];
+import {supporterTopics} from './supporter-topics.js';
 export function SupporterSignup(){
  const {t,language}=useLanguage();
  const [ready,setReady]=useState(false),[email,setEmail]=useState(''),[choices,setChoices]=useState([]),[consent,setConsent]=useState(false),[busy,setBusy]=useState(false),[status,setStatus]=useState('');
@@ -25,7 +20,7 @@ export function SupporterSignup(){
   <form onSubmit={submit} className="supporter-form">
    {!ready&&<p role="status" className="supporter-notice">{t('Adeegga iimaylka weli lama hawlgelin.')}</p>}
    <fieldset disabled={!ready||busy}><label>{t('Iimaylkaaga')}<input type="email" autoComplete="email" required maxLength="254" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label>
-   <div className="supporter-preferences">{preferenceLabels.map(([id,label])=><label key={id}><input type="checkbox" checked={choices.includes(id)} onChange={e=>setChoices(old=>e.target.checked?[...old,id]:old.filter(x=>x!==id))}/>{t(label)}</label>)}</div>
+   <div className="supporter-preferences">{supporterTopics.map(({id,en,so})=><label key={id}><input type="checkbox" checked={choices.includes(id)} onChange={e=>setChoices(old=>e.target.checked?[...old,id]:old.filter(x=>x!==id))}/>{language==='so'?so:en}</label>)}</div>
    <label className="supporter-consent"><input type="checkbox" required checked={consent} onChange={e=>setConsent(e.target.checked)}/>{t('Waxaan oggolahay inaan helo iimayllada aan doortay.')}</label>
    <button className="primary" type="submit" disabled={!ready||busy||!consent||!choices.length}>{t(busy?'Waa la dirayaa…':'Ku biir bulshada')}</button></fieldset>
    <p className="supporter-footnote">{t('Waxaad iska joojin kartaa iimayllada wakhti kasta.')}</p>{status&&<p role="status" className="supporter-notice">{t(status)}</p>}

@@ -1,5 +1,6 @@
 import React from 'react';
 import {useLanguage} from './Language.jsx';
+import {useContentSetting} from './PublishedContent.jsx';
 import {ServiceAreas} from './ServiceAreas.jsx';
 
 export const organizationPurpose = {
@@ -9,6 +10,7 @@ export const organizationPurpose = {
 
 export function About({page = false}) {
   const {t} = useLanguage();
+  const serviceNote = useContentSetting('service-areas');
   const Heading = page ? 'h1' : 'h2';
   const ItemHeading = page ? 'h2' : 'h3';
 
@@ -32,7 +34,7 @@ export function About({page = false}) {
           </article>
         </div>
       </section>
-      {page && <ServiceAreas/>}
+      {page && <ServiceAreas note={serviceNote}/>}
     </>
   );
 }

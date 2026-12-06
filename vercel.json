@@ -37,11 +37,32 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/supporter",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/staff",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/supporter",
       "destination": "/index.html"
     },
     {
@@ -52,5 +73,19 @@
       "source": "/wararka/:id",
       "destination": "/index.html"
     }
+  ],
+  "functions": {
+    "api/sco-cron.js": {
+      "maxDuration": 300
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/sco-cron",
+      "schedule": "0 3 * * *"
+    }
+  ],
+  "regions": [
+    "iad1"
   ]
 }

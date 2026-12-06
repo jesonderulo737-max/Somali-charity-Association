@@ -18,6 +18,6 @@ export function resolveRoute(pathname,hash=''){
  if(path==='/'&&legacyPages[hash])path=legacyPages[hash];
  const page=pageRoutes.find(item=>item.path===path);
  if(page)return page;
- if(path.startsWith('/wararka/')){let id;try{id=decodeURIComponent(path.slice('/wararka/'.length));}catch{return {id:'not-found',path,label:'Boggan lama helin'};}const article=news.find(item=>item.id===id);if(article)return {id:'article',path:articlePath(id),label:article.title,description:article.summary,article};}
+ if(path.startsWith('/wararka/')){let id;try{id=decodeURIComponent(path.slice('/wararka/'.length));}catch{return {id:'not-found',path,label:'Boggan lama helin'};}const article=news.find(item=>item.id===id);if(article)return {id:'article',path:articlePath(id),label:article.title,description:article.summary,article};if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))return {id:'published-article',path:articlePath(id),label:'Wararka',slug:id};}
  return {id:'not-found',path,label:'Boggan lama helin',description:'Bogga aad raadineyso lama helin.'};
 }

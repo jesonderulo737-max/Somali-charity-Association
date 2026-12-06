@@ -17,7 +17,11 @@ test('old section bookmarks resolve to their new full pages',()=>{
 test('news stories have shareable routes, and missing stories show a real not-found state',async()=>{
  const news=JSON.parse(await readFile(new URL('../src/news.json',import.meta.url),'utf8'));
  for(const article of news){const route=resolveRoute(articlePath(article.id));assert.equal(route.id,'article');assert.equal(route.article.id,article.id);assert.equal(route.label,article.title);}
- for(const path of ['/unknown','/wararka/unknown','/wararka/%E0%A4%A','/wararka/new-mosque/extra'])assert.equal(resolveRoute(path).id,'not-found');
+ const dynamic=resolveRoute('/wararka/new-staff-article');
+ assert.equal(dynamic.id,'published-article');assert.equal(dynamic.slug,'new-staff-article');
+ const handler=await readFile(new URL('../src/PublishedContent.jsx',import.meta.url),'utf8');
+ assert.match(handler,/if \(!record\) return <section className="section not-found"/);
+ for(const path of ['/unknown','/wararka/%E0%A4%A','/wararka/new-mosque/extra'])assert.equal(resolveRoute(path).id,'not-found');
 });
 
 test('home is an overview rather than the full archive, calculator and cohort lists',async()=>{

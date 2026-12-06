@@ -1,46 +1,110 @@
-import {dbConfig,subscriptionConfig,staffEnabled,allowedOrigin,normalizeSubscription,doiPayload,rateLimit,staffUser,signIn,countRows,rest,normalizeDraft} from '../server/sco-services.js';
-const reply=(res,status,body)=>res.status(status).json(body);
-export default async function handler(req,res){
- res.setHeader('Cache-Control','no-store');
- res.setHeader('X-Content-Type-Options','nosniff');
- if(req.method==='GET')return reply(res,200,{subscriptions:!!subscriptionConfig(),staff:staffEnabled(),cardPayments:false});
- if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return reply(res,405,{error:'method'});}
- if(!allowedOrigin(req.headers.origin))return reply(res,403,{error:'origin'});
- if(!String(req.headers['content-type']||'').startsWith('application/json'))return reply(res,415,{error:'format'});
- let body=req.body;try{if(typeof body==='string')body=JSON.parse(body);}catch{return reply(res,400,{error:'invalid'});}
- if(!body||typeof body!=='object'||JSON.stringify(body).length>16000)return reply(res,400,{error:'invalid'});
- const db=dbConfig(),ip=req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for'];
- try{
-  if(body.action==='subscribe'){
-   const cfg=subscriptionConfig();if(!cfg||!db)return reply(res,503,{error:'unavailable'});
-   const sub=normalizeSubscription(body);if(!sub)return reply(res,400,{error:'invalid'});
-   if(!await rateLimit(db,'subscribe',ip,sub.email))return reply(res,429,{error:'limited'});
-   const r=await fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation',{method:'POST',headers:{'api-key':cfg.key,'Content-Type':'application/json'},body:JSON.stringify(doiPayload(sub,cfg)),signal:AbortSignal.timeout(12000)});
-   // Do not expose provider responses or disclose whether an address is registered.
-   if(r.ok||r.status===400||r.status===409)return reply(res,202,{accepted:true});
-   return reply(res,503,{error:'unavailable'});
+import { authFor, currentStaff } from '../server/auth.js';
+import { allowedOrigin, dbConfig, emailConfig, staffEnabled } from '../server/sco-services.js';
+import { checkedStore, equalsSecret, openStore, RequestError, rows, sql } from '../server/fundraising-db.js';
+import { changePreferences, confirmSubscription, handleBrevoEvent, preferencesFor, subscribe, unsubscribe } from '../server/subscribers.js';
+import { deliver } from '../server/email-queue.js';
+import { staffRequest } from '../server/staff.js';
+
+const reply = (res, status, body) => res.status(status).json(body);
+
+function jsonBody(req) {
+  if (!String(req.headers['content-type'] ?? '').startsWith('application/json')) throw new RequestError(415, 'invalid-format');
+  let body = req.body;
+  if (typeof body === 'string') {
+    try { body = JSON.parse(body); } catch { throw new RequestError(400, 'invalid-json'); }
   }
-  if(!staffEnabled()||!db)return reply(res,503,{error:'unavailable'});
-  if(body.action==='login'){
-   if(typeof body.email!=='string'||body.email.length>254||typeof body.password!=='string'||!body.password||body.password.length>1024)return reply(res,400,{error:'invalid'});
-   if(!await rateLimit(db,'login',ip,body.email.trim().toLowerCase()))return reply(res,429,{error:'limited'});
-   const token=await signIn(db,body.email.trim(),body.password);return token?reply(res,200,{token}):reply(res,401,{error:'unauthorized'});
+  if (!body || typeof body !== 'object' || Array.isArray(body) || JSON.stringify(body).length > 48000) throw new RequestError(400, 'invalid-body');
+  return body;
+}
+
+const publicData = async db => {
+  const [news, projects, media, settings] = await Promise.all([
+    rows(db, sql("SELECT slug,title_en,title_so,body_en,body_so,updated_at FROM news_articles WHERE status='published' ORDER BY updated_at DESC LIMIT 40")),
+    rows(db, sql("SELECT id,slug,title_en,title_so,body_en,body_so,updated_at FROM projects WHERE status='published' ORDER BY updated_at DESC LIMIT 40")),
+    rows(db, sql("SELECT m.path,m.kind,m.alt_en,m.alt_so,p.slug FROM media m JOIN projects p ON m.project_id=p.id WHERE p.status='published' ORDER BY m.updated_at DESC LIMIT 60")),
+    rows(db, sql("SELECT key,value_en,value_so FROM settings WHERE key IN ('home-introduction','impact-note','service-areas')")),
+  ]);
+  return { news, projects, media, settings };
+};
+
+const stores = new Map();
+export function storeFor(config) {
+  const key = config.url;
+  if (!stores.has(key)) stores.set(key, openStore(config));
+  return stores.get(key);
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  const config = dbConfig();
+  const mail = emailConfig(process.env, config);
+  const action = req.query?.action;
+  if (req.method === 'GET' && action !== 'content') {
+    return reply(res, 200, { subscriptions: !!mail, staff: staffEnabled(), cardPayments: false });
   }
-  const token=String(req.headers.authorization||'').match(/^Bearer (.+)$/)?.[1];
-  const user=await staffUser(db,token);if(!user)return reply(res,401,{error:'unauthorized'});
-  if(body.action==='logout'){
-   await fetch(db.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:db.anon,Authorization:'Bearer '+token},signal:AbortSignal.timeout(12000)});
-   return reply(res,200,{ok:true});
+  if (!['GET','POST'].includes(req.method)) {
+    res.setHeader('Allow', 'GET, POST');
+    return reply(res, 405, { error: 'method' });
   }
-  if(body.action==='dashboard'){
-   const [verifiedDonations,draftCount,drafts]=await Promise.all([countRows(db,'sco_donations?select=id&status=eq.verified'),countRows(db,'sco_campaign_drafts?select=id'),rest(db,'sco_campaign_drafts?select=id,title,message,audience,language,created_at&order=created_at.desc&limit=25')]);
-   return reply(res,200,{verifiedDonations,draftCount,drafts});
+  try {
+    if (!config) throw new RequestError(503, 'unavailable');
+    const isWebhook = req.method === 'POST' && action === 'brevo';
+    const oneClick = req.method === 'POST' && action === 'unsubscribe';
+    if (isWebhook) {
+      const secret = process.env.SCO_BREVO_WEBHOOK_SECRET;
+      if (!mail || !secret || !equalsSecret(secret, req.headers['x-sco-webhook'])) throw new RequestError(401, 'unauthorized');
+    } else if (oneClick) {
+      if (!String(req.headers['content-type'] ?? '').startsWith('application/x-www-form-urlencoded')) throw new RequestError(415, 'invalid-format');
+      const value = typeof req.body === 'string' ? new URLSearchParams(req.body).get('List-Unsubscribe') : req.body?.['List-Unsubscribe'];
+      if (value !== 'One-Click') throw new RequestError(400, 'invalid-body');
+    } else if (req.method === 'POST' && !allowedOrigin(req.headers.origin)) {
+      throw new RequestError(403, 'origin');
+    }
+    const db = await checkedStore(config, storeFor(config));
+    if (req.method === 'GET') return reply(res, 200, await publicData(db));
+    if (isWebhook) {
+      await handleBrevoEvent(db, jsonBody(req));
+      return res.status(204).end();
+    }
+    if (oneClick) {
+      await unsubscribe(db, config, req.query.access);
+      return res.status(204).end();
+    }
+
+    const body = jsonBody(req);
+    switch (body.action) {
+      case 'subscribe': {
+        if (!mail) throw new RequestError(503, 'unavailable');
+        const ip = req.headers['x-vercel-forwarded-for'] ?? req.socket?.remoteAddress;
+        await subscribe(db, config, mail, body, ip);
+        return reply(res, 202, { accepted: true });
+      }
+      case 'confirm': {
+        const result = await confirmSubscription(db, config, body.access);
+        if (mail) await deliver(db, mail);
+        return reply(res, 200, result);
+      }
+      case 'preferences':
+        return reply(res, 200, await preferencesFor(db, config, body.access));
+      case 'change-preferences':
+        return reply(res, 200, await changePreferences(db, config, body.access, body.language, body.preferences));
+      case 'unsubscribe':
+        return reply(res, 200, await unsubscribe(db, config, body.access));
+      default: {
+        if (!staffEnabled()) throw new RequestError(503, 'unavailable');
+        const auth = authFor(config, db, mail);
+        const staff = await currentStaff(auth, db, req);
+        if (!staff) throw new RequestError(401, 'unauthorized');
+        return reply(res, 200, await staffRequest(db, config, mail, auth, staff, body));
+      }
+    }
+  } catch (error) {
+    if (error instanceof RequestError) return reply(res, error.status, { error: error.code });
+    if (typeof error?.code === 'string' && error.code.startsWith('SQLITE_CONSTRAINT')) {
+      return reply(res, 409, { error: 'record-conflict' });
+    }
+    console.error('SCO API error', error?.name ?? 'Unknown');
+    return reply(res, 503, { error: 'unavailable' });
   }
-  if(body.action==='draft'){
-   const draft=normalizeDraft(body);if(!draft)return reply(res,400,{error:'invalid'});
-   await rest(db,'sco_campaign_drafts',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({...draft,created_by:user.id})});
-   return reply(res,201,{saved:true});
-  }
-  return reply(res,400,{error:'unknown'});
- }catch{return reply(res,503,{error:'unavailable'});}
 }

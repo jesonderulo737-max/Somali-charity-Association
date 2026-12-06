@@ -133,11 +133,12 @@ function ServiceMap({detail = false}) {
   );
 }
 
-export function ServiceAreas() {
+export function ServiceAreas({note}) {
   const {language, t} = useLanguage();
   return (
     <section className="section service-areas" id="goobaha" aria-labelledby="service-areas-title">
       <h2 id="service-areas-title">{t('Goobaha aan ka shaqayno')}</h2>
+      {note && <p className="published-body">{note}</p>}
       <figure className="service-atlas">
         <div className="atlas-layout">
           <ServiceMap/>

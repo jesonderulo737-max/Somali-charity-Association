@@ -5,7 +5,7 @@ import {english} from '../src/english.js';
 const source=p=>readFile(new URL('../src/'+p,import.meta.url),'utf8');
 test('homepage has direct giving, four causes and three source-backed news cards',async()=>{
  const home=await source('Home.jsx');
- assert.match(home,/<HeroSlideshow onDonate=/);assert.match(home,/news.slice\(0,3\)/);
+ assert.match(home,/<HeroSlideshow onDonate=/);assert.match(home,/news.slice\(0,3-announcements.length\)/);assert.match(home,/announcements.map\(record=><PublishedNewsCard/);
  for(const path of ['/campaigns/water-project.jpg','/slides/food-packages.jpg','/slides/graduates.jpg','/slides/mosque-exterior.jpg']){assert.ok(home.includes(path));await access(new URL('../public'+path,import.meta.url));}
 });
 test('public education view is aggregate only; existing archive is not imported',async()=>{

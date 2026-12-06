@@ -37,3 +37,10 @@ evidence/
 !/src/graduate-cohorts.json
 
 !/src/news.json
+
+.env
+.env.*
+!.env.example
+.vercel/
+
+.sco-local.sqlite*
