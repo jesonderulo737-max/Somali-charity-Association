@@ -61,3 +61,6 @@ Keep desktop navigation visible without Liiska, with an explicit dropdown chevro
 
 ## Site-wide Somali and English — 6 December 2026
 Keep Somali as the default and put a site-owned language switch in the shared header on phones, tablets, and desktop. Persist the choice across navigation and reloads. Use the selected language for page content, controls, accessibility labels, donation instructions, and the Zakat calculator. Add English copy in src/english.js when updating Somali content. Preserve names, place names, payment details, and original source excerpts.
+
+## Somali wording and service areas — 6 December 2026
+Use plain, idiomatic Somali and proof each surface in both languages when editing copy. Use masjid for a single mosque and masaajid in the plural. Keep the 22 SCO-supplied service areas on the About page. Draw Gedo as a region with its listed towns and place Jigjiga in Ethiopia. Keep contact details and full-name spellings as supplied by SCO.

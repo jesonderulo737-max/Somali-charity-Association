@@ -21,6 +21,6 @@ test('program photographs use their matching reach figures',()=>{
     assert.ok(slide.detail&&slide.scope,slide.id);
   }
   for(const slide of slides.filter(s=>s.figure)){
-    assert.ok((slide.figure==='148,000+'&&slide.unit==='qof oo la taageeray')||(slide.figure==='544,000+'&&slide.unit==='qoys oo cunto helay')||(slide.id.startsWith('team-')&&slide.figure==='75,600+'&&slide.unit==='qaybood oo af-fur ah oo la qaybiyey'));
+    assert.ok((slide.figure==='148,000+'&&slide.unit==='qof oo la taageeray')||(slide.figure==='544,000+'&&slide.unit==='qoys oo cunto helay')||(slide.id.startsWith('team-')&&slide.figure==='75,600+'&&slide.unit==='qaybood oo afur ah ayaa la qaybiyey'));
   }
 });

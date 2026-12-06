@@ -2,12 +2,12 @@
   {
     "id": "graduates-2026",
     "category": "Waxbarashada",
-    "title": "Dufcadda 2026: 20 arday oo qalinjabisay",
-    "summary": "Sadaqadiinnu waxay taageertaa waxbarashada carruurta. Eeg dufcadda labaad ee ardaydeenna qalinjabisay.",
+    "title": "Dufcadda 2026: 20 arday ayaa qalin-jabisay",
+    "summary": "Sadaqadiinnu waxay carruurta ka caawisaa inay waxbarashada sii wataan. Baro dufcaddii labaad ee qalin-jabisay.",
     "image": "/slides/graduates.jpg",
-    "alt": "Ardayda SCO oo ka qaybgalaya xafladda qalinjabinta.",
-    "context": "Qalinjabinta 2026",
-    "body": ["Dufcadda labaad ee ardaydeenna qalinjabisay sannadka 2026 waxay ka kooban tahay 20 arday. Waxaan ku faraxsan nahay dadaalka ardayda iyo taageerada dadka sadaqada bixiyey.", "Qaybta ardayda qalinjabisay waxaad ka heli kartaa magacyada labada dufcadood: 20 arday oo sannadka 2025 ah iyo 20 arday oo sannadka 2026 ah."],
+    "alt": "Ardayda SCO oo joogta xafladdii qalin-jabinta.",
+    "context": "Qalin-jabintii 2026",
+    "body": ["Dufcaddii labaad waxay qalin-jabisay sannadkii 2026, waxayna ka koobnayd 20 arday. Waxaan u hambalyeynaynaa ardayda dadaashay, waxaanan u mahadcelinaynaa dadkii sadaqada bixiyey.", "Bogga ardayda qalin-jabisay ka eeg magacyada labada dufcadood. Dufcaddii 2025 iyo tii 2026 mid walba 20 arday ayay ka koobnayd."],
     "link": "/ardayda",
     "linkLabel": "Eeg ardayda qalinjabisay",
     "sourceNote": "Magacyada iyo sannadaha waxaa bixiyey SCO."
@@ -15,25 +15,25 @@
   {
     "id": "ramadan-iftar",
     "category": "Ramadaan",
-    "title": "Af-fur iyo biyo loo qaybiyey bulshada",
-    "summary": "Lix kooxood ayaa qaybiyey in ka badan 75,600 oo qaybood oo cunto iyo af-fur ah, iyo biyo.",
+    "title": "Qaybintii afurka iyo biyaha",
+    "summary": "Lix kooxood ayaa bixiyey in ka badan 75,600 oo qaybood oo cunto iyo afur ah. Waxay sidoo kale qaybiyeen biyo.",
     "image": "/slides/team-group.jpg",
-    "alt": "Halyeeyada qaybinta af-furka Ramadaanka ee SCO oo wada taagan.",
-    "context": "Warbixinta af-furka",
-    "body": ["Halyeeyadeenna af-furka Ramadaanka waxay bulshada gaarsiiyeen cunto iyo biyo. Lixda goobood waa Korontada, Isgoyska Balaksii, Isgoyska Bakaaraha, Isgoyska Tarabunka, Isgoyska Baar ubax iyo Isgoyska Taleex.", "Tirada in ka badan 75,600 waxay tilmaamaysaa qaybaha cunto iyo af-fur ee la qaybiyey; ma aha tiro dad gaar ah. Waxaan u mahadcelinaynaa dadkii sadaqaystay iyo kooxihii ka qaybqaatay hawshan."],
+    "alt": "Kooxdii SCO ee qaybisay afurka Ramadaanka oo wada taagan.",
+    "context": "Warbixinta qaybinta afurka",
+    "body": ["Mutadawiciinteennu waxay afur iyo biyo ku qaybiyeen lix goobood: Korontada, Isgoyska Balaksii, Isgoyska Bakaaraha, Isgoyska Tarabunka, Isgoyska Baar ubax iyo Isgoyska Taleex.", "Tirada ka badan 75,600 waa qaybihii cuntada iyo afurka la bixiyey. Waxaan u mahadcelinaynaa dadkii deeqaha bixiyey iyo kooxihii qaybiyey."],
     "link": "https://www.facebook.com/reel/2444042089277099",
     "linkLabel": "Eeg warbixintii asalka ahayd",
-    "sourceNote": "Tirada iyo goobaha waxaa bixiyey SCO; fiidiyowgu wuxuu muujinayaa qaybinta."
+    "sourceNote": "SCO ayaa tirisay qaybaha afurka, soona gudbisay goobaha. Muuqaalku wuxuu tusayaa sida wax loo qaybiyey."
   },
   {
     "id": "new-mosque",
     "category": "Sadaqo jaariya",
-    "title": "Masjidka cusub ee sadaqadiinnu dhistay",
-    "summary": "Caawimaaddaada iyo sadaqada aad bixisay ayaa lagu dhisay masjid leh qaybta salaadda iyo qaybta weysada.",
+    "title": "Masjidka cusub ee lagu dhisay sadaqadiinna",
+    "summary": "Sadaqadiinna ayaa lagu dhisay masjidkan cusub. Wuxuu leeyahay meel lagu tukado iyo qayb lagu weysaysto.",
     "image": "/slides/mosque-exterior.jpg",
-    "alt": "Masjidka cusub ee SCO oo leh minaarad iyo gidaarro caddaan iyo buluug ah.",
+    "alt": "Masjidka cusub ee SCO oo leh minaarad iyo derbiyo caddaan iyo buluug ah.",
     "context": "Warbixinta masjidka",
-    "body": ["Masjidka cusub waxaa lagu dhisay caawimaaddaada iyo sadaqada aad bixisay. Waa goob lagu tukado salaadda, waana sadaqo jaariya oo bulshada u adeegta.", "Sawirrada mashruuca waxay muujinayaan bannaanka masjidka, gudaha qaybta salaadda iyo qaybta weysada. Waxaan u mahadcelinaynaa dhammaan dadkii ka qaybqaatay dhismihiisa."],
+    "body": ["Masjidkan cusub waxaa lagu dhisay sadaqadiinna. Bulshadu way ku tukataa, waana sadaqo jaariya.", "Sawirrada waxaa ka muuqda bannaanka masjidka, hoolka salaadda iyo qaybta weysada. Waxaan u mahadcelinaynaa qof kasta oo gacan ka geystay dhismaha masjidka."],
     "sourceNote": "SCO ayaa bixisay sawirrada iyo faahfaahinta mashruuca."
   }
 ]

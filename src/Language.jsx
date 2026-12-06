@@ -1,4 +1,4 @@
-import React, {createContext, useContext, useEffect, useState} from 'react';
+import React, {createContext, useContext, useLayoutEffect, useState} from 'react';
 import {english} from './english.js';
 
 const storageKey = 'sco-language-v1';
@@ -13,7 +13,7 @@ export function LanguageProvider({children}) {
       return 'so';
     }
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = language;
     try {
       window.localStorage.setItem(storageKey, language);

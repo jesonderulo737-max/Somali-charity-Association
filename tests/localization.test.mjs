@@ -30,8 +30,8 @@ test('every giving program and type has a Somali display label and report',()=>{
 
 test('Somali validation replaces browser messages and clears on editing',()=>{
  const input={type:'email',validity:{typeMismatch:true},setCustomValidity(value){this.message=value;}};
- somaliValidation({target:input});assert.equal(input.message,'Fadlan geli cinwaan iimayl oo sax ah.');clearValidation({target:input});assert.equal(input.message,'');
- input.validity={valueMissing:true};somaliValidation({target:input});assert.equal(input.message,'Fadlan buuxi goobtan.');
+ somaliValidation({target:input});assert.equal(input.message,'Fadlan qor cinwaan iimayl oo sax ah.');clearValidation({target:input});assert.equal(input.message,'');
+ input.validity={valueMissing:true};somaliValidation({target:input});assert.equal(input.message,'Fadlan halkan wax ku qor.');
 });
 
 test('graduate localization preserves the exact approved forty names',async()=>{

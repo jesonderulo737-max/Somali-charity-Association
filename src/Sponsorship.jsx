@@ -5,11 +5,11 @@ import {orphanageName, orphanageSlides} from './orphanage-content.js';
 
 const packages = [
   {
-    name: 'Kafaala-qaad Guud',
+    name: "Kafaala-qaadka guud",
     amount: 75,
     services: ['Waxbarasho', 'Jiif', 'Cunto', 'Caafimaad'],
   },
-  {name: 'Kafaala-qaad Waxbarasho', amount: 25, services: ['Waxbarasho']},
+  {name: "Kafaala-qaadka waxbarashada", amount: 25, services: ['Waxbarasho']},
 ];
 
 const accounts = [
@@ -26,7 +26,7 @@ export function Sponsorship() {
         <div>
           <h1 id="sponsorship-title">{t("Xarumaha Daryeelka Agoonta")}</h1>
           <p className="sponsorship-organization">Somali Charity (Cali Khadaab)</p>
-          <p>{t("Waxaan kugu boorinaynaa inaad ka qayb qaadato kafaala-qaadka agoonta.")}</p>
+          <p>{t("Ka qayb qaado kafaala-qaadka carruurta ku jirta xarumaheenna.")}</p>
 
           <div className="sponsorship-packages" aria-label={t("Xulashooyinka kafaala-qaadka")}>
             {packages.map(({name, amount, services}) => (
@@ -38,12 +38,12 @@ export function Sponsorship() {
                   className="text-button"
                   href={whatsappLink(language === 'en'
                     ? 'Hello SCO, I’d like to learn about '+t(name)+' ($'+amount+' per month).'
-                    : 'Salaan SCO, waxaan rabaa faahfaahin ku saabsan '+name+' ($'+amount+' bishii).')}
+                    : 'Assalaamu calaykum. Fadlan faahfaahin iga siiya '+name+' ($'+amount+' bishii).')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={t(name)+': '+t('Faahfaahin ka hel WhatsApp')}
+                  aria-label={t(name)+': '+t("WhatsApp nagaga warayso")}
                 >
-                  {t("Faahfaahin ka hel WhatsApp →")}
+                  {t("Nagala hadal kafaala-qaadka WhatsApp →")}
                 </a>
               </article>
             ))}
@@ -76,16 +76,16 @@ export function Sponsorship() {
       </div>
       <section className="orphanage-evidence" aria-labelledby="orphanage-evidence-title">
         <h2 id="orphanage-evidence-title">{t(orphanageName)}</h2>
-        <p>{t("Daawo muuqaalka dhismaha xarunta ama fur sawirrada hoyga iyo goobaha waxbarashada.")}</p>
+        <p>{t("Daawo muuqaalka dhismaha ama eeg sawirrada hoyga iyo fasallada xarunta.")}</p>
         <video
           controls
           playsInline
           preload="none"
           poster={orphanageSlides[0].image}
-          aria-label={t("Fiidiyowga xarunta daryeelka agoonta")}
+          aria-label={t("Muuqaalka xarunta daryeelka agoonta")}
         >
           <source src="/videos/orphanage-centre.mp4" type="video/mp4" />
-          <a href="/videos/orphanage-centre.mp4">{t("Fur fiidiyowga xarunta")}</a>
+          <a href="/videos/orphanage-centre.mp4">{t("Daawo muuqaalka xarunta")}</a>
         </video>
         <details className="orphanage-gallery">
           <summary>{t("Eeg")} {orphanageSlides.length} {t("sawir oo xarunta ah")}</summary>

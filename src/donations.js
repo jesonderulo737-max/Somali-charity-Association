@@ -2,7 +2,7 @@ import givingPrograms from './giving-programs.json' with {type:'json'};
 import {validAmount} from './calculations.js';
 
 export {givingPrograms};
-export const programLabel=(name)=>({'Where most needed':'Meesha baahidu ugu badan tahay','Water relief':'Gurmadka biyaha','Education and orphan care':'Waxbarashada iyo daryeelka agoonta','Ramadan iftar':'Af-furka Ramadaanka','Eid support':'Taageerada Ciidda','Zakat al-Fitr':'Sakada Fidriga','Sadaqah':'Sadaqo'}[name]??name);
+export const programLabel=(name)=>({'Where most needed':"Halka baahidu ugu badan tahay",'Water relief':'Gurmadka biyaha','Education and orphan care':'Waxbarashada iyo daryeelka agoonta','Ramadan iftar':"Afurka Ramadaanka",'Eid support':'Taageerada Ciidda','Zakat al-Fitr':'Sakada Fidriga','Sadaqah':'Sadaqo'}[name]??name);
 export const paymentMethods = [
   {id:'evc',name:'EVC Plus',recipient:'616 666 744',number:'616666744',prefix:'712'},
   {id:'mpesa',name:'M-Pesa',recipient:'0712828308',number:'0712828308',accountName:'Abdullahi Mahamed'},
@@ -19,10 +19,10 @@ export function dialLink(code){return code?`tel:${encodeURIComponent(code)}`:nul
 export function whatsappLink(message){return 'https://wa.me/252616666744?text='+encodeURIComponent(message);}
 export function validSenderPhone(value){const phone=String(value??'').trim();return /^[+0-9 ()-]+$/.test(phone)&&/^\+?\d{7,15}$/.test(phone.replace(/[ ()-]/g,''));}
 export function reportMessage({program,amount,method,senderPhone='',dedication='',email='',updates,translate=text=>text}){
-  return [translate('Salaan SCO, waxaan rabaa in la hubiyo deeqdayda.'),
-    translate('Mashruuca')+': '+translate(programLabel(program.name)),translate('Cadadka laga doortay bogga')+': USD '+amountText(amount),
+  return [translate("Assalaamu calaykum. Fadlan iga hubiya deeq aan idiin soo diray."),
+    translate('Mashruuca')+': '+translate(programLabel(program.name)),translate("Qaddarka aan doortay")+': USD '+amountText(amount),
     translate('Habka lacag-bixinta')+': '+method.name,translate('Qaataha')+': '+method.recipient,
-    translate('Lambarka lacagta laga diray')+': '+senderPhone.trim(),dedication.trim()?translate('Sadaqada waxaa loogu talagalay')+': '+dedication.trim():null,email.trim()?translate('Iimaylka rasiidhka marka la xaqiijiyo')+': '+email.trim():null,
-    updates&&email.trim()?translate('Waxaan rabaa farriimo iimayl ah marka deeq-bixin cusub bilaabato.'):null,
-    translate('Fadlan xaqiiji helitaanka lacagta marka wareejinta la hubiyo.')].filter(Boolean).join('\n');
+    translate("Lambarka aan lacagta ka diray")+': '+senderPhone.trim(),dedication.trim()?translate("Qofka aan sadaqada u bixiyey")+': '+dedication.trim():null,email.trim()?translate("Iimaylka aan rasiidhka ku helayo")+': '+email.trim():null,
+    updates&&email.trim()?translate("Fadlan iimayl iigu soo dira marka aad bilowdaan ururin cusub oo deeqo ah."):null,
+    translate("Fadlan ii soo sheega marka ay deeqdu idin soo gaadho.")].filter(Boolean).join('\n');
 }
