@@ -1,6 +1,11 @@
 import React from 'react';
+import {useLanguage} from './Language.jsx';
 export const facebook='https://www.facebook.com/somali.charity1/';
 export const youtube='https://www.youtube.com/@AliKhadaab1/videos';
 export const visitAddress = 'Ceelasha biyaha, Qoor suul';
-export function Contact({page=false}){const Heading=page?'h1':'h2';return <section className="section contact" id="contact"><div><span className="eyebrow">URURKA SAMAFALKA SOOMAALIYEED</span><Heading>La xiriir SCO</Heading><p lang="en">Based in Mogadishu</p></div><div className="contact-details"><div><span lang="en">Visit Us</span><strong lang="so" translate="no" className="notranslate">{visitAddress}</strong></div><div><span>Iimayl</span><a href="mailto:info@charity.so">info@charity.so</a></div><div><span>Taleefan</span><a href="tel:+252616666744">61 6666744</a></div><div><span>Goobaha aan ka hawlgalno</span><strong>Muqdisho · Boosaaso · Hargeysa</strong></div><p><a href={facebook+'about'} target="_blank" rel="noopener noreferrer">Ka eeg xogta xiriirka Facebook →</a></p></div></section>}
-export function SocialLinks(){return <><a href={facebook} target="_blank" rel="noopener noreferrer">Facebook</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube</a><a href="/xiriir">Nala soo xiriir</a></>}
+export function Contact({page=false}){
+ const {t}=useLanguage();
+ const Heading=page?'h1':'h2';return <section className="section contact" id="contact"><div><span className="eyebrow">{t("URURKA SAMAFALKA SOOMAALIYEED")}</span><Heading>{t("La xiriir SCO")}</Heading><p>{t("Waxaan xarun ku leenahay Muqdisho")}</p></div><div className="contact-details"><div><span>{t("Nagu soo booqo")}</span><strong lang="so" translate="no" className="notranslate">{visitAddress}</strong></div><div><span>{t("Iimayl")}</span><a href="mailto:info@charity.so">info@charity.so</a></div><div><span>{t("Taleefan")}</span><a href="tel:+252616666744">61 6666744</a></div><div><span>{t("Goobaha aan ka hawlgalno")}</span><strong>{t("Muqdisho · Boosaaso · Hargeysa")}</strong></div><p><a href={facebook+'about'} target="_blank" rel="noopener noreferrer">{t("Ka eeg xogta xiriirka Facebook →")}</a></p></div></section>}
+export function SocialLinks(){
+ const {t}=useLanguage();
+ return <><a href={facebook} target="_blank" rel="noopener noreferrer">Facebook</a><a href={youtube} target="_blank" rel="noopener noreferrer">YouTube</a><a href="/xiriir">{t("Nala soo xiriir")}</a></>}

@@ -18,11 +18,11 @@ export function paymentCode(method,value){if(!method?.prefix||!validAmount(value
 export function dialLink(code){return code?`tel:${encodeURIComponent(code)}`:null;}
 export function whatsappLink(message){return 'https://wa.me/252616666744?text='+encodeURIComponent(message);}
 export function validSenderPhone(value){const phone=String(value??'').trim();return /^[+0-9 ()-]+$/.test(phone)&&/^\+?\d{7,15}$/.test(phone.replace(/[ ()-]/g,''));}
-export function reportMessage({program,amount,method,senderPhone='',dedication='',email='',updates}){
-  return ['Salaan SCO, waxaan rabaa in la hubiyo deeqdayda.',
-    'Mashruuca: '+programLabel(program.name),'Cadadka laga doortay bogga: USD '+amountText(amount),
-    'Habka lacag-bixinta: '+method.name,'Qaataha: '+method.recipient,
-    'Lambarka lacagta laga diray: '+senderPhone.trim(),dedication.trim()?'Sadaqada waxaa loogu talagalay: '+dedication.trim():null,email.trim()?'Iimaylka rasiidhka marka la xaqiijiyo: '+email.trim():null,
-    updates&&email.trim()?'Waxaan rabaa farriimo iimayl ah marka deeq-bixin cusub bilaabato.':null,
-    'Fadlan xaqiiji helitaanka lacagta marka wareejinta la hubiyo.'].filter(Boolean).join('\n');
+export function reportMessage({program,amount,method,senderPhone='',dedication='',email='',updates,translate=text=>text}){
+  return [translate('Salaan SCO, waxaan rabaa in la hubiyo deeqdayda.'),
+    translate('Mashruuca')+': '+translate(programLabel(program.name)),translate('Cadadka laga doortay bogga')+': USD '+amountText(amount),
+    translate('Habka lacag-bixinta')+': '+method.name,translate('Qaataha')+': '+method.recipient,
+    translate('Lambarka lacagta laga diray')+': '+senderPhone.trim(),dedication.trim()?translate('Sadaqada waxaa loogu talagalay')+': '+dedication.trim():null,email.trim()?translate('Iimaylka rasiidhka marka la xaqiijiyo')+': '+email.trim():null,
+    updates&&email.trim()?translate('Waxaan rabaa farriimo iimayl ah marka deeq-bixin cusub bilaabato.'):null,
+    translate('Fadlan xaqiiji helitaanka lacagta marka wareejinta la hubiyo.')].filter(Boolean).join('\n');
 }

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
+import {english} from '../src/english.js';
+import {slides} from '../src/hero-content.js';
+import {pageRoutes} from '../src/routes.js';
 import {categoryLabels,campaignFilters,batchLabels,filterCampaigns,filterPhotos,campaignProgram,photoDate,somaliValidation,clearValidation} from '../src/localization.js';
 import {givingPrograms,programLabel,selectedProgram,reportMessage,paymentMethods} from '../src/donations.js';
 const json=async path=>JSON.parse(await readFile(new URL('../'+path,import.meta.url),'utf8'));
@@ -45,15 +48,41 @@ test('every JSX file parses and has no unbound non-browser identifiers',async()=
  }
 });
 
-test('all source JSON parses and known English interface regressions stay absent',async()=>{
+test('Somali remains the default and its source has no stale English interface copy',async()=>{
  const files=await readdir(new URL('../src',import.meta.url));
  for(const file of files.filter(f=>f.endsWith('.json')))await json('src/'+file);
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.match(html,/<html lang="so">/);
  const english=/\b(?:We distributed|We have started|Our Halyeeyada|Children holding|Payment reference|Choose how to donate|View photo|Show all|people supported|families fed|e\.g\.)\b/;
- for(const file of files.filter(f=>/\.(jsx|js|json)$/.test(f))){assert.doesNotMatch(await readFile(new URL('../src/'+file,import.meta.url),'utf8'),english,file);}
+ for(const file of files.filter(f=>f!=='english.js'&&/\.(jsx|js|json)$/.test(f))){assert.doesNotMatch(await readFile(new URL('../src/'+file,import.meta.url),'utf8'),english,file);}
 });
 
 test('reduced motion and hidden-page autoplay guards remain in place',async()=>{
  const source=await readFile(new URL('../src/HeroSlideshow.jsx',import.meta.url),'utf8'),css=await readFile(new URL('../src/styles.css',import.meta.url),'utf8');
  assert.match(source,/prefers-reduced-motion: reduce/);assert.match(source,/if\(reducedMotion\|\|!visible\)return/);assert.match(source,/clearInterval\(timer\)/);assert.match(source,/removeEventListener\('change',motionChanged\)/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/animation:none!important/);
+});
+
+test('English covers public routes, project and news copy, and every hero slide',async()=>{
+ const campaigns=await json('src/campaigns.json'),news=await json('src/news.json');
+ const required=[
+  ...pageRoutes.flatMap(({label,description})=>[label,description]),
+  ...slides.flatMap(({label,title,description,alt,detail,unit,scope})=>[label,title,description,alt,detail,unit,scope]),
+  ...campaigns.flatMap(({title,description})=>[title,description]),
+  ...news.flatMap(({title,category,summary,body,context,alt,sourceNote,linkLabel})=>[title,category,summary,...body,context,alt,sourceNote,linkLabel])
+ ];
+ for(const copy of new Set(required.filter(Boolean))){
+  if(copy==='Somali Charity Organization'||copy.startsWith('Korontada · '))continue;
+  assert.ok(Object.hasOwn(english,copy),'Missing English translation: '+copy);
+ }
+});
+
+test('English donation verification preserves payment details and optional consent',()=>{
+ const draft=reportMessage({
+  program:selectedProgram('Ramadan iftar'),amount:5,method:paymentMethods[0],senderPhone:'0612345678',
+  dedication:'Amina',email:'example@example.com',updates:true,translate:text=>english[text]??text
+ });
+ assert.match(draft,/Project: Ramadan iftar/);
+ assert.match(draft,/Recipient: 616 666 744/);
+ assert.match(draft,/Sender phone number: 0612345678/);
+ assert.match(draft,/This sadaqah is dedicated to: Amina/);
+ assert.match(draft,/email updates when a new donation round opens/);
 });

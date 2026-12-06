@@ -344,3 +344,25 @@ dialog {
   background: var(--navy);
 }
 .orphanage-evidence .orphanage-gallery { margin-top: 16px; }
+
+.language-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.language-toggle:hover { color: var(--link); }
+.language-short, .site-header .menu-theme { display: none; }
+@media (max-width: 430px) {
+  .site-header .header-theme { display: none; }
+  .site-header .menu-theme { display: block; padding: 4px 12px; }
+}
+@media (max-width: 360px) {
+  .language-full { display: none; }
+  .language-short { display: inline; }
+}

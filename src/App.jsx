@@ -1,4 +1,5 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useLanguage} from './Language.jsx';
 import {Campaigns,VideoDialog} from './Campaigns.jsx';
 import {About} from './About.jsx';
 import {News,NewsArticle} from './News.jsx';
@@ -16,8 +17,12 @@ import {givingPrograms,selectedProgram,amountText,programLabel} from './donation
 import {campaignProgram} from './localization.js';
 import {resolveRoute,legacyPages} from './routes.js';
 const causes=givingPrograms.map(p=>p.name);
-function Breadcrumb({route}){return <nav className="breadcrumbs" aria-label="Halka aad joogto"><a href="/">Bogga hore</a><span aria-hidden="true">/</span>{route.id==='article'&&<><a href="/wararka">Wararka</a><span aria-hidden="true">/</span></>}<span aria-current="page">{route.id==='article'?'Warka':route.label}</span></nav>;}
+function Breadcrumb({route}){
+ const {t}=useLanguage();
+ return <nav className="breadcrumbs" aria-label={t("Halka aad joogto")}><a href="/">{t("Bogga hore")}</a><span aria-hidden="true">/</span>{route.id==='article'&&<><a href="/wararka">{t("Wararka")}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(route.id==='article'?'Warka':route.label)}</span></nav>;}
 function PageContent({route,onWatch,onSupport}){
+ const {t}=useLanguage();
+
  switch(route.id){
   case 'projects':return <Campaigns page onWatch={onWatch} onSupport={onSupport}/>;
   case 'news':return <News page/>;
@@ -29,10 +34,12 @@ function PageContent({route,onWatch,onSupport}){
   case 'zakat':return <Zakat/>;
   case 'sponsorship':return <Sponsorship/>;
   case 'contact':return <Contact page/>;
-  default:return <section className="section not-found"><span className="eyebrow">404</span><h1>Boggan lama helin.</h1><p>Bogga aad raadineyso ma jiro ama cinwaankiisa ayaa is beddelay.</p><a className="primary" href="/">Ku noqo bogga hore</a></section>;
+  default:return <section className="section not-found"><span className="eyebrow">404</span><h1>{t("Boggan lama helin.")}</h1><p>{t("Bogga aad raadineyso ma jiro ama cinwaankiisa ayaa is beddelay.")}</p><a className="primary" href="/">{t("Ku noqo bogga hore")}</a></section>;
  }
 }
 export function App(){
+ const {t}=useLanguage();
+
  const [screen,setScreen]=useState(()=>({route:resolveRoute(window.location.pathname,window.location.hash),key:0}));
  const [cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
  const scrollTarget=useRef(window.history.state?.scoScrollY??0);
@@ -59,12 +66,15 @@ export function App(){
  },[]);
  useLayoutEffect(()=>{
   setDonation(false);setVideo(null);
-  document.title=(route.id==='home'?'SCO — Ururka Samafalka Soomaaliyeed':route.label+' — SCO');
-  document.querySelector('meta[name="description"]')?.setAttribute('content',route.description??route.label);
   const target=route.id==='home'?document.querySelector('main'):document.querySelector('main h1');target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true});window.scrollTo({top:scrollTarget.current,left:0,behavior:'instant'});
  },[screen.key,route]);
+ useEffect(()=>{
+  const label=t(route.label);
+  document.title=route.id==='home'?'SCO — '+t('Ururka Samafalka Soomaaliyeed'):label+' — SCO';
+  document.querySelector('meta[name="description"]')?.setAttribute('content',t(route.description??route.label));
+ },[route,t]);
  function changeCause(name){setCause(name);const program=selectedProgram(name);setAmount(program.minimumUSD===null?'':String(program.minimumUSD));}
  function supportProgram(category){changeCause(campaignProgram(category));setDonation(true);}
- const giving=<section className="giving giving-direct" id="giving" aria-label="Dooro deeqdaada"><div><h2>Taageer mashruuc</h2><p>Dooro mashruuc si aad u aragto hababka deeq-bixinta.</p></div><label className="sr-only" htmlFor="cause">Dooro mashruuc aad taageerayso</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>Dooro mashruuc</option>{causes.map(c=><option key={c} value={c}>{programLabel(c)}{selectedProgram(c).minimumUSD===null?' — xaqiiji cadadka':' — laga bilaabo $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>Hadda sadaqa bixi →</button></section>;
- return <><a className="skip" href="#main">U gudub nuxurka</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
+ const giving=<section className="giving giving-direct" id="giving" aria-label={t("Dooro deeqdaada")}><div><h2>{t("Taageer mashruuc")}</h2><p>{t("Dooro mashruuc si aad u aragto hababka deeq-bixinta.")}</p></div><label className="sr-only" htmlFor="cause">{t("Dooro mashruuc aad taageerayso")}</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>{t("Dooro mashruuc")}</option>{causes.map(c=><option key={c} value={c}>{t(programLabel(c))}{selectedProgram(c).minimumUSD===null?' — '+t('xaqiiji cadadka'):' — '+t('laga bilaabo')+' $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>{t("Hadda sadaqa bixi →")}</button></section>;
+ return <><a className="skip" href="#main">{t("U gudub nuxurka")}</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
 }

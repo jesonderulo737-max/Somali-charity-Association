@@ -1,10 +1,10 @@
 import React, {useState} from 'react';
+import {useLanguage} from './Language.jsx';
 import {zakatEstimate} from './calculations.js';
 
 const copy = {
   so: {
     title: 'Qiyaasta sakada',
-    language: 'English',
     intro: 'Geli saddexdan qaddar oo doollar Maraykan ah (USD).',
     fields: [
       ['Hantida la sakaynayo ($)', 'Isku dar qiimaha lacagta, kaydka iyo hantida kale ee sakadu ku waajibayso.'],
@@ -24,7 +24,6 @@ const copy = {
   },
   en: {
     title: 'Zakat calculator',
-    language: 'Soomaali',
     intro: 'Enter these three amounts in US dollars (USD).',
     fields: [
       ['Zakatable assets ($)', 'Add up the value of cash, savings, and other assets subject to Zakat.'],
@@ -47,7 +46,7 @@ const copy = {
 const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
 
 export function Zakat() {
-  const [language, setLanguage] = useState('so');
+  const {language} = useLanguage();
   const [assets, setAssets] = useState('');
   const [debts, setDebts] = useState('');
   const [threshold, setThreshold] = useState('');
@@ -63,14 +62,6 @@ export function Zakat() {
   return (
     <section className="zakat section" id="zakat" lang={language} translate="no">
       <div>
-        <button
-          type="button"
-          className="copy-button zakat-language"
-          lang={language === 'so' ? 'en' : 'so'}
-          onClick={() => setLanguage(language === 'so' ? 'en' : 'so')}
-        >
-          {text.language}
-        </button>
         <h1>{text.title}</h1>
         <p>{text.intro}</p>
         <div className="zakat-guide">

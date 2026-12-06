@@ -58,3 +58,6 @@ SCO explicitly asked to stop putting all content on one long page. This supersed
 
 ## Header and appearance — 15 November 2026
 Keep desktop navigation visible without Liiska, with an explicit dropdown chevron. Compact mobile menu has an icon. Hide the header during scrolling and reveal after 1.5 seconds idle, keeping focused/open menus available. Persist light/dark mode and keep forms, dialogs, and content readable. Root URL starts on Home while direct links and history remain usable.
+
+## Site-wide Somali and English — 6 December 2026
+Keep Somali as the default and put a site-owned language switch in the shared header on phones, tablets, and desktop. Persist the choice across navigation and reloads. Use the selected language for page content, controls, accessibility labels, donation instructions, and the Zakat calculator. Add English copy in src/english.js when updating Somali content. Preserve names, place names, payment details, and original source excerpts.
