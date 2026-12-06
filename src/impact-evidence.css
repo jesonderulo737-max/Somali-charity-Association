@@ -1,0 +1,31 @@
+/* Public impact, reporting and donor information. */
+.evidence-impact{background:#102d40;color:#f8fafb;}
+.evidence-heading{display:grid;grid-template-columns:1fr minmax(200px,.55fr);align-items:end;gap:20px 44px;margin-bottom:28px;}
+.evidence-heading .eyebrow{color:#ffbe78;}
+.evidence-heading h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-.04em;margin:0;color:#fff;}
+.evidence-heading p{color:#d2e4e8;margin:0;line-height:1.6;}
+.evidence-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.evidence-stat{padding:clamp(18px,2.5vw,30px);min-width:0;display:flex;flex-direction:column;background:#ffffff09;border:1px solid #ffffff28;border-radius:16px;}
+.evidence-stat>strong{display:block;font-size:clamp(30px,3.5vw,54px);line-height:1.06;letter-spacing:-.05em;color:#ffb04f;font-variant-numeric:tabular-nums;}
+.evidence-stat h3{font-size:clamp(16px,1.6vw,22px);color:#fff;margin:14px 0 8px;line-height:1.3;}
+.evidence-stat p{color:#cfe0e4;font-size:13px;flex:1;line-height:1.55;}
+.evidence-link,.evidence-more{color:#fff;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:650;}
+.evidence-link{margin-top:12px;}
+.evidence-notes{margin:22px 0 0;color:#cfdee4;font-size:13px;line-height:1.65;}
+.evidence-notes summary{cursor:pointer;font-weight:700;width:fit-content;min-height:30px;}
+.evidence-notes p{max-width:900px;margin:6px 0;}
+.evidence-more{display:inline-block;margin-top:20px;color:#ffbc76;}
+.donor-guidance{background:var(--surface-soft);}
+.donor-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px 20px;}
+.donor-questions details{padding:18px 22px;border:1px solid var(--border);border-radius:14px;background:var(--card);min-width:0;}
+.donor-questions summary{cursor:pointer;font-size:16px;font-weight:700;line-height:1.45;min-height:28px;}
+.donor-questions p{margin:14px 0 4px;line-height:1.65;font-size:14px;}
+.donor-questions details[open]{box-shadow:var(--shadow);}
+.financial-transparency-inner{display:flex;justify-content:space-between;gap:28px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:clamp(24px,4vw,46px);}
+.financial-transparency-inner p{max-width:680px;line-height:1.65;margin-bottom:0;}
+.financial-transparency-inner h2{font-size:clamp(24px,3vw,36px);}
+.financial-transparency-inner .primary{flex-shrink:0;}
+.evidence-impact a:focus-visible,.evidence-impact summary:focus-visible{outline:2px solid #ffb04f;outline-offset:4px;}
+@media(max-width:1050px){.evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.evidence-heading,.donor-questions{grid-template-columns:1fr;}.evidence-stat{padding:18px;}.evidence-grid{gap:10px;}.financial-transparency-inner{flex-direction:column;align-items:flex-start;}}
+@media(max-width:350px){.evidence-grid{grid-template-columns:1fr;}}

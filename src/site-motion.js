@@ -1,7 +1,7 @@
 // Progressive enhancement: no content is hidden while waiting for JavaScript.
 const targets = [
  '#main .section-heading', '#main .sco-intro > div',
- '#main .sco-cause', '#main .sco-impact > div', '#main .home-engagement li',
+ '#main .evidence-heading', '#main .evidence-stat', '#main .financial-transparency-inner', '#main .donor-questions details', '#main .sco-cause', '#main .sco-impact > div', '#main .home-engagement li',
  '#main .news-grid article', '#main .program-grid article', '#main .school-grid figure',
  '#main .purpose-grid article', '#main .service-atlas', '#main .activity-cards article',
  '#main .graduate-feature', '#main .graduate-cohorts article',

@@ -5,7 +5,7 @@ export const moreLinks=[['Hawlaha','/hawlaha'],['Sakada','/sakada'],['Nala soo x
 const groups=[
  ['Annaga nagu saabsan',[['Nagu saabsan','/nagu-saabsan'],['Nala soo xiriir','/xiriir']]],
  ['Waxqabadkeenna',[['Mashaariicda','/mashaariicda'],['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sawirrada','/sawirrada']]],
- ['Saameynteenna',[['Hawlaha','/hawlaha'],['Ardayda qalinjabisay','/ardayda'],['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
+ ['Saameynteenna',[['Saameyn iyo isla-xisaabtan','/hawlaha'],['Ardayda qalinjabisay','/ardayda'],['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
  ['Ka qayb qaado',[['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']]]
 ];
 export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
