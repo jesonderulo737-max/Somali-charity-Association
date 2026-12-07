@@ -42,11 +42,21 @@ export default async function handler(req, res) {
   const mail = emailConfig(process.env, config);
   const action = req.query?.action;
   if (req.method === 'GET' && action !== 'content') {
-    return reply(res, 200, { subscriptions: !!mail, staff: staffEnabled(), cardPayments: false });
+    let sadaqahReminders = false;
+    if (mail && config) {
+      try { sadaqahReminders = await reminderAvailable(await checkedStore(config, storeFor(config))); }
+      catch (error) { console.error('SCO reminder readiness error', error?.name ?? 'Unknown'); }
+    }
+    return reply(res, 200, { subscriptions: !!mail, staff: staffEnabled(), cardPayments: false, sadaqahReminders, publishedContent: !!config });
   }
   if (!['GET','POST'].includes(req.method)) {
     res.setHeader('Allow', 'GET, POST');
     return reply(res, 405, { error: 'method' });
+  }
+  // The public site ships its own content. An unconfigured optional CMS is
+  // a supported static-only mode, not a successful database query.
+  if (req.method === 'GET' && action === 'content' && !config) {
+    return reply(res, 200, { news: [], projects: [], media: [], settings: [], source: 'static', contentAvailable: false });
   }
   try {
     if (!config) throw new RequestError(503, 'unavailable');
@@ -63,7 +73,7 @@ export default async function handler(req, res) {
       throw new RequestError(403, 'origin');
     }
     const db = await checkedStore(config, storeFor(config));
-    if (req.method === 'GET') return reply(res, 200, await publicData(db));
+    if (req.method === 'GET') return reply(res, 200, { ...await publicData(db), source: 'database', contentAvailable: true });
     if (isWebhook) {
       await handleBrevoEvent(db, jsonBody(req));
       return res.status(204).end();

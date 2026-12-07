@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useLanguage } from './Language.jsx';
 import { articlePath } from './routes.js';
 
-const initial = { news: [], projects: [], settings: [], media: [], loading: true };
+const initial = { news: [], projects: [], settings: [], media: [], loading: true, contentAvailable: null };
 const ContentContext = createContext(initial);
 
 export function PublishedContentProvider({ children }) {
@@ -15,7 +15,7 @@ export function PublishedContentProvider({ children }) {
     }).then(data => {
       if (!controller.signal.aborted) setContent({ ...initial, ...data, loading: false });
     }).catch(() => {
-      if (!controller.signal.aborted) setContent({ ...initial, loading: false });
+      if (!controller.signal.aborted) setContent({ ...initial, loading: false, contentAvailable: false });
     });
     return () => controller.abort();
   }, []);
@@ -39,10 +39,11 @@ export function PublishedNewsCard({ record, heading: Heading = 'h2' }) {
 }
 
 export function PublishedNewsArticle({ slug }) {
-  const { news, loading } = usePublishedContent();
+  const { news, loading, contentAvailable } = usePublishedContent();
   const { language, t } = useLanguage();
   const record = news.find(entry => entry.slug === slug);
   if (loading) return <section className="section" role="status">{language === 'so' ? 'Warka waa la soo wadaa…' : 'Loading article…'}</section>;
+  if (!record && contentAvailable === false) return <section className="section" role="status"><h1>{language === 'so' ? 'Warkan hadda lama heli karo.' : 'This article is temporarily unavailable.'}</h1><a className="text-button" href="/wararka">{t('← Ku noqo wararka')}</a></section>;
   if (!record) return <section className="section not-found"><h1>{t('Boggan lama helin.')}</h1><a className="text-button" href="/wararka">{t('← Ku noqo wararka')}</a></section>;
   return <article className="section news-article-page"><div className="article-heading"><h1>{record['title_' + language]}</h1></div>
     <div className="news-article-body">{record['body_' + language].split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
