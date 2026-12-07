@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {useLanguage,LanguageToggle} from './Language.jsx';
 import {SiteNavigation} from './SiteNavigation.jsx';
 export function SiteHeader({currentPath,onDonate}){
- const {t}=useLanguage();
+ const {t,locale}=useLanguage();
 
  const [open,setOpen]=useState(false),[hidden,setHidden]=useState(false);
  const [theme,setTheme]=useState(()=>document.documentElement.dataset.theme==='dark'?'dark':'light');
@@ -32,7 +32,7 @@ export function SiteHeader({currentPath,onDonate}){
   document.addEventListener('keydown',escape);return()=>document.removeEventListener('keydown',escape);
  },[open]);
  const themeControl=<button type="button" className="theme-toggle" onClick={()=>setTheme(theme==='light'?'dark':'light')} aria-label={t(theme==='light'?"Shid muuqaalka madow":"Shid muuqaalka iftiinka leh")} title={t(theme==='light'?'Muuqaalka madow':"Muuqaalka iftiinka leh")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">{theme==='light'?<path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/>:<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></>}</svg></button>;
- return <header ref={header} className={`site-header${hidden?' header-hidden':''}`}>
+ return <><header ref={header} className={`site-header${hidden?' header-hidden':''}`}>
   <a className="brand" href="/" aria-label={t("Bogga hore ee SCO")}><img src="/sco-logo.jpeg" alt={t("Astaanta SCO")}/><span>SCO<small>{t("Ururka Samafalka Soomaaliyeed")}</small></span></a>
   <SiteNavigation open={open} currentPath={currentPath} onNavigate={()=>setOpen(false)} mobileTools={themeControl}/>
   <div className="header-actions">
@@ -50,5 +50,5 @@ export function SiteHeader({currentPath,onDonate}){
    <button className="menu" aria-label={t(open?'Xir liiska':'Liiska')} aria-expanded={open} aria-controls="main-nav" onClick={()=>setOpen(!open)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={open?'m6 6 12 12M6 18 18 6':'M4 6h16M4 12h16M4 18h16'}/></svg><span>{t(open?'Xir':'Liiska')}</span></button>
    <button className="primary header-donate" onClick={onDonate}>{t("Sadaqa bixi")}</button>
   </div>
- </header>;
+ </header>{locale==='ar'&&<div className="ngo-locale-notice" lang="ar">النسخة العربية تجريبية؛ بعض المحتوى القديم وخدمات التبرع والبريد متاحة بالإنجليزية أو الصومالية.</div>}</>;
 }

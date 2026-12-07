@@ -19,10 +19,10 @@ export function HeroSlideshow({onDonate}){
  const move=delta=>{setPaused(true);setIndex(i=>(i+delta+slides.length)%slides.length);};
  return <section className="sco-hero" id="home" aria-label={t("Mashaariicda SCO")}>
   <div className="sco-hero-copy">
-   <span className="eyebrow">SOMALI CHARITY ORGANIZATION</span>
-   <h1>{t("Taageer bulshooyinka Soomaaliyeed.")}</h1>
-   <p>{t("Biyo nadiif ah, raashin, waxbarasho iyo daryeelka agoonta — sadaqadaadu waxay naga caawisaa inaan taageerno qoysaska Soomaaliyeed.")}</p>
-   <div className="sco-hero-actions"><button type="button" className="primary" onClick={onDonate}>{t("Sadaqa bixi")}</button><a className="sco-hero-secondary" href="/mashaariicda">{t("Eeg mashaariicdeenna →")}</a></div>
+   <span className="eyebrow">{t("Ururka Samafalka Soomaaliyeed")}</span>
+   <h1>{t("Nolol sharaf leh, mustaqbal rajo leh.")}</h1>
+   <p>{t("Ururka Samafalka Soomaaliyeed wuxuu taageeraa carruurta iyo qoysaska u baahan biyo, cunto, waxbarasho iyo daryeel.")}</p>
+   <div className="sco-hero-actions"><button type="button" className="primary" onClick={onDonate}>{t("Sadaqa bixi")}</button><a className="sco-hero-secondary" href="/mashaariicda">{t("Eeg mashaariicdeenna →")}</a><a className="sco-hero-secondary" href="/nagu-saabsan">{t("Annaga nagu saabsan")}</a><a className="sco-hero-secondary" href="/xiriir">{t("Nala soo xiriir")}</a></div>
   </div>
   <div className="sco-hero-media" onMouseEnter={()=>setEngaged(true)} onMouseLeave={()=>setEngaged(false)} onFocusCapture={()=>setEngaged(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setEngaged(false);}}>
    <div className="sco-hero-image"><img key={current.id} src={current.image} alt={t(current.alt)} fetchPriority={index===0?'high':'auto'}/></div>

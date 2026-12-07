@@ -1,11 +1,13 @@
 import React,{useEffect,useRef} from 'react';
 import {useLanguage} from './Language.jsx';
+import {projectAreas,institutionPages,reportPages,areaPath,institutionPath,reportPath} from './ngo-content.js';
 export const primaryLinks=[['Bogga hore','/'],['Wararka','/wararka']];
 export const moreLinks=[['Hawlaha','/hawlaha'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']];
 const groups=[
- ['Annaga nagu saabsan',[['Nagu saabsan','/nagu-saabsan'],['Nala soo xiriir','/xiriir']]],
- ['Waxqabadkeenna',[['Mashaariicda','/mashaariicda'],['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sawirrada','/sawirrada']]],
- ['Saameynteenna',[['Saameyn iyo isla-xisaabtan','/hawlaha'],['Ardayda qalinjabisay','/ardayda'],['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
+ ['Annaga nagu saabsan',[['Annaga nagu saabsan','/nagu-saabsan'],...institutionPages.map(p=>[p.title,institutionPath(p.slug)]),['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
+ ['Waxqabadkeenna',[['Mashaariicdeenna','/mashaariicda'],...projectAreas.map(p=>[p.title,areaPath(p.slug)]),['Sawirrada','/sawirrada']]],
+ ['Saameynteenna',[['Bogga waxqabadka','/saameyn'],['Hawlaha','/hawlaha'],['Ardayda qalinjabisay','/ardayda']]],
+ ['Isla-xisaabtan',[['Isla-xisaabtan iyo caddeyn','/isla-xisaabtan'],...reportPages.map(p=>[p.title,reportPath(p.slug)])]],
  ['Ka qayb qaado',[['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']]]
 ];
 export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
@@ -28,6 +30,7 @@ export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
    <div>{links.map(([label,href])=><a key={href} href={href} aria-current={currentPath===href?'page':undefined} onClick={navigate}>{t(label)}</a>)}</div>
   </details>)}
   <a href="/wararka" aria-current={currentPath==='/wararka'?'page':undefined} onClick={navigate}>{t("Wararka")}</a>
+  <a href="/xiriir" aria-current={currentPath==='/xiriir'?'page':undefined} onClick={navigate}>{t("Nala soo xiriir")}</a>
   <div className="menu-theme">{mobileTools}</div>
  </nav>;
 }

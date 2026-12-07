@@ -18,15 +18,21 @@ import {givingPrograms,selectedProgram,amountText,programLabel} from './donation
 import {campaignProgram} from './localization.js';
 import {resolveRoute,legacyPages} from './routes.js';
 import {installSiteMotion} from './site-motion.js';
+import {ProjectGrid,ProjectDetail,InstitutionDetail,TransparencyPage,ImpactPage} from './NgoPages.jsx';
 const causes=givingPrograms.map(p=>p.name);
 function Breadcrumb({route}){
  const {t}=useLanguage();
  return <nav className="breadcrumbs" aria-label={t("Bogga aad joogto")}><a href="/">{t("Bogga hore")}</a><span aria-hidden="true">/</span>{['article','published-article'].includes(route.id)&&<><a href="/wararka">{t("Wararka")}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{t(['article','published-article'].includes(route.id)?'Warka':route.label)}</span></nav>;}
-function PageContent({route,onWatch,onSupport}){
+function PageContent({route,onWatch,onSupport,onProgramDonate}){
  const {t}=useLanguage();
 
  switch(route.id){
-  case 'projects':return <><Campaigns page onWatch={onWatch} onSupport={onSupport}/><PublishedProjects/></>;
+  case 'projects':return <><section className="section ngo-project-overview"><div className="section-heading"><h1>{t('Mashaariicdeenna')}</h1></div><ProjectGrid/></section><Campaigns onWatch={onWatch} onSupport={onSupport}/><PublishedProjects/></>;
+  case 'project-detail':return <ProjectDetail project={route.project} onDonate={onProgramDonate}/>;
+  case 'institution-detail':return <InstitutionDetail item={route.item}/>;
+  case 'transparency':return <TransparencyPage/>;
+  case 'report-detail':return <TransparencyPage item={route.item}/>;
+  case 'impact':return <ImpactPage/>;
   case 'news':return <News page/>;
   case 'article':return <NewsArticle article={route.article}/>;
   case 'published-article':return <PublishedNewsArticle slug={route.slug}/>;
@@ -58,7 +64,7 @@ export function App(){
    if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    const anchor=event.target.closest?.('a[href]');if(!anchor||anchor.target||anchor.hasAttribute('download'))return;
    const href=anchor.getAttribute('href');if(href==='#main')return;
-   const url=new window.URL(anchor.href,window.location.href);if(url.origin!==window.location.origin)return;
+   const url=new window.URL(anchor.href,window.location.href);if(url.origin!==window.location.origin||['/staff','/supporter'].includes(url.pathname))return;
    if(url.hash&&!legacyPages[url.hash])return;
    const next=resolveRoute(url.pathname,url.hash);event.preventDefault();
    window.history.replaceState({...window.history.state,scoScrollY:window.scrollY},'',window.location.href);
@@ -85,5 +91,5 @@ export function App(){
  function changeCause(name){setCause(name);const program=selectedProgram(name);setAmount(program.minimumUSD===null?'':String(program.minimumUSD));}
  function supportProgram(category){changeCause(campaignProgram(category));setDonation(true);}
  const giving=<section className="giving giving-direct" id="giving" aria-label={t("Dooro deeqdaada")}><div><h2>{t("Mashruuc taageer")}</h2><p>{t("Dooro mashruuca aad rabto inaad sadaqadaada ku bixiso.")}</p></div><label className="sr-only" htmlFor="cause">{t("Dooro mashruuca aad taageerayso")}</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>{t("Dooro mashruuc")}</option>{causes.map(c=><option key={c} value={c}>{t(programLabel(c))}{selectedProgram(c).minimumUSD===null?' — '+t("hubi qaddarka"):' — '+t('laga bilaabo')+' $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>{t("Hadda sadaqa bixi →")}</button></section>;
- return <><div ref={progress} className="sco-scroll-progress" aria-hidden="true"/><a className="skip" href="#main">{t("U gudub qoraalka bogga")}</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving} onDonate={()=>setDonation(true)}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
+ return <><div ref={progress} className="sco-scroll-progress" aria-hidden="true"/><a className="skip" href="#main">{t("U gudub qoraalka bogga")}</a><SiteHeader currentPath={route.path} onDonate={()=>setDonation(true)}/><main id="main" tabIndex={-1}>{route.id==='home'?<Home giving={giving} onDonate={()=>setDonation(true)}/>:<div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram} onProgramDonate={name=>{changeCause(name);setDonation(true);}}/></div>}</main><SiteFooter/><VideoDialog program={video} onClose={()=>setVideo(null)}/><DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/></>;
 }

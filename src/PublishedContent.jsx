@@ -33,7 +33,7 @@ export function PublishedNewsCard({ record, heading: Heading = 'h2' }) {
   const { language, t } = useLanguage();
   const text = record['body_' + language].split(/\n\s*\n/)[0];
   const path = articlePath(record.slug);
-  return <article className="published-content-card"><div className="news-card-copy"><Heading><a href={path}>{record['title_' + language]}</a></Heading>
+  return <article className="published-content-card"><div className="news-card-copy">{record.published_at&&<time className="ngo-news-date" dateTime={record.published_at}>{record.published_at.slice(0,10)}</time>}<Heading><a href={path}>{record['title_' + language]}</a></Heading>
     <p>{text.length > 167 ? text.slice(0, 165).trim() + '…' : text}</p><a className="text-button" href={path}>{t('Akhri warkan →')}</a>
   </div></article>;
 }
@@ -44,7 +44,7 @@ export function PublishedNewsArticle({ slug }) {
   const record = news.find(entry => entry.slug === slug);
   if (loading) return <section className="section" role="status">{language === 'so' ? 'Warka waa la soo wadaa…' : 'Loading article…'}</section>;
   if (!record) return <section className="section not-found"><h1>{t('Boggan lama helin.')}</h1><a className="text-button" href="/wararka">{t('← Ku noqo wararka')}</a></section>;
-  return <article className="section news-article-page"><div className="article-heading"><h1>{record['title_' + language]}</h1></div>
+  return <article className="section news-article-page"><div className="article-heading">{record.published_at&&<time dateTime={record.published_at}>{record.published_at.slice(0,10)}</time>}<h1>{record['title_' + language]}</h1></div>
     <div className="news-article-body">{record['body_' + language].split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
     <a className="article-return text-button" href="/wararka">{t('← Ku noqo wararka')}</a>
   </article>;

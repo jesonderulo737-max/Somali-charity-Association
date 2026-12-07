@@ -5,7 +5,7 @@ import {pageRoutes,resolveRoute,legacyPages,articlePath} from '../src/routes.js'
 
 test('each website section has its own distinct route',()=>{
  const expected={'/':'home','/mashaariicda':'projects','/wararka':'news','/nagu-saabsan':'about','/sawirrada':'photos','/ardayda':'graduates','/hawlaha':'activities','/sakada':'zakat','/xiriir':'contact','/kafaala-qaadka':'sponsorship'};
- assert.equal(new Set(pageRoutes.map(p=>p.path)).size,Object.keys(expected).length);
+ assert.equal(new Set(pageRoutes.map(p=>p.path)).size,pageRoutes.length);assert.ok(pageRoutes.length>Object.keys(expected).length);
  for(const [path,id]of Object.entries(expected)){assert.equal(resolveRoute(path).id,id);assert.ok(resolveRoute(path).description);assert.equal(resolveRoute(path+'/').id,id);}
 });
 

@@ -8,12 +8,13 @@ import { LanguageProvider } from "./Language.jsx";
 import "./styles.css";
 import "./site-motion.css";
 import "./supporter.css";
+import "./ngo-design.css";
 
 const page = window.location.pathname.replace(/\/$/, "");
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <LanguageProvider>
+    <LanguageProvider allowArabic={page!=='/staff'&&page!=='/supporter'}>
       {page === "/staff" ? <StaffPortal/> : page === "/supporter" ? <SupporterPreferences/> : <PublishedContentProvider><App/></PublishedContentProvider>}
     </LanguageProvider>
   </React.StrictMode>,

@@ -72,6 +72,14 @@
     {
       "source": "/wararka/:id",
       "destination": "/index.html"
+    },
+    {
+      "source": "/:page(saameyn|isla-xisaabtan)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:area(mashaariicda|nagu-saabsan|isla-xisaabtan)/:id",
+      "destination": "/index.html"
     }
   ],
   "functions": {

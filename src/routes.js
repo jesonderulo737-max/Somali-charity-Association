@@ -1,4 +1,5 @@
 import news from './news.json' with {type:'json'};
+import {projectAreas,institutionPages,reportPages,areaPath,institutionPath,reportPath} from './ngo-content.js';
 export const pageRoutes=[
  {id:'home',path:'/',label:'Bogga hore',description:"Taageer hawlaha Ururka Samafalka Soomaaliyeed."},
  {id:'projects',path:'/mashaariicda',label:'Mashaariicda',description:'Mashaariicda biyaha, quudinta, Ciidda iyo afurka Ramadaanka.'},
@@ -10,6 +11,11 @@ export const pageRoutes=[
  {id:'zakat',path:'/sakada',label:'Sakada',description:"Xisaabi sakada hantidaada adigoo gelinaya hantida, deynta iyo nisaabka."},
  {id:'sponsorship',path:'/kafaala-qaadka',label:'Kafaala-qaadka agoonta',description:"Ka qayb qaado kafaala-qaadka guud ama kan waxbarashada ee xarumaha agoonta SCO."},
  {id:'contact',path:'/xiriir',label:'Nala soo xiriir',description:"Lambarka, iimaylka iyo cinwaanka SCO."}
+ ,{id:'impact',path:'/saameyn',label:'Bogga waxqabadka',description:'Xogta guud ee waxqabadka'},
+ {id:'transparency',path:'/isla-xisaabtan',label:'Isla-xisaabtan',description:'Warbixinno iyo dukumenti rasmi ah'},
+ ...projectAreas.map(project=>({id:'project-detail',path:areaPath(project.slug),label:project.title,description:project.description,project})),
+ ...institutionPages.map(item=>({id:'institution-detail',path:institutionPath(item.slug),label:item.title,description:item.title,item})),
+ ...reportPages.map(item=>({id:'report-detail',path:reportPath(item.slug),label:item.title,description:item.title,item}))
 ];
 export const legacyPages={'#home':'/','#programs':'/mashaariicda','#news':'/wararka','#about':'/nagu-saabsan','#scholarships':'/sawirrada','#graduates':'/ardayda','#activities':'/hawlaha','#zakat':'/sakada','#contact':'/xiriir'};
 export const articlePath=id=>'/wararka/'+encodeURIComponent(id);
