@@ -117,13 +117,13 @@ export function App(){
    ? <Home onProgramDonate={donateTo}/>
    : <div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram} onProgramDonate={donateTo} giving={giving}/></div>}
   </main>
-  <button className={'portal-quick'+(locale==='en'?' portal-quick-glossy':'')} type="button"
+  {route.id==='home'&&<button className={'portal-quick'+(locale==='en'?' portal-quick-glossy':'')} type="button"
    aria-label={locale==='en'?'Quick Donation':t('Deeq degdeg ah')} onClick={()=>donateTo('Where most needed')}>
    <span className={locale==='en'?'portal-quick-graphic':'portal-quick-icon'} aria-hidden="true">
     <img src="/icons/charity/quick-donation-glossy.webp" width="1448" height="1086" alt=""/>
    </span>
    {locale!=='en'&&t('Deeq degdeg ah')}
-  </button>
+  </button>}
   <SiteFooter/>
   <VideoDialog program={video} onClose={()=>setVideo(null)}/>
   <DonationDialog open={donation} onClose={()=>setDonation(false)} cause={cause} amount={amount} monthly={monthly} onMonthlyChange={setMonthly} onProgramChange={changeCause} onAmountChange={setAmount}/>
