@@ -1,15 +1,12 @@
 import React,{useEffect,useRef} from 'react';
 import {useLanguage} from './Language.jsx';
+import {localeIndex,navigation} from './navigation-content.js';
+import './site-navigation.css';
 export const primaryLinks=[['Bogga hore','/'],['Wararka','/wararka']];
 export const moreLinks=[['Hawlaha','/hawlaha'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']];
-const groups=[
- ['Annaga nagu saabsan',[['Nagu saabsan','/nagu-saabsan'],['Nala soo xiriir','/xiriir']]],
- ['Waxqabadkeenna',[['Mashaariicda','/mashaariicda'],['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sawirrada','/sawirrada']]],
- ['Saameynteenna',[['Saameyn iyo isla-xisaabtan','/isla-xisaabtan'],['Hawlaha','/hawlaha'],['Ardayda qalinjabisay','/ardayda'],['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
- ['Ka qayb qaado',[['Sadaqa iyo sakada','/deeq'],['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']]]
-];
 export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
- const {t}=useLanguage();
+ const {t,locale}=useLanguage();
+ const index=localeIndex(locale);
  const nav=useRef(null);
  const hoverTimer=useRef(null);
  function cancelHoverClose(){
@@ -54,11 +51,20 @@ export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
  function navigate(){closeAll();onNavigate();}
  return <nav ref={nav} id="main-nav" className={open?'open':''} aria-label={t("Liiska bogagga SCO")}>
   <a href="/" aria-current={currentPath==='/'?'page':undefined} onClick={navigate}>{t("Bogga hore")}</a>
-  {groups.map(([name,links])=><details key={name} className="nav-more" onPointerEnter={enterGroup} onPointerLeave={leaveGroup} onBlur={leaveFocus} onToggle={e=>{if(e.currentTarget.open)nav.current?.querySelectorAll('details[open]').forEach(d=>{if(d!==e.currentTarget)d.open=false;});}}>
-   <summary>{t(name)}<svg className="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></summary>
-   <div>{links.map(([label,href])=><a key={href} href={href} aria-current={currentPath===href?'page':undefined} onClick={navigate}>{t(label)}</a>)}</div>
+  {navigation.map(({label,path,columns,footer})=><details key={path} className="nav-more sco-mega" onPointerEnter={enterGroup} onPointerLeave={leaveGroup} onBlur={leaveFocus} onToggle={e=>{if(e.currentTarget.open)nav.current?.querySelectorAll('details[open]').forEach(d=>{if(d!==e.currentTarget)d.open=false;});}}>
+   <summary onClick={event=>{if(event.detail>0&&event.currentTarget.parentElement.open&&desktopMouse(event.nativeEvent))event.preventDefault();}}>{label[index]}<svg className="nav-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg></summary>
+   <div className={'sco-mega-panel'+(columns.length>1?' sco-mega-wide':'')+(path==='/deeq'?' sco-mega-sadaqah':'')}>
+    <div className="sco-mega-columns">
+     {columns.map((column,columnIndex)=><div key={columnIndex}>
+      {column.map(([heading,entries],sectionIndex)=><section key={sectionIndex}>
+       {heading&&<a className="sco-mega-heading" href={heading[3]} onClick={navigate}>{heading[index]} <span aria-hidden="true">»</span></a>}
+       <ul>{entries.map(item=><li key={item[3]}><a href={item[3]} onClick={navigate}>{item[index]}</a></li>)}</ul>
+      </section>)}
+     </div>)}
+    </div>
+    {footer&&<a className="sco-mega-footer" href={path} aria-current={currentPath===path?'page':undefined} onClick={navigate}>{label[index]} <span aria-hidden="true">»</span></a>}
+   </div>
   </details>)}
-  <a href="/wararka" aria-current={currentPath==='/wararka'?'page':undefined} onClick={navigate}>{t("Wararka")}</a>
   <div className="menu-theme">{mobileTools}</div>
  </nav>;
 }

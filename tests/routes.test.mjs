@@ -39,3 +39,25 @@ test('home is an overview rather than the full archive, calculator and cohort li
  assert.match(source,/<GivingPortal\b/);assert.match(source,/href="\/ardayda"/);assert.match(source,/href="\/wararka"/);
  assert.equal(resolveRoute('/deeq').id,'giving');
 });
+
+test('header menus have localized labels, real destinations and valid inquiry subjects', async () => {
+ const { navigation, inquiryLabel } = await import('../src/navigation-content.js');
+ const giving = await readFile(new URL('../src/GivingPortal.jsx',import.meta.url),'utf8');
+ const calendar = await readFile(new URL('../src/PeriodicSadaqah.jsx',import.meta.url),'utf8');
+ for (const { columns } of navigation) {
+  for (const [heading, links] of columns.flat()) {
+   for (const [en, so, ar, href] of heading ? [heading,...links] : links) {
+    assert.ok(en && so && ar);
+    if (!href.startsWith('/')) {
+     assert.equal(new URL(href).protocol,'https:');
+     continue;
+    }
+    const {pathname,searchParams,hash} = new URL(href,'https://somalicharity1.org');
+    assert.notEqual(resolveRoute(pathname).id,'not-found',href);
+    if (searchParams.has('topic')) assert.equal(inquiryLabel(searchParams.get('topic'),'ar'),ar);
+    if (pathname==='/deeq' && hash && hash!=='#giving') assert.ok((giving+calendar).includes(hash.slice(1)),href);
+   }
+  }
+ }
+ assert.equal(inquiryLabel('unknown','en'),undefined);
+});

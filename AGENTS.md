@@ -71,3 +71,7 @@ Show service-area names on the map itself in both languages, with a Gedo inset f
 ## Giving-first homepage direction
 
 Use Qatar Charity's domestic homepage at /en/qa as the interaction benchmark. Lead with quick routes and browseable programme cards, then an interactive project selector. Keep search, a giving hub, and a persistent quick donation entry point. Use SCO's own identity, media and verified methods. This supersedes the homepage slideshow direction. Keep the original photos in the gallery.
+
+## Grouped site navigation
+
+Use grouped, localized dropdowns for About, Initiatives and Programs, Relief Campaigns, Sadaqah, Sponsorship and Projects. Sadaqah groups Immediate Needs separately from Sadaqah and Kaffarat. Make destinations actionable on desktop and mobile. Use SCO pages, programs and contact channels. When SCO has not published a dedicated giving or sponsorship program, open an inquiry labeled with the selected topic.

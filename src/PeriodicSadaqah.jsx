@@ -13,7 +13,7 @@ function CalendarIcon({mark}){
  </span>;
 }
 
-export function PeriodicSadaqah({onProgramDonate}){
+export function PeriodicSadaqah({onProgramDonate,initialSchedule}){
  const {t,locale}=useLanguage();
  const words={
   en:['Choose a schedule and receive email reminders. You send each donation yourself.','Choose your first reminder date. Emails are sent in the morning, Mogadishu time.','Email address','Email me reminders','Sending…','Check your inbox for a confirmation link. Your reminders start after you confirm.','We couldn’t request your reminder. Please try again later.'],
@@ -34,6 +34,10 @@ export function PeriodicSadaqah({onProgramDonate}){
  const dialog=useRef(null);
  const requestVersion=useRef(0);
  useEffect(()=>{let active=true;window.fetch('/api/sco',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(active)setRemindersReady(data?.sadaqahReminders===true);}).catch(()=>{});return()=>{active=false;};},[]);
+ useEffect(()=>{
+  const choice=sadaqahSchedules.find(item=>item.id===initialSchedule);
+  if(choice&&!dialog.current.open)open(choice);
+ },[initialSchedule]);
  function open(choice){
   requestVersion.current++;
   const next=new Date(mogadishuDateKey()+'T12:00:00');
@@ -57,7 +61,7 @@ export function PeriodicSadaqah({onProgramDonate}){
    if(version===requestVersion.current)setStatus('error');
   }
  }
- return <section className="portal-periodic" aria-labelledby="portal-periodic-title">
+ return <section id="periodic-sadaqah" className="portal-periodic" aria-labelledby="portal-periodic-title">
   <h2 id="portal-periodic-title"><CalendarIcon mark="♡"/>{t('Sadqo joogto ah')}</h2>
   <div className="periodic-intro">
    <blockquote>{t('Nebigu ﷺ wuxuu sheegay in camalka Alle ugu jecel yahay kan joogtada ah, xitaa haddii uu yar yahay.')}</blockquote>

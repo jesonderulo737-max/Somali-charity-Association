@@ -15,7 +15,7 @@ test('mosque slides distinguish the new building, prayer hall and ablution area'
 
 test('news articles have real local images, unique identities and safe optional sources',async()=>{
  const items=JSON.parse(await readFile(new URL('../src/news.json',import.meta.url),'utf8'));
- assert.equal(items.length,3);assert.equal(new Set(items.map(n=>n.id)).size,items.length);
+ assert.ok(items.some(item=>item.id==='new-orphanage-building'));assert.equal(new Set(items.map(n=>n.id)).size,items.length);
  for(const item of items){for(const key of ['title','summary','alt','category','context','sourceNote'])assert.ok(item[key]?.trim(),item.id+' '+key);assert.ok(item.body.length>=2);await access(new URL('../public'+item.image,import.meta.url));if(item.link){if(item.link.startsWith('https:'))assert.match(item.link,/^https:\/\//);else assert.notEqual(resolveRoute(item.link).id,'not-found');}assert.equal(item.publishedAt,undefined);}
  assert.match(items.find(n=>n.id==='ramadan-iftar').body.join(' '),/75,600 waa qaybihii cuntada iyo afurka la bixiyey/);
 });

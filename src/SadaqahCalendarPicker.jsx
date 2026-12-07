@@ -31,5 +31,6 @@ export function SadaqahCalendarPicker({schedule,month,setMonth,date,setDate}){
      disabled={value<=localDateKey(today)||value>localDateKey(limit)||(schedule.days&&!schedule.days.includes(day.getDay()))} onClick={()=>setDate(value)}>{day.toLocaleString(locale,{day:'numeric'})}</button>;
    })}
   </div>
+  {date&&<p className="sadaqah-selected" role="status">{t('Xusuusinta ugu horreysa')} · {fullDate.format(new Date(date+'T12:00:00'))}</p>}
  </div>;
 }

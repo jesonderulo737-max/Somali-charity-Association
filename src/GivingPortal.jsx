@@ -4,6 +4,7 @@ import {useLanguage} from './Language.jsx';
 import {ProgrammePhotos} from './ProgrammePhotos.jsx';
 import {areaPath,projectAreas} from './ngo-content.js';
 import {givingFields} from './giving-fields.js';
+import {immediateNeeds,localeIndex,sadaqahOptions} from './navigation-content.js';
 import {PeriodicSadaqah} from './PeriodicSadaqah.jsx';
 
 const featuredSlugs=['ceelasha','waxbarashada','raashinka','gurmadka'];
@@ -111,11 +112,22 @@ export function GivingPortal({onProgramDonate}){
  </>;
 }
 
-export function GivingHub({giving}){
- const {t}=useLanguage();
+export function GivingHub({giving,onProgramDonate}){
+ const {t,locale}=useLanguage();
+ const index=localeIndex(locale);
+ const schedule=new window.URLSearchParams(window.location.search).get('schedule');
  return <section className="portal-explorer giving-hub">
   <div className="portal-heading"><div><h1>{t('Sadaqa iyo sakada')}</h1><p>{t('Dooro nooca deeqda aad bixinayso.')}</p></div></div>
   {giving}
+  <PeriodicSadaqah key={schedule} initialSchedule={schedule} onProgramDonate={onProgramDonate}/>
+  <div className="giving-hub-options giving-directory">
+   {[
+    ['immediate-needs',['Immediate Needs','Baahiyaha degdegga ah','الاحتياجات العاجلة'],immediateNeeds],
+    ['sadaqah-options',['Sadaqah & Kaffarat','Sadaqo iyo kafaaro','الصدقات والكفارات'],sadaqahOptions]
+   ].map(([id,title,items])=><section key={id} id={id}><h2>{title[index]}</h2><ul>
+    {items.map(entry=><li key={entry[3]}><a href={entry[3]}>{entry[index]}</a></li>)}
+   </ul></section>)}
+  </div>
   <div className="giving-hub-options">
    <article><Icon name="zakat"/><h2>{t('Sakada')}</h2><a className="text-button" href="/sakada">{t('Xisaabi sakadaada')}</a></article>
    <article><Icon name="care"/><h2>{t('Kafaala-qaadka agoonta')}</h2><a className="text-button" href="/kafaala-qaadka">{t('Eeg fursadaha kafaala-qaadka →')}</a></article>

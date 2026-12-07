@@ -1,0 +1,52 @@
+.site-header #main-nav .sco-mega > .sco-mega-panel {
+  width:max-content;min-width:215px;max-width:min(460px,90vw);max-height:min(72dvh,680px);
+  inset-inline: auto 0;top:100%;padding:0;overflow:auto;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;box-shadow:0 12px 34px #06243d26;z-index:30;
+}
+.site-header #main-nav .sco-mega:has(> .sco-mega-wide){position:static;}
+.site-header #main-nav .sco-mega > .sco-mega-wide{
+  width:min(820px,94vw);max-width:none;inset-inline-start:50%;inset-inline-end:auto;
+  translate:-50% 0;
+}
+[dir=rtl] .site-header #main-nav .sco-mega > .sco-mega-wide{translate:50% 0;}
+.site-header #main-nav .sco-mega > .sco-mega-sadaqah{width:min(460px,90vw);}
+.sco-mega-columns{padding:18px 24px;}
+.sco-mega-wide .sco-mega-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+.sco-mega-columns section+section{margin-top:16px;}
+.site-header #main-nav .sco-mega .sco-mega-heading{
+  padding:3px 0 7px;color:var(--link);text-decoration:underline;text-underline-offset:2px;font-size:15px;font-weight:750;
+}
+.sco-mega-columns ul{margin:0;padding-inline-start:16px;color:var(--muted);}
+.sco-mega-columns li::marker{color:var(--muted);font-size:.75em;}
+.site-header #main-nav .sco-mega li a{padding:6px 5px;font-size:14px;font-weight:500;line-height:1.35;}
+.site-header #main-nav .sco-mega .sco-mega-footer{
+  padding:13px 24px;background:var(--surface-soft);color:var(--link);border-radius:0;font-weight:750;
+}
+.giving-directory section{padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);}
+.giving-directory ul{padding-inline-start:22px;line-height:1.9;}
+.giving-directory a{color:var(--link);}
+.giving-hub > .portal-periodic{max-width:none;margin-inline:0;}
+.contact-inquiry{margin-block:24px;}
+.contact-inquiry h2{font-size:1.25rem;}
+.contact-inquiry .primary{margin-inline-end:10px;}
+@media(max-width:960px){
+ .site-header #main-nav .sco-mega > .sco-mega-panel{
+   position:static;width:auto;min-width:0;max-width:none;max-height:none;translate:none;
+   overflow:visible;box-shadow:none;margin:0 5px 8px;
+ }
+ [dir=rtl] .site-header #main-nav .sco-mega > .sco-mega-wide{translate:none;}
+ .sco-mega-wide .sco-mega-columns{grid-template-columns:1fr;gap:16px;}
+ .sco-mega-columns{padding:12px 17px;}
+ .site-header #main-nav .sco-mega li a{padding:9px 6px;}
+}
+@media(min-width:961px) and (max-width:1180px){
+ .site-header #main-nav{gap:8px;}
+ .site-header #main-nav .sco-mega summary{font-size:11px;gap:4px;}
+}
+
+
+@media(min-width:961px){
+ .site-header #main-nav .sco-mega .sco-mega-footer{position:sticky;bottom:0;border-top:1px solid var(--border);}
+ .site-header #main-nav .sco-mega-sadaqah li a{padding-block:5px;}
+}
+.giving-directory section,.giving-hub > .portal-periodic{scroll-margin-top:24px;}

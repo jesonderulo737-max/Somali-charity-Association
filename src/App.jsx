@@ -40,7 +40,7 @@ function PageContent({route,onWatch,onSupport,onProgramDonate,giving}){
  const {t}=useLanguage();
 
  switch(route.id){
-  case 'giving':return <GivingHub giving={giving}/>;
+  case 'giving':return <GivingHub giving={giving} onProgramDonate={onProgramDonate}/>;
   case 'projects':return <><section className="section ngo-project-overview"><div className="section-heading"><h1>{t('Mashaariicdeenna')}</h1></div><ProjectGrid filterable/></section><Campaigns onWatch={onWatch} onSupport={onSupport}/><PublishedProjects/></>;
   case 'project-detail':return <ProjectDetail project={route.project} onDonate={onProgramDonate}/>;
   case 'institution-detail':return <InstitutionDetail item={route.item}/>;
@@ -92,10 +92,12 @@ export function App(){
  },[]);
  useLayoutEffect(()=>{
   setDonation(false);setVideo(null);
-  const mapSection=route.id==='about'&&window.location.hash==='#goobaha'?document.getElementById('goobaha'):null;
-  const target=mapSection?.querySelector('h2')??document.querySelector(route.id==='home'?'main':'main h1');
+  const anchorId=window.location.hash.slice(1);
+  const section=['goobaha','giving','periodic-sadaqah','immediate-needs','sadaqah-options','zakat-videos','supporters'].includes(anchorId)
+    ?document.getElementById(anchorId):null;
+  const target=section?.querySelector('h2')??document.querySelector(route.id==='home'?'main':'main h1');
   target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true});
-  if(mapSection)mapSection.scrollIntoView({block:'start',behavior:'instant'});
+  if(section)section.scrollIntoView({block:'start',behavior:'instant'});
   else window.scrollTo({top:scrollTarget.current,left:0,behavior:'instant'});
  },[screen.key,route]);
  useEffect(()=>{

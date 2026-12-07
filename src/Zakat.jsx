@@ -42,6 +42,7 @@ const labels = {
   ask:['Ask a qualified scholar','Weydii culimo','اسأل مختصاً'], videos:['Zakat videos in Somali','Muuqaallada sakada ee Soomaaliga','فيديوهات الزكاة بالصومالية'],
   watch:['Watch on YouTube','Ka daawo YouTube','شاهد على يوتيوب'], show:['Play video','Daar muuqaalka','شغّل الفيديو'],
   currency:['Currency','Lacagta','العملة'],
+  currencyHint:['Changing currency clears monetary amounts.','Beddelidda lacagtu waxay tirtiraysaa qaddarrada lacagta.','يؤدي تغيير العملة إلى مسح المبالغ المدخلة.'],
   flock:['sheep or goats','ido ama riyo','من الغنم'], makhad:['Bint Makhad','Bint Makhaad','بنت مخاض'],
   labun:['Bint Labun','Bint Labuun','بنت لبون'], hiqqah:['Hiqqah','Xiqqo','حِقّة'], jadhaa:['Jadha’ah','Jadco','جذعة'],
   tabi:['Tabi’','Tabiic','تبيع'], musinnah:['Musinnah','Musinno','مُسنّة'],
@@ -140,6 +141,7 @@ export function Zakat(){
   const number=value=>new Intl.NumberFormat(locale).format(value);
   const nisab=Number(price)*85;
   function switchSection(key){
+    if (key===section) return;
     setSection(key);setRows(key==='livestock'?[{id:0,kind:'camels',value:''}]:initialRows);reset();
   }
   function addRow(){
@@ -189,13 +191,14 @@ export function Zakat(){
                 <label className="zk-field">{t('year')}<select required value={year} onChange={event=>setYear(event.target.value)}>
                   <option value="">{t('choose')}</option><option value="lunar">{t('lunar')}</option><option value="short">{t('short')}</option>
                 </select></label>
-                <label className="zk-field">{t('currency')}<select value={currency} onChange={event=>{setCurrency(event.target.value);setPrice('');}}>
+                <label className="zk-field">{t('currency')}<select value={currency} aria-describedby="zk-currency-hint" onChange={event=>{setCurrency(event.target.value);setPrice('');}}>
                   {currencies.map(code=><option key={code}>{code}</option>)}
                 </select></label>
               </div>
+              <small id="zk-currency-hint">{t('currencyHint')}</small>
               <p className="zk-strip"><span>{t(livestock?'cashRate':'rate')}</span><strong>{year?(year==='lunar'?'2.5%':'0%'):'—'}</strong></p>
               <label className="zk-field">{t('price')}
-                <input type="number" min="0.01" step="0.01" inputMode="decimal" required={gold||!livestock} value={price} onChange={event=>setPrice(event.target.value)}/>
+                <input type="number" min="0.01" step="0.01" inputMode="decimal" required={year==='lunar'&&(gold||!livestock)} value={price} onChange={event=>setPrice(event.target.value)}/>
               </label>
               {(gold||livestock)&&<fieldset className="zk-rows"><legend>{t(gold?'total':'herds')}</legend>
                 {rows.map(row=><div className="zk-row" key={row.id}>
@@ -208,10 +211,10 @@ export function Zakat(){
                 </div>)}
                 <button className="zk-secondary" type="button" disabled={rows.length>=30} onClick={addRow}>+ {t('add')}</button>
               </fieldset>}
-              {section==='money'&&(mode==='quick'?<Numeric label={t('amount')} name="assets" required/>:
-                <div className="zk-fields" key={mode}>{['cash','bank','other','debts'].map(key=><Numeric key={key} label={t(key)} name={key}/>)}</div>)}
-              {stocks&&<div className="zk-fields"><Numeric label={t('stockValue')} name="stocks" required/><Numeric label={t('stockCash')} name="dividends"/></div>}
-              {livestock&&<div className="zk-fields">{['trade','milk','work'].map(key=><Numeric key={key} label={t(key)} name={key}/>)}</div>}
+              {section==='money'&&(mode==='quick'?<Numeric key={currency} label={t('amount')} name="assets" required/>:
+                <div className="zk-fields" key={currency}>{['cash','bank','other','debts'].map(key=><Numeric key={key} label={t(key)} name={key}/>)}</div>)}
+              {stocks&&<div className="zk-fields" key={currency}><Numeric label={t('stockValue')} name="stocks" required/><Numeric label={t('stockCash')} name="dividends"/></div>}
+              {livestock&&<div className="zk-fields" key={currency}>{['trade','milk','work'].map(key=><Numeric key={key} label={t(key)} name={key}/>)}</div>}
               <button type="submit" className="zk-primary zk-submit">{t('calculate')}</button>
               {result&&<div className="zk-result" role="status">
                 <h2>{t('result')}</h2>

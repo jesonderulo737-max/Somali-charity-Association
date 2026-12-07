@@ -9,7 +9,8 @@ export const fatwas = [
   ['commerce','How is Zakat on investments calculated?','Sidee loo xisaabiyaa sakada maalgashiga?','كيف تُحسب زكاة الاستثمارات؟',islamweb+'fatwa/88831/calculating-zakat-on-investment'],
   ['livestock','How is Zakat on grazing camels calculated?','Sidee loo xisaabiyaa sakada geela daaqa?','كيف تُحسب زكاة الإبل السائمة؟',islamweb+'fatwa/350716/zakaah-on-200-camels'],
   ['cattle','What if I raise cattle for trade?','Ka warran lo’da loo dhaqdo ganacsi?','ما حكم زكاة الأبقار المعدة للتجارة؟',islamweb+'fatwa/49543/zakah-on-cattle-raised-for-trade'],
-  ['fitr','When should Zakat al-Fitr be paid?','Goorma ayaa la bixiyaa sakada fidriga؟','متى تُخرج زكاة الفطر؟','https://islamhouse.com/so/videos/898816/'],
+  ['plantation','How does Zakat work on rented farmland?','Sidee loo bixiyaa sakada dalagga dhul kiro ah?','ما حكم زكاة الزروع في الأرض المستأجرة؟',islamweb+'fatwa/92224/Zakat-on-rented-agriculture-land'],
+  ['fitr','When should Zakat al-Fitr be paid?','Goorma ayaa la bixiyaa sakada fidriga?','متى تُخرج زكاة الفطر؟','https://islamhouse.com/so/videos/898816/'],
 ];
 
 export const livestockThresholds = { camels:5, cows:30, sheep:40 };
@@ -31,7 +32,7 @@ const camelBrackets = [
 ];
 
 export function livestockDue(type, count) {
-  if (!Number.isInteger(count) || count < 0 || count > 100000 || !(type in livestockThresholds)) return null;
+  if (!Number.isInteger(count) || count < 0 || count > 100000 || !Object.hasOwn(livestockThresholds,type)) return null;
   if (count < livestockThresholds[type]) return [[]];
   if (type === 'sheep') return [[[count <= 120 ? 1 : count <= 200 ? 2 : Math.max(3, Math.floor(count / 100)), 'flock']]];
   if (type === 'cows') return animalGroups(count,30,40).map(([small,large]) => [[small,'tabi'],[large,'musinnah']]);
