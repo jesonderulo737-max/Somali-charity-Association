@@ -65,7 +65,7 @@ export const english = {
   "Gurmadka bani’aadannimo": "Emergency humanitarian assistance",
   "Taageer waxbarashada carruurta iyo daryeelka agoonta.": "Support children's education and care for orphans.",
   "Taageer dhismaha ceelasha iyo helitaanka biyo nadiif ah.": "Support wells and access to clean water.",
-  "Taageer gurmadka biyaha ee dadka ay abaartu saameysay.": "Support emergency water relief for drought-affected communities.",
+  "Qaar ka mid ah bulshooyinka ku nool miyiga ee ay abaartu saameysay waxay si degdeg ah ugu baahan yihiin gargaar bani’aadannimo si ay u helaan biyo nadiif ah oo la cabbo. Naga caawi inaan biyo gaarsiinno qoysaska u baahan.": "Rural communities affected by drought urgently need humanitarian assistance to access safe drinking water. Help us deliver emergency water supplies to families in need.",
   "Faahfaahinta mashruuca": "Project details",
   "Waxaan qabanno": "What we do",
   "Caddeynta iyo warbixinnada": "Evidence and reports",
