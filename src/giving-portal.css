@@ -204,7 +204,7 @@
 .portal-periodic h2{margin:0;font-size:clamp(25px,3vw,34px);color:inherit;}
 .portal-periodic p{margin:18px 0 30px;color:inherit;}
 .portal-periodic>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
-.portal-periodic button{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;text-align:start;padding:20px;background:#fff;color:#281e24;border-radius:18px;min-height:112px;}
+.periodic-grid button{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;text-align:start;padding:20px;background:#fff;color:#281e24;border-radius:18px;min-height:112px;}
 .portal-periodic .portal-icon{grid-column:1/-1;width:44px;height:44px;font-size:24px;}
 .portal-field{position:relative;border-radius:28px;overflow:hidden;background:#102d40;}
 .portal-explorer:not(.giving-hub)>.portal-heading{flex-direction:column;align-items:center;text-align:center;margin:20px 0 36px;}
@@ -301,7 +301,7 @@ main:has(.portal-lead){
  color:var(--ink);
  border-color:var(--portal-edge);
 }
-.portal-periodic button{
+.periodic-grid button{
  background:var(--card);
  color:var(--ink);
  border:1px solid var(--portal-edge);
@@ -310,12 +310,12 @@ main:has(.portal-lead){
 .portal-field .portal-categories button{background:#22324f;color:#fff;}
 .portal-field .portal-categories button[aria-pressed=true]{background:var(--giving-accent);}
 .portal-quick{box-shadow:0 5px 20px #9e0c5944;}
-:is(.portal-quick,.portal-card,.portal-shortcuts .portal-icon,.portal-periodic button):focus-within{
+:is(.portal-quick,.portal-card,.portal-shortcuts .portal-icon,.periodic-grid button):focus-within{
  outline-color:var(--portal-ionic);
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
- .portal-shortcuts .portal-icon,.portal-periodic button{transition:border-color .18s,transform .18s;}
- .portal-shortcuts :is(a,button):hover .portal-icon,.portal-periodic button:hover{transform:translateY(-2px);border-color:var(--portal-ionic);}
+ .portal-shortcuts .portal-icon,.periodic-grid button{transition:border-color .18s,transform .18s;}
+ .portal-shortcuts :is(a,button):hover .portal-icon,.periodic-grid button:hover{transform:translateY(-2px);border-color:var(--portal-ionic);}
 }
 
 @media(prefers-reduced-motion:no-preference){
@@ -438,4 +438,37 @@ main:has(.portal-lead){
  .portal-field .programme-photo-frame{aspect-ratio:3/4;min-height:460px;}
  .portal-field .portal-selection-copy{flex-direction:column;align-items:start;gap:14px;padding:18px;}
  .portal-field .portal-selection-copy p{font-size:14px;}
+}
+.portal-periodic{
+ background:#fceef0;
+ border-color:#efb9c2;
+ color:#271d27;
+}
+[data-theme=dark] .portal-periodic{background:#2b1727;border-color:#633548;color:#fff2f6;}
+.portal-periodic h2{display:flex;align-items:center;gap:12px;}
+.portal-periodic .periodic-intro{
+ display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,6vw,100px);
+ padding:28px 0 36px;border-bottom:1px solid #e397a978;margin-bottom:28px;
+}
+.periodic-intro blockquote,.periodic-intro p{margin:0;line-height:1.55;color:inherit;}
+.periodic-intro blockquote{font-size:clamp(17px,2vw,23px);max-width:40ch;}
+.portal-periodic .periodic-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2.2vw,28px);}
+.periodic-grid button{grid-column:span 2;min-height:146px;}
+.periodic-grid button:nth-last-child(-n+2){grid-column:span 3;}
+.periodic-calendar{
+ position:relative;display:grid;place-items:center;grid-column:1/-1;
+ width:54px;height:54px;flex:none;background:#cf2347;border-radius:13px;color:#fff;
+}
+.periodic-calendar svg{width:34px;height:34px;}
+.periodic-calendar span{position:absolute;top:26px;font-size:9px;line-height:1;font-weight:700;}
+.periodic-arrow{display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;width:21px;height:21px;}
+.periodic-dialog{width:min(92vw,480px);max-height:90dvh;max-height:90svh;padding:30px;position:fixed;}
+.periodic-dialog h2{padding-right:36px;color:var(--ink);}
+.periodic-dialog p{margin:18px 0;color:var(--ink);}
+.periodic-dialog .portal-actions button{min-height:44px;display:inline-flex;}
+@media(max-width:600px){
+ .portal-periodic .periodic-intro{grid-template-columns:1fr;padding:18px 0 24px;}
+ .portal-periodic .periodic-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .periodic-grid button,.periodic-grid button:nth-last-child(-n+2){grid-column:auto;min-height:122px;padding:12px;}
+ .periodic-grid button:last-child{grid-column:1/-1;}
 }

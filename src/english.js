@@ -1,5 +1,15 @@
 // English display copy. Somali source text stays in the relevant components and content files.
 export const english = {
+  'Hadda sadaqa bixi': 'Donate now',
+  'Sadaqo maalinle ah': 'Daily Sadaqah',
+  'Toddobaad kasta': 'Weekly',
+  'Jimce kasta': 'Every Friday',
+  'Isniin iyo Khamiis kasta': 'Every Monday & Thursday',
+  'Nebigu ﷺ wuxuu sheegay in camalka Alle ugu jecel yahay kan joogtada ah, xitaa haddii uu yar yahay.': 'The Prophet ﷺ said that the deeds most beloved to Allah are those done consistently, even if they are few.',
+  'Dooro jadwal oo ku dar xusuusin jadwalkaaga. Adiga ayaa diraya deeq kasta.': 'Choose a schedule and add a reminder to your calendar. You send each donation yourself.',
+  'Xusuusinta waxaa lagu dejiyaa 9:00 subaxnimo waqtiga deegaankaaga. Adiga ayaa diraya deeq kasta.': 'The reminder is set for 9:00 a.m. in your local time. You send each donation yourself.',
+  'Fur bogga deeqaha SCO si aad adigu u dirto deeqdaada.': 'Open the SCO giving page to make your donation.',
+  'Soo dejiso xusuusinta': 'Download calendar reminder',
   'Qaybaha deeqaha': 'Donation Fields',
   'Deeqdani waxay ku socotaa sanduuqa guud ee SCO.': 'Supports the SCO general fund.',
   'Mashaariicda degdegga ah': 'Immediate Projects',
