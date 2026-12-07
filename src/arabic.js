@@ -1,5 +1,12 @@
 // Initial public Arabic translations; untranslated legacy copy falls back to English.
 export const arabic = {
+ "Bishii hore":"الشهر السابق",
+ "Bisha xigta":"الشهر التالي",
+ "Dooro taariikhda bilowga":"اختر تاريخ البدء",
+ "Waqtiga xusuusinta":"وقت التذكير",
+ "Xusuusinta ugu horreysa":"التذكير الأول",
+ "Dooro taariikh iyo waqti mustaqbalka ah.":"اختر تاريخاً ووقتاً في المستقبل.",
+ "Dooro maalinta iyo waqtiga deegaankaaga. Adiga ayaa diraya deeq kasta.":"اختر اليوم والوقت حسب توقيتك المحلي. ترسل كل تبرع بنفسك.",
  "Luqadda":"اللغة",
  "Ololayaasha hadda socda":"الحملات الحالية",
  "Ceelasha":"الآبار",

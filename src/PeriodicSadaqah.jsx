@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {useLanguage} from './Language.jsx';
-import {sadaqahCalendar,sadaqahSchedules} from './sadaqah-schedules.js';
+import {canStartSadaqah,localDateKey,nextSadaqahDate,sadaqahCalendar,sadaqahSchedules} from './sadaqah-schedules.js';
+import {SadaqahCalendarPicker} from './SadaqahCalendarPicker.jsx';
 
 function CalendarIcon({mark}){
  return <span className="periodic-calendar" aria-hidden="true">
@@ -14,15 +15,25 @@ function CalendarIcon({mark}){
 export function PeriodicSadaqah({onProgramDonate}){
  const {t}=useLanguage();
  const [schedule,setSchedule]=useState(null);
+ const [month,setMonth]=useState(null);
+ const [date,setDate]=useState('');
+ const [time,setTime]=useState('09:00');
  const dialog=useRef(null);
+ const start=date&&time?new Date(date+'T'+time+':00'):null;
+ const valid=schedule&&start&&canStartSadaqah(schedule,start);
  function open(choice){
+  const next=nextSadaqahDate(choice);
   setSchedule(choice);
+  setMonth(next);
+  setDate(localDateKey(next));
+  setTime('09:00');
   dialog.current.showModal();
  }
  function download(){
+  if(!valid)return;
   const label=t(schedule.label);
   const contents=sadaqahCalendar(schedule,{
-   uid:window.crypto.randomUUID(),
+   uid:window.crypto.randomUUID(),start,
    summary:t('Sadqo joogto ah')+' · '+label,
    description:t('Fur bogga deeqaha SCO si aad adigu u dirto deeqdaada.')
   });
@@ -47,9 +58,11 @@ export function PeriodicSadaqah({onProgramDonate}){
   <dialog className="periodic-dialog" ref={dialog} aria-labelledby="periodic-dialog-title">
    <h2 id="periodic-dialog-title">{schedule&&t(schedule.label)}</h2>
    <button type="button" className="immediate-close" aria-label={t('Xir')} onClick={()=>dialog.current.close()}>×</button>
-   <p>{t('Xusuusinta waxaa lagu dejiyaa 9:00 subaxnimo waqtiga deegaankaaga. Adiga ayaa diraya deeq kasta.')}</p>
+   <p>{t('Dooro maalinta iyo waqtiga deegaankaaga. Adiga ayaa diraya deeq kasta.')}</p>
+   {schedule&&month&&<SadaqahCalendarPicker schedule={schedule} month={month} setMonth={setMonth}
+    date={date} setDate={setDate} time={time} setTime={setTime} start={start}/>}
    <div className="portal-actions">
-    <button type="button" className="primary" onClick={download}>{t('Soo dejiso xusuusinta')}</button>
+    <button type="button" className="primary" disabled={!valid} onClick={download}>{t('Soo dejiso xusuusinta')}</button>
     <button type="button" onClick={()=>{dialog.current.close();onProgramDonate('Where most needed');}}>{t('Hadda sadaqa bixi')}</button>
    </div>
   </dialog>

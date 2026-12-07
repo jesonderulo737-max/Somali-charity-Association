@@ -3,33 +3,33 @@ import {useLanguage} from './Language.jsx';
 import {ProjectImage} from './ProjectImage.jsx';
 
 const waterPhotos=[
- {src:'/project-media/water-hose.jpg',position:'63% 48%',en:'An SCO team member guides a water hose at the water point.',so:'Xubin SCO ah ayaa tuubada biyaha ku hagaajinaya goobta biyaha.'},
- {src:'/project-media/water-point.jpg',position:'57% 55%',en:'A woman and an SCO team member stand beside water containers at the water point.',so:'Haweeney iyo xubin SCO ah ayaa ag taagan haamaha goobta biyaha.'},
- {src:'/campaigns/water-project.jpg',position:'55% 50%',en:'A tanker used for SCO water relief.',so:'Booyad loo adeegsado gurmadka biyaha ee SCO.'}
+ {src:'/project-media/water-hose.jpg',en:'An SCO team member guides a water hose at the water point.',so:'Xubin SCO ah ayaa tuubada biyaha ku hagaajinaya goobta biyaha.'},
+ {src:'/project-media/water-point.jpg',en:'A woman and an SCO team member stand beside water containers at the water point.',so:'Haweeney iyo xubin SCO ah ayaa ag taagan haamaha goobta biyaha.'},
+ {src:'/campaigns/water-project.jpg',en:'A tanker used for SCO water relief.',so:'Booyad loo adeegsado gurmadka biyaha ee SCO.'}
 ];
 const foodPhotos=[
- {src:'/project-media/food-packs-wide.jpg',position:'50% 63%',en:'Food parcels are laid out before distribution.',so:'Xirmooyin raashin ah ayaa loo diyaariyey qaybinta.'},
- {src:'/project-media/food-packs-close.jpg',position:'52% 58%',en:'Each parcel contains bags of staples and bottles of cooking oil.',so:'Xirmooyinka waxaa ku jira jawaano raashin ah iyo dhalooyin saliid ah.'},
- {src:'/slides/food-packages.jpg',position:'50% 55%',en:'More SCO food parcels arranged for distribution.',so:'Xirmooyin kale oo SCO u diyaarisay qaybinta.'}
+ {src:'/project-media/food-packs-wide.jpg',en:'Food parcels are laid out before distribution.',so:'Xirmooyin raashin ah ayaa loo diyaariyey qaybinta.'},
+ {src:'/project-media/food-packs-close.jpg',en:'Each parcel contains bags of staples and bottles of cooking oil.',so:'Xirmooyinka waxaa ku jira jawaano raashin ah iyo dhalooyin saliid ah.'},
+ {src:'/slides/food-packages.jpg',en:'More SCO food parcels arranged for distribution.',so:'Xirmooyin kale oo SCO u diyaarisay qaybinta.'}
 ];
 const galleries={
- health:[{src:'/project-media/health-care.jpg',position:'50% 40%',en:'A healthcare worker attends to a child held by a caregiver.',so:'Shaqaale caafimaad ayaa daryeelaya ilmo ay qof weyni hayso.'}],
- housing:[{src:'/slides/orphanage/housing-corridor.jpg',position:'50% 45%',en:'A hallway connecting rooms in the SCO orphan care centre.',so:'Marin isku xira qolalka xarunta daryeelka agoonta ee SCO.'}],
+ health:[{src:'/project-media/health-care.jpg',en:'A healthcare worker attends to a child held by a caregiver.',so:'Shaqaale caafimaad ayaa daryeelaya ilmo ay qof weyni hayso.'}],
+ housing:[{src:'/slides/orphanage/housing-corridor.jpg',en:'A hallway connecting rooms in the SCO orphan care centre.',so:'Marin isku xira qolalka xarunta daryeelka agoonta ee SCO.'}],
  income:[
-  {src:'/project-media/livelihood-tailor.jpg',position:'50% 44%',en:'A tailor at Hamar Weyne market, Mogadishu. Archival photo, 2013.',so:'Dawaarle jooga suuqa Xamar Weyne, Muqdisho. Sawir kayd ah, 2013.',source:'https://commons.wikimedia.org/wiki/File:2013_08_05_Mogadishu_Life_Economy_009_(9457510122).jpg'},
-  {src:'/project-media/livelihood-market.jpg',position:'50% 45%',en:'A produce vendor at Hamar Weyne market, Mogadishu. Archival photo, 2013.',so:'Iibiye khudaar ah oo jooga suuqa Xamar Weyne, Muqdisho. Sawir kayd ah, 2013.',source:'https://commons.wikimedia.org/wiki/File:2013_08_05_Mogadishu_Life_Economy_011_(9457508956).jpg'}
+  {src:'/project-media/livelihood-tailor.jpg',en:'A tailor at Hamar Weyne market, Mogadishu. Archival photo, 2013.',so:'Dawaarle jooga suuqa Xamar Weyne, Muqdisho. Sawir kayd ah, 2013.',source:'https://commons.wikimedia.org/wiki/File:2013_08_05_Mogadishu_Life_Economy_009_(9457510122).jpg'},
+  {src:'/project-media/livelihood-market.jpg',en:'A produce vendor at Hamar Weyne market, Mogadishu. Archival photo, 2013.',so:'Iibiye khudaar ah oo jooga suuqa Xamar Weyne, Muqdisho. Sawir kayd ah, 2013.',source:'https://commons.wikimedia.org/wiki/File:2013_08_05_Mogadishu_Life_Economy_011_(9457508956).jpg'}
  ],
  ceelasha:waterPhotos,
  waxbarashada:[
-  {src:'/project-media/education-classroom.jpg',position:'50% 45%',en:'Students sit together at an SCO education activity.',so:'Arday ayaa wada fadhiya hawl waxbarasho oo SCO ah.'},
-  {src:'/project-media/education-reading.jpg',position:'50% 62%',fit:'contain',en:'A student reads an Arabic textbook with classmates nearby.',so:'Ardayad ayaa akhrinaysa buug Carabi ah, arday kalena way ag fadhiyaan.'},
-  {src:'/slides/graduates.jpg',position:'50% 34%',en:'Students gather at an SCO graduation ceremony.',so:'Arday ayaa isugu yimid xaflad qalin-jabin oo SCO ah.'},
-  {src:'/slides/orphanage/interior-room.jpg',position:'50% 44%',en:'An education room at the SCO care centre.',so:'Qol waxbarasho oo ku yaal xarunta daryeelka SCO.'}
+  {src:'/project-media/education-classroom.jpg',en:'Students sit together at an SCO education activity.',so:'Arday ayaa wada fadhiya hawl waxbarasho oo SCO ah.'},
+  {src:'/project-media/education-reading.jpg',en:'A student reads an Arabic textbook with classmates nearby.',so:'Ardayad ayaa akhrinaysa buug Carabi ah, arday kalena way ag fadhiyaan.'},
+  {src:'/slides/graduates.jpg',en:'Students gather at an SCO graduation ceremony.',so:'Arday ayaa isugu yimid xaflad qalin-jabin oo SCO ah.'},
+  {src:'/slides/orphanage/interior-room.jpg',en:'An education room at the SCO care centre.',so:'Qol waxbarasho oo ku yaal xarunta daryeelka SCO.'}
  ],
  raashinka:foodPhotos,
  gurmadka:[
   ...waterPhotos,
-  {src:'/project-media/relief-field.jpg',position:'52% 35%',en:'A team works outdoors with buckets and shovels.',so:'Koox ayaa bannaanka ku shaqaynaysa baaldiyo iyo majarafado.'},
+  {src:'/project-media/relief-field.jpg',en:'A team works outdoors with buckets and shovels.',so:'Koox ayaa bannaanka ku shaqaynaysa baaldiyo iyo majarafado.'},
   ...foodPhotos
  ]
 };
@@ -53,7 +53,7 @@ const arabicCaptions={
 
 export function ProgrammePhotos({project,priority=false,sizes}){
  const {language,locale,t}=useLanguage();
- const photos=galleries[project.slug]??[{src:project.image,position:'50% 40%',en:t(project.alt??project.title),so:t(project.alt??project.title)}];
+ const photos=galleries[project.slug]??[{src:project.image,en:t(project.alt??project.title),so:t(project.alt??project.title)}];
  const [{index,previous},setSlide]=useState({index:0,previous:null});
  const frame=useRef(null);
  const [interacting,setInteracting]=useState(false);
@@ -85,10 +85,10 @@ export function ProgrammePhotos({project,priority=false,sizes}){
  const caption=locale==='ar'?(arabicCaptions[photo.src]??photo[language]):photo[language];
  return <figure className="programme-photos">
  <div className="programme-photo-frame" ref={frame} onPointerEnter={()=>setInteracting(true)} onPointerLeave={()=>setInteracting(false)}>
-   {previous!==null&&<div className="programme-photo-layer programme-photo-out" aria-hidden="true" style={{objectPosition:photos[previous].position,'--programme-photo-fit':photos[previous].fit}}>
+   {previous!==null&&<div className="programme-photo-layer programme-photo-out" aria-hidden="true">
     <ProjectImage src={photos[previous].src} alt="" sizes={sizes}/>
    </div>}
-   <div key={photo.src} className={'programme-photo-layer'+(previous!==null?' programme-photo-in':'')} style={{objectPosition:photo.position,'--programme-photo-fit':photo.fit}}
+   <div key={photo.src} className={'programme-photo-layer'+(previous!==null?' programme-photo-in':'')}
     onAnimationEnd={()=>setSlide(current=>current.index===index?{index,previous:null}:current)}>
     <ProjectImage src={photo.src} alt={caption} priority={priority&&index===0} sizes={sizes}/>
    </div>

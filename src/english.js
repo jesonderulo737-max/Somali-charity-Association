@@ -1,5 +1,12 @@
 // English display copy. Somali source text stays in the relevant components and content files.
 export const english = {
+  'Bishii hore': 'Previous month',
+  'Bisha xigta': 'Next month',
+  'Dooro taariikhda bilowga': 'Choose a start date',
+  'Waqtiga xusuusinta': 'Reminder time',
+  'Xusuusinta ugu horreysa': 'First reminder',
+  'Dooro taariikh iyo waqti mustaqbalka ah.': 'Choose a future date and time.',
+  'Dooro maalinta iyo waqtiga deegaankaaga. Adiga ayaa diraya deeq kasta.': 'Choose a date and time in your local time zone. You send each donation yourself.',
   'Luqadda': 'Language',
   'Ololayaasha hadda socda': 'Current campaigns',
   'Ceelasha': 'Wells',

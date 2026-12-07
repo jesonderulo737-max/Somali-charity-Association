@@ -13,3 +13,12 @@ test('all five schedules export their recurrence and the next eligible local sta
   assert.ok(calendar.includes('URL:https://somalicharity1.org/deeq'));
  }
 });
+
+test('exports the chosen local date and time and rejects dates outside the selected schedule',()=>{
+ const now=new Date(2026,11,7,10);
+ const friday=sadaqahSchedules.find(schedule=>schedule.id==='friday');
+ const event={now,uid:'test',summary:'Sadaqah',description:'Reminder'};
+ const calendar=sadaqahCalendar(friday,{...event,start:new Date(2026,11,18,15,30)});
+ assert.match(calendar,/DTSTART:20261218T153000/);
+ assert.throws(()=>sadaqahCalendar(friday,{...event,start:new Date(2026,11,17,15,30)}),RangeError);
+});
