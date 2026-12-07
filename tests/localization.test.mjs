@@ -56,9 +56,9 @@ test('English is the default document language and Somali source copy stays loca
  for(const file of files.filter(f=>f!=='english.js'&&/\.(jsx|js|json)$/.test(f))){assert.doesNotMatch(await readFile(new URL('../src/'+file,import.meta.url),'utf8'),english,file);}
 });
 
-test('reduced motion and hidden-page autoplay guards remain in place',async()=>{
- const source=await readFile(new URL('../src/HeroSlideshow.jsx',import.meta.url),'utf8'),css=await readFile(new URL('../src/styles.css',import.meta.url),'utf8');
- assert.match(source,/prefers-reduced-motion: reduce/);assert.match(source,/if\(reducedMotion\|\|!visible\)return/);assert.match(source,/clearInterval\(timer\)/);assert.match(source,/removeEventListener\('change',motionChanged\)/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/animation:none!important/);
+test('the programme rail does not autoplay and site styles respect reduced motion',async()=>{
+ const source=await readFile(new URL('../src/GivingPortal.jsx',import.meta.url),'utf8'),css=await readFile(new URL('../src/styles.css',import.meta.url),'utf8');
+ assert.doesNotMatch(source,/setInterval/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/animation:none!important/);
 });
 
 test('English covers public routes, project and news copy, and every hero slide',async()=>{

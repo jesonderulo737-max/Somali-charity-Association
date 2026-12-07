@@ -5,8 +5,17 @@ import {pageRoutes,resolveRoute,legacyPages,articlePath} from '../src/routes.js'
 
 test('each website section has its own distinct route',()=>{
  const expected={'/':'home','/mashaariicda':'projects','/wararka':'news','/nagu-saabsan':'about','/sawirrada':'photos','/ardayda':'graduates','/hawlaha':'activities','/sakada':'zakat','/xiriir':'contact','/kafaala-qaadka':'sponsorship'};
- assert.equal(new Set(pageRoutes.map(p=>p.path)).size,Object.keys(expected).length);
+ assert.equal(new Set(pageRoutes.map(p=>p.path)).size,pageRoutes.length);
  for(const [path,id]of Object.entries(expected)){assert.equal(resolveRoute(path).id,id);assert.ok(resolveRoute(path).description);assert.equal(resolveRoute(path+'/').id,id);}
+});
+
+test('programme detail routes resolve stable slugs and preserve the completed mosque',()=>{
+ assert.equal(resolveRoute('/mashaariicda/ceelasha').project.program,'Water relief');
+ const mosque=resolveRoute('/mashaariicda/sadaqo-jaariya').project;
+ assert.equal(mosque.image,'/slides/mosque-exterior.jpg');
+ assert.equal(mosque.completed,true);
+ assert.equal(mosque.program,undefined);
+ assert.equal(resolveRoute('/mashaariicda/invalid').id,'not-found');
 });
 
 test('old section bookmarks resolve to their new full pages',()=>{
@@ -27,5 +36,6 @@ test('news stories have shareable routes, and missing stories show a real not-fo
 test('home is an overview rather than the full archive, calculator and cohort lists',async()=>{
  const source=await readFile(new URL('../src/Home.jsx',import.meta.url),'utf8');
  assert.doesNotMatch(source,/<(?:Campaigns|Scholarships|Graduates|ActivitySummary|Zakat|About|News)\b/);
- assert.match(source,/<HeroSlideshow\b/);assert.match(source,/href="\/mashaariicda"/);assert.match(source,/href="\/ardayda"/);assert.match(source,/href="\/wararka"/);
+ assert.match(source,/<GivingPortal\b/);assert.match(source,/href="\/ardayda"/);assert.match(source,/href="\/wararka"/);
+ assert.equal(resolveRoute('/deeq').id,'giving');
 });

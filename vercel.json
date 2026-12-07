@@ -66,11 +66,11 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:page(mashaariicda|wararka|nagu-saabsan|sawirrada|ardayda|hawlaha|sakada|xiriir|kafaala-qaadka)",
+      "source": "/:page(mashaariicda|wararka|nagu-saabsan|sawirrada|ardayda|hawlaha|sakada|xiriir|kafaala-qaadka|deeq|saameyn|isla-xisaabtan)",
       "destination": "/index.html"
     },
     {
-      "source": "/wararka/:id",
+      "source": "/:section(wararka|mashaariicda|nagu-saabsan|isla-xisaabtan)/:id",
       "destination": "/index.html"
     }
   ],

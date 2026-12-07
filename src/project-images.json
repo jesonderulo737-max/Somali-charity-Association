@@ -1,0 +1,143 @@
+{
+  "/project-media/health-care.jpg": {"width":678,"height":452,"variants":[]},
+  "/slides/food-packages.jpg": {
+    "width": 914,
+    "height": 609,
+    "variants": [
+      {
+        "src": "/project-media/food-packages-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/food-packages-914.webp",
+        "width": 914
+      }
+    ]
+  },
+  "/slides/graduates.jpg": {
+    "width": 2048,
+    "height": 1366,
+    "variants": [
+      {
+        "src": "/project-media/graduates-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/graduates-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/slides/mosque-exterior.jpg": {
+    "width": 1440,
+    "height": 960,
+    "variants": [
+      {
+        "src": "/project-media/mosque-exterior-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/mosque-exterior-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/campaigns/water-project.jpg": {
+    "width": 1707,
+    "height": 960,
+    "variants": [
+      {
+        "src": "/project-media/water-project-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/water-project-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/slides/orphanage/main-hall.jpg": {
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "src": "/project-media/main-hall-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/main-hall-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/water-hose.jpg": {
+    "width": 2048,
+    "height": 1638,
+    "variants": [
+      {
+        "src": "/project-media/water-hose-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/water-hose-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/water-point.jpg": {
+    "width": 2048,
+    "height": 1365,
+    "variants": [
+      {
+        "src": "/project-media/water-point-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/water-point-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/relief-field.jpg": {
+    "width": 1152,
+    "height": 1440,
+    "variants": [
+      {
+        "src": "/project-media/relief-field-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/relief-field-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/food-packs-wide.jpg": {
+    "width": 1440,
+    "height": 960,
+    "variants": [
+      {
+        "src": "/project-media/food-packs-wide-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/food-packs-wide-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/food-packs-close.jpg": {
+    "width": 1440,
+    "height": 960,
+    "variants": [
+      {
+        "src": "/project-media/food-packs-close-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/food-packs-close-960.webp",
+        "width": 960
+      }
+    ]
+  }
+}

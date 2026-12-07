@@ -5,8 +5,8 @@ export const moreLinks=[['Hawlaha','/hawlaha'],['Sakada','/sakada'],['Nala soo x
 const groups=[
  ['Annaga nagu saabsan',[['Nagu saabsan','/nagu-saabsan'],['Nala soo xiriir','/xiriir']]],
  ['Waxqabadkeenna',[['Mashaariicda','/mashaariicda'],['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sawirrada','/sawirrada']]],
- ['Saameynteenna',[['Saameyn iyo isla-xisaabtan','/hawlaha'],['Ardayda qalinjabisay','/ardayda'],['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
- ['Ka qayb qaado',[['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']]]
+ ['Saameynteenna',[['Saameyn iyo isla-xisaabtan','/isla-xisaabtan'],['Hawlaha','/hawlaha'],['Ardayda qalinjabisay','/ardayda'],['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
+ ['Ka qayb qaado',[['Sadaqa iyo sakada','/deeq'],['Kafaala-qaadka agoonta','/kafaala-qaadka'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']]]
 ];
 export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
  const {t}=useLanguage();
@@ -14,7 +14,7 @@ export function SiteNavigation({open,onNavigate,currentPath,mobileTools}){
  const closeAll=()=>nav.current?.querySelectorAll('details[open]').forEach(d=>{d.open=false;});
  useEffect(()=>{
   function close(event){
-   if(event.type==='keydown'&&event.key==='Escape'){const d=nav.current?.querySelector('details[open]');if(d){d.open=false;d.querySelector('summary').focus();}}
+   if(event.type==='keydown'&&event.key==='Escape'){const d=nav.current?.querySelector('details[open]');if(d){event.preventDefault();d.open=false;d.querySelector('summary').focus();}}
    else if(event.type==='pointerdown'&&!nav.current?.contains(event.target))closeAll();
   }
   document.addEventListener('pointerdown',close);document.addEventListener('keydown',close);

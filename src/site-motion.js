@@ -1,5 +1,8 @@
 // Progressive enhancement: no content is hidden while waiting for JavaScript.
 const targets = [
+ '#main .portal-periodic', '#main .portal-explorer > .portal-heading', '#main .portal-field',
+ '#main .ngo-purpose-band article', '#main .evidence-overview', '#main .service-areas > h2',
+ '#main .home-engagement .section-heading', '#main .home-news .section-heading',
  '#main .section-heading', '#main .sco-intro > div',
  '#main .evidence-heading', '#main .evidence-stat', '#main .financial-transparency-inner', '#main .donor-questions details', '#main .sco-cause', '#main .sco-impact > div', '#main .home-engagement li',
  '#main .news-grid article', '#main .program-grid article', '#main .school-grid figure',

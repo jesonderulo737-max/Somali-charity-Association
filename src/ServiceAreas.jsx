@@ -1,7 +1,8 @@
-import React from 'react';
+import React,{useState} from 'react';
 import {useLanguage} from './Language.jsx';
 import {mapOutlines} from './service-area-outlines.js';
 import {gedo, mapPoint, serviceTowns} from './service-areas.js';
+import campaigns from './campaigns.json';
 
 const overviewProjection = [.76, .028, -.14, .704, 72, 18];
 const detailProjection = [1.85, .14, -.21, 1.89, 0, -616];
@@ -48,11 +49,14 @@ function project([x, y], [a, b, c, d, e, f]) {
   return [a * x + c * y + e, b * x + d * y + f];
 }
 
-function MapLabel({point, label, position, region = false}) {
+function MapLabel({point, label, position, region = false, selected, onSelect}) {
   const [x, y] = point;
   const [labelX, labelY, anchor = 'start'] = position;
   return (
-    <g className={region ? 'atlas-marker atlas-region-marker' : 'atlas-marker'}>
+    <g className={region ? 'atlas-marker atlas-region-marker' : 'atlas-marker'}
+      role="button" tabIndex={0} aria-label={label} aria-pressed={selected}
+      onClick={onSelect} onKeyDown={event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelect();}}}>
+      <circle cx={x} cy={y} r="11" fill="transparent"/>
       <path className="atlas-leader" d={'M'+x+','+y+' L'+labelX+','+(labelY-4)}/>
       <circle className="atlas-pin-glow" cx={x} cy={y} r="7"/>
       <circle className="atlas-pin" cx={x} cy={y} r="3.2"/>
@@ -61,7 +65,7 @@ function MapLabel({point, label, position, region = false}) {
   );
 }
 
-function ServiceMap({detail = false}) {
+function ServiceMap({detail = false, zoom = 1, selected, onSelect}) {
   const {language, t} = useLanguage();
   const id = detail ? 'service-detail' : 'service-overview';
   const projection = detail ? detailProjection : overviewProjection;
@@ -69,11 +73,15 @@ function ServiceMap({detail = false}) {
   const towns = serviceTowns.filter(place => place.id in positions);
   const title = t(detail ? 'Khariidadda gobolka Gedo' : 'Khariidadda goobaha SCO');
   const transform = 'matrix('+projection.join(' ')+')';
+  const width=475/zoom;
+  const height=466/zoom;
+  const overviewBox=[(475-width)/2,(466-height)/2,width,height].join(' ');
   return (
     <svg
       className={detail ? 'atlas-svg atlas-svg-detail' : 'atlas-svg atlas-svg-overview'}
-      viewBox={detail ? '60 12 303 274' : '0 0 475 466'}
-      role="img"
+      id={id}
+      viewBox={detail ? '60 12 303 274' : overviewBox}
+      role="group"
       aria-labelledby={id+'-title '+id+'-places'}
     >
       <title id={id+'-title'}>{title}</title>
@@ -121,12 +129,16 @@ function ServiceMap({detail = false}) {
           point={project(mapPoint(place.latitude, place.longitude), projection)}
           label={place[language]}
           position={positions[place.id]}
+          selected={selected===place.id}
+          onSelect={()=>onSelect(place)}
         />
       ))}
       {!detail && <MapLabel
         point={project(mapPoint(2.8, 41.95), projection)}
         label={gedo[language]}
         position={[115, 337, 'end']}
+        selected={selected===gedo.id}
+        onSelect={()=>onSelect(gedo)}
         region
       />}
     </svg>
@@ -135,19 +147,37 @@ function ServiceMap({detail = false}) {
 
 export function ServiceAreas({note}) {
   const {language, t} = useLanguage();
+  const [zoom,setZoom]=useState(1);
+  const [place,setPlace]=useState(null);
+  const projects=place?campaigns.filter(item=>item.location.split(' · ')[0]===place.so):[];
   return (
     <section className="section service-areas" id="goobaha" aria-labelledby="service-areas-title">
       <h2 id="service-areas-title">{t('Goobaha aan ka shaqayno')}</h2>
       {note && <p className="published-body">{note}</p>}
+      <div className="project-filter" role="group" aria-label={t('Xakamaynta khariidadda')}>
+        <button type="button" aria-controls="service-overview" aria-label={t('Yaree khariidadda')} disabled={zoom===1} onClick={()=>setZoom(zoom-.25)}>−</button>
+        <button type="button" aria-controls="service-overview" aria-label={t('Weynee khariidadda')} disabled={zoom===2} onClick={()=>setZoom(zoom+.25)}>+</button>
+        <button type="button" aria-controls="service-overview" disabled={zoom===1} onClick={()=>setZoom(1)}>{t('Ku celi cabbirka')}</button>
+        <p role="status">{Math.round(zoom*100)}%</p>
+      </div>
       <figure className="service-atlas">
         <div className="atlas-layout">
-          <ServiceMap/>
+          <ServiceMap zoom={zoom} selected={place?.id} onSelect={setPlace}/>
           <div className="atlas-detail">
             <h3>{gedo[language]}</h3>
-            <ServiceMap detail/>
+            <ServiceMap detail selected={place?.id} onSelect={setPlace}/>
           </div>
         </div>
         <figcaption className="service-credits">
+          <div className="atlas-place-summary" aria-live="polite">
+            {place&&<><h3>{place[language]}</h3>{projects.length
+              ? <ul>{projects.map(item=><li key={item.id}><a href={item.url} target="_blank" rel="noopener noreferrer">{t(item.title)}</a></li>)}</ul>
+              : <p>{t('Goobtan weli mashruuc gaar ah laguma daabicin.')}</p>}</>}
+          </div>
+          <details>
+            <summary>{t('Liiska goobaha')}</summary>
+            <ul className="service-place-list">{[gedo,...serviceTowns].map(area=><li key={area.id}><button type="button" aria-pressed={place?.id===area.id} onClick={()=>setPlace(area)}>{area[language]}</button></li>)}</ul>
+          </details>
           <details>
             <summary>{t('Khariidadda iyo ilaha')}</summary>
             <div className="service-credit-sources">

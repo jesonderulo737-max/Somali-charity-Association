@@ -67,3 +67,7 @@ Use plain, idiomatic Somali and proof each surface in both languages when editin
 
 ## Service map display
 Show service-area names on the map itself in both languages, with a Gedo inset for the clustered towns. Label the city Jigjiga without a country suffix and keep its verified coordinates. Use a night palette with visual depth and keep location selection controls out of the map.
+
+## Giving-first homepage direction
+
+Use Qatar Charity's domestic homepage at /en/qa as the interaction benchmark. Lead with quick routes and browseable programme cards, then an interactive project selector. Keep search, a giving hub, and a persistent quick donation entry point. Use SCO's own identity, media and verified methods. This supersedes the homepage slideshow direction. Keep the original photos in the gallery.

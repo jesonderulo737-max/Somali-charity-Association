@@ -5,8 +5,9 @@ import {english} from '../src/english.js';
 
 test('homepage offers existing sponsorship, service map and activity paths in both languages', async () => {
  const home = await readFile(new URL('../src/Home.jsx',import.meta.url),'utf8');
- for (const route of ['/kafaala-qaadka','/nagu-saabsan#goobaha','/hawlaha']) assert.ok(home.includes(route));
- for (const label of ['Eeg fursadaha kafaala-qaadka →','Eeg khariidadda →','Eeg waxqabadka →']) {
+ assert.match(home,/<ServiceAreas\/>/);
+ for (const route of ['/kafaala-qaadka','/hawlaha']) assert.ok(home.includes(route));
+ for (const label of ['Eeg fursadaha kafaala-qaadka →','Eeg waxqabadka →']) {
   assert.ok(home.includes(label)); assert.ok(english[label]);
  }
 });
