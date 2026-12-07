@@ -1,50 +1,19 @@
 import React, {createContext, useContext, useLayoutEffect, useState} from 'react';
 import {english} from './english.js';
-
+import {arabic} from './arabic.js';
 const storageKey = 'sco-language-v1';
-const translate = (text, language) => language === 'en' && Object.prototype.hasOwnProperty.call(english, text) ? english[text] : text;
+export const translate = (text, locale) => locale==='so'?text:locale==='ar'?(arabic[text]??english[text]??text):(english[text]??text);
 const LanguageContext = createContext(null);
-
-export function LanguageProvider({children}) {
-  const [language, setLanguage] = useState(() => {
-    try {
-      return window.localStorage.getItem(storageKey) === 'so' ? 'so' : 'en';
-    } catch {
-      return 'en';
-    }
-  });
-  useLayoutEffect(() => {
-    document.documentElement.lang = language;
-    try {
-      window.localStorage.setItem(storageKey, language);
-    } catch {}
-  }, [language]);
-  return (
-    <LanguageContext.Provider value={{language, setLanguage, t: text => translate(text, language)}}>
-      {children}
-    </LanguageContext.Provider>
-  );
+export function LanguageProvider({children,allowArabic=false}) {
+ const [locale,setLocale]=useState(()=>{try{const saved=window.localStorage.getItem(storageKey);return saved==='so'||(allowArabic&&saved==='ar')?saved:'en';}catch{return 'en';}});
+ const language=locale==='so'?'so':'en';
+ function setLanguage(next){if(next==='en'||next==='so'||(allowArabic&&next==='ar'))setLocale(next);}
+ useLayoutEffect(()=>{document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';try{if(allowArabic||window.localStorage.getItem(storageKey)!=='ar')window.localStorage.setItem(storageKey,locale);}catch{}},[locale,allowArabic]);
+ return <LanguageContext.Provider value={{language,locale,setLanguage,t:text=>translate(text,locale),allowArabic}}>{children}</LanguageContext.Provider>;
 }
-
-export function useLanguage() {
-  return useContext(LanguageContext);
-}
-
-export function LanguageToggle() {
-  const {language, setLanguage} = useLanguage();
-  const next = language === 'en' ? 'so' : 'en';
-  const label = next === 'en' ? 'English' : 'Soomaali';
-  return (
-    <button
-      type="button"
-      className="language-toggle"
-      lang={next}
-      aria-label={next === 'en' ? 'Switch to English' : 'U beddel Soomaali'}
-      onClick={() => setLanguage(next)}
-      translate="no"
-    >
-      <span className="language-full">{label}</span>
-      <span className="language-short" aria-hidden="true">{next.toUpperCase()}</span>
-    </button>
-  );
+export function useLanguage(){return useContext(LanguageContext);}
+export function LanguageToggle(){
+ const {locale,setLanguage,allowArabic}=useLanguage();
+ if(!allowArabic){const next=locale==='en'?'so':'en';return <button type="button" className="language-toggle" lang={next} aria-label={next==='en'?'Switch to English':'U beddel Soomaali'} onClick={()=>setLanguage(next)} translate="no"><span className="language-full">{next==='en'?'English':'Soomaali'}</span><span className="language-short" aria-hidden="true">{next.toUpperCase()}</span></button>;}
+ return <label className="ngo-language"><span className="sr-only">Language / Luqad / اللغة</span><select value={locale} onChange={event=>setLanguage(event.target.value)} translate="no"><option value="en" lang="en">EN</option><option value="so" lang="so">SO</option><option value="ar" lang="ar">العربية</option></select></label>;
 }
