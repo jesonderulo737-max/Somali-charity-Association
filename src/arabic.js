@@ -181,5 +181,13 @@ export const arabic = {
   "Warbixinno iyo dukumenti rasmi ah": "التقارير والوثائق الرسمية",
   "Hawlaha la soo sheegay": "الأنشطة المبلغ عنها",
   "Mashaariicda bulshada": "المشاريع المجتمعية",
-  "Ka eeg wararka iyo warbixinnada SCO.": "استعرض أخبار المنظمة وتقاريرها."
+  "Ka eeg wararka iyo warbixinnada SCO.": "استعرض أخبار المنظمة وتقاريرها.",
+  "Dhismaha cusub ee xarunta daryeelka agoonta": "المبنى الجديد لمركز رعاية الأيتام",
+  "Eeg sawirrada dhismaha xarunta daryeelka agoonta ee Ceelasha Biyaha, oo ay ka mid yihiin bannaanka, hoyga iyo qolalka waxbarashada.": "شاهد صور مبنى مركز رعاية الأيتام في عيلشا بيها، بما في ذلك المبنى من الخارج والسكن وغرف التعليم.",
+  "SCO waxay ka shaqaynaysay dhismaha xarunta daryeelka agoonta ee Ceelasha Biyaha, oo loogu talagalay hoyga, waxbarashada iyo daryeelka carruurta.": "عملت المنظمة على تطوير مركز رعاية الأيتام في عيلشا بيها لتوفير السكن والتعليم والرعاية للأطفال.",
+  "Sawirrada SCO waxay muujinayaan dhismaha iyo qaybihiisa gudaha. Warbixintani ma sheeganayso taariikh furitaan ama tirada carruurta xarunta.": "تُظهر صور المنظمة المبنى ومرافقه الداخلية. لا يحدد هذا التقرير تاريخ الافتتاح أو عدد الأطفال في المركز.",
+  "Warbixinta dhismaha xarunta": "تقرير بناء مركز رعاية الأيتام",
+  "Sawirrada iyo warbixinta dhismaha waxaa bixiyey SCO.": "الصور وتقرير البناء مقدمان من المنظمة.",
+  "Warka dhismaha xarunta": "شاهد تقرير البناء",
+  "Sawirrada xarunta agoonta": "صور مركز رعاية الأيتام"
 };

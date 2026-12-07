@@ -648,4 +648,12 @@ export const english = {
   "Himiladeenna": "Our mission",
   "Aragtideenna": "Our vision",
   "Mashaariicda biyaha, quudinta, Ciidda iyo afurka Ramadaanka.": "Water relief, feeding, Eid support, and Ramadan iftar projects.",
+  "Dhismaha cusub ee xarunta daryeelka agoonta": "The new orphan care centre building",
+  "Eeg sawirrada dhismaha xarunta daryeelka agoonta ee Ceelasha Biyaha, oo ay ka mid yihiin bannaanka, hoyga iyo qolalka waxbarashada.": "Explore photographs of the orphan care centre building in Ceelasha Biyaha, including its exterior, accommodation and education rooms.",
+  "SCO waxay ka shaqaynaysay dhismaha xarunta daryeelka agoonta ee Ceelasha Biyaha, oo loogu talagalay hoyga, waxbarashada iyo daryeelka carruurta.": "SCO has been developing the orphan care centre in Ceelasha Biyaha to provide accommodation, education and care for children.",
+  "Sawirrada SCO waxay muujinayaan dhismaha iyo qaybihiisa gudaha. Warbixintani ma sheeganayso taariikh furitaan ama tirada carruurta xarunta.": "SCO's photographs show the building and its interior spaces. The update does not establish an opening date or the number of children at the centre.",
+  "Warbixinta dhismaha xarunta": "Orphan care centre construction update",
+  "Sawirrada iyo warbixinta dhismaha waxaa bixiyey SCO.": "Photographs and construction update supplied by SCO.",
+  "Warka dhismaha xarunta": "View the construction update",
+  "Sawirrada xarunta agoonta": "Photographs of the orphan care centre"
 };

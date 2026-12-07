@@ -86,3 +86,9 @@ html[data-theme=dark] .zk h1,html[data-theme=dark] .zk-nisab h2,html[data-theme=
 .zk-video-copy p{margin:10px 0;color:var(--ink);}
 @media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.zk-play{transition:transform 180ms ease;}.zk-video-poster:hover .zk-play{transform:scale(1.1);}}
 @media(max-width:680px){.zk-icon{width:40px;height:40px;}.zk-icon::before{width:24px;height:24px;}}
+
+/* Give the poster a definite visible frame even before its image loads. */
+.zk-video-grid .zk-video-card{min-width:0;padding:0;}
+.zk-video-frame{width:100%;flex:none;min-height:120px;aspect-ratio:16/9;overflow:hidden;}
+.zk-video-grid .zk-video-poster,.zk-video-frame>iframe{position:absolute;inset:0;width:100%;height:100%;margin:0;}
+.zk-video-poster>img{display:block;max-width:none;object-fit:cover;}
