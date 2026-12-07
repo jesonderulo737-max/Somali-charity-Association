@@ -515,3 +515,14 @@ main:has(.portal-lead){
  .site-header .brand .brand-arabic{font-size:8px;white-space:nowrap;}
  [dir=rtl] .portal-track{margin-left:calc(-1 * var(--portal-gutter));margin-right:0;padding-right:0;padding-left:var(--portal-gutter);}
 }
+
+/* Preserve the supplied glossy Quick Donation artwork; use the SCO blue/orange palette. */
+.portal-quick.portal-quick-glossy{background:#0077a7;border:2px solid #f59b36;box-shadow:0 5px 20px #07598544;}
+.portal-quick-graphic img,.portal-quick-icon img{filter:hue-rotate(235deg) saturate(.88);}
+.portal-quick:not(.portal-quick-glossy){background:#006b96;color:#fff;border:1px solid #f59b36;box-shadow:0 5px 20px #07598544;}
+.portal-quick:hover,.portal-quick.portal-quick-glossy:hover{background:#00587d;box-shadow:0 7px 24px #07598566;}
+.news-orphanage-gallery{margin-block:32px;}
+.news-orphanage-gallery .orphanage-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-block:18px;}
+.news-orphanage-gallery figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.news-orphanage-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--surface-soft);}
+.news-orphanage-gallery figcaption{padding:12px;line-height:1.5;}

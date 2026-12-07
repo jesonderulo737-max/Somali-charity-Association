@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {useLanguage} from './Language.jsx';
 import news from './news.json';
+import {orphanageSlides} from './orphanage-content.js';
 import {PublishedNewsCard,usePublishedContent} from './PublishedContent.jsx';
 import {articlePath} from './routes.js';
 export const newsCategories=['Dhammaan wararka',...new Set(news.map(item=>item.category))];
@@ -15,4 +16,4 @@ export function News({page=false}){
 }
 export function NewsArticle({article}){
  const {t}=useLanguage();
- return <article className="section news-article-page"><div className="article-heading"><span className="eyebrow">{t(article.category)}</span><h1>{t(article.title)}</h1><p>{t(article.summary)}</p><small>{t(article.context)}</small></div><img className="news-article-image" src={article.image} alt={t(article.alt)}/><div className="news-article-body">{article.body.map(paragraph=><p key={paragraph}>{t(paragraph)}</p>)}</div>{article.link&&<a className="text-button" href={article.link} target={article.link.startsWith('https:')?'_blank':undefined} rel={article.link.startsWith('https:')?'noopener noreferrer':undefined}>{t(article.linkLabel)} →</a>}<small className="news-source">{t(article.sourceNote)}</small><a className="article-return text-button" href="/wararka">{t("← Ku noqo wararka")}</a></article>;}
+ return <article className="section news-article-page"><div className="article-heading"><span className="eyebrow">{t(article.category)}</span><h1>{t(article.title)}</h1><p>{t(article.summary)}</p><small>{t(article.context)}</small></div><img className="news-article-image" src={article.image} alt={t(article.alt)}/><div className="news-article-body">{article.body.map(paragraph=><p key={paragraph}>{t(paragraph)}</p>)}</div>{article.gallery==='orphanage'&&<section className="news-orphanage-gallery" aria-label={t('Sawirrada')}><h2>{t('Sawirrada xarunta agoonta')}</h2><div className="orphanage-gallery-grid">{orphanageSlides.map(photo=><figure key={photo.id}><img src={photo.image} alt={t(photo.alt)} loading="lazy" decoding="async"/><figcaption>{t(photo.title)}</figcaption></figure>)}</div><a className="text-button" href="/kafaala-qaadka">{t('Taageer xarunta agoonta →')}</a></section>}{article.link&&<a className="text-button" href={article.link} target={article.link.startsWith('https:')?'_blank':undefined} rel={article.link.startsWith('https:')?'noopener noreferrer':undefined}>{t(article.linkLabel)} →</a>}<small className="news-source">{t(article.sourceNote)}</small><a className="article-return text-button" href="/wararka">{t("← Ku noqo wararka")}</a></article>;}

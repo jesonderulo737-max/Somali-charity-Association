@@ -1,5 +1,22 @@
 [
   {
+    "id": "new-orphanage-building",
+    "category": "Waxbarashada",
+    "title": "Dhismaha cusub ee xarunta daryeelka agoonta",
+    "summary": "Eeg sawirrada dhismaha xarunta daryeelka agoonta ee Ceelasha Biyaha, oo ay ka mid yihiin bannaanka, hoyga iyo qolalka waxbarashada.",
+    "image": "/slides/orphanage/exterior.jpg",
+    "alt": "Dhismaha xarunta oo dabaqyo leh, saqafkiisuna cas yahay.",
+    "context": "Warbixinta dhismaha xarunta",
+    "body": [
+      "SCO waxay ka shaqaynaysay dhismaha xarunta daryeelka agoonta ee Ceelasha Biyaha, oo loogu talagalay hoyga, waxbarashada iyo daryeelka carruurta.",
+      "Sawirrada SCO waxay muujinayaan dhismaha iyo qaybihiisa gudaha. Warbixintani ma sheeganayso taariikh furitaan ama tirada carruurta xarunta."
+    ],
+    "gallery": "orphanage",
+    "link": "https://www.facebook.com/reel/1389103569901654/",
+    "linkLabel": "Warka dhismaha xarunta",
+    "sourceNote": "Sawirrada iyo warbixinta dhismaha waxaa bixiyey SCO."
+  },
+  {
     "id": "graduates-2026",
     "category": "Waxbarashada",
     "title": "Dufcadda 2026: 20 arday ayaa qalin-jabisay",
@@ -7,7 +24,10 @@
     "image": "/slides/graduates.jpg",
     "alt": "Ardayda SCO oo joogta xafladdii qalin-jabinta.",
     "context": "Qalin-jabintii 2026",
-    "body": ["Dufcaddii labaad waxay qalin-jabisay sannadkii 2026, waxayna ka koobnayd 20 arday. Waxaan u hambalyeynaynaa ardayda dadaashay, waxaanan u mahadcelinaynaa dadkii sadaqada bixiyey.", "Bogga waxbarashada ka eeg natiijooyinka labada dufcadood. Dufcaddii 2025 iyo tii 2026 mid walba 20 arday ayay ka koobnayd."],
+    "body": [
+      "Dufcaddii labaad waxay qalin-jabisay sannadkii 2026, waxayna ka koobnayd 20 arday. Waxaan u hambalyeynaynaa ardayda dadaashay, waxaanan u mahadcelinaynaa dadkii sadaqada bixiyey.",
+      "Bogga waxbarashada ka eeg natiijooyinka labada dufcadood. Dufcaddii 2025 iyo tii 2026 mid walba 20 arday ayay ka koobnayd."
+    ],
     "link": "/ardayda",
     "linkLabel": "Eeg ardayda qalinjabisay",
     "sourceNote": "Magacyada iyo sannadaha waxaa bixiyey SCO."
@@ -20,7 +40,10 @@
     "image": "/slides/team-group.jpg",
     "alt": "Kooxdii SCO ee qaybisay afurka Ramadaanka oo wada taagan.",
     "context": "Warbixinta qaybinta afurka",
-    "body": ["Mutadawiciinteennu waxay afur iyo biyo ku qaybiyeen lix goobood: Korontada, Isgoyska Balaksii, Isgoyska Bakaaraha, Isgoyska Tarabunka, Isgoyska Baar ubax iyo Isgoyska Taleex.", "Tirada ka badan 75,600 waa qaybihii cuntada iyo afurka la bixiyey. Waxaan u mahadcelinaynaa dadkii deeqaha bixiyey iyo kooxihii qaybiyey."],
+    "body": [
+      "Mutadawiciinteennu waxay afur iyo biyo ku qaybiyeen lix goobood: Korontada, Isgoyska Balaksii, Isgoyska Bakaaraha, Isgoyska Tarabunka, Isgoyska Baar ubax iyo Isgoyska Taleex.",
+      "Tirada ka badan 75,600 waa qaybihii cuntada iyo afurka la bixiyey. Waxaan u mahadcelinaynaa dadkii deeqaha bixiyey iyo kooxihii qaybiyey."
+    ],
     "link": "https://www.facebook.com/reel/2444042089277099",
     "linkLabel": "Eeg warbixintii asalka ahayd",
     "sourceNote": "SCO ayaa tirisay qaybaha afurka, soona gudbisay goobaha. Muuqaalku wuxuu tusayaa sida wax loo qaybiyey."
@@ -33,7 +56,10 @@
     "image": "/slides/mosque-exterior.jpg",
     "alt": "Masjidka cusub ee SCO oo leh minaarad iyo derbiyo caddaan iyo buluug ah.",
     "context": "Warbixinta masjidka",
-    "body": ["Masjidkan cusub waxaa lagu dhisay sadaqadiinna. Bulshadu way ku tukataa, waana sadaqo jaariya.", "Sawirrada waxaa ka muuqda bannaanka masjidka, hoolka salaadda iyo qaybta weysada. Waxaan u mahadcelinaynaa qof kasta oo gacan ka geystay dhismaha masjidka."],
+    "body": [
+      "Masjidkan cusub waxaa lagu dhisay sadaqadiinna. Bulshadu way ku tukataa, waana sadaqo jaariya.",
+      "Sawirrada waxaa ka muuqda bannaanka masjidka, hoolka salaadda iyo qaybta weysada. Waxaan u mahadcelinaynaa qof kasta oo gacan ka geystay dhismaha masjidka."
+    ],
     "sourceNote": "SCO ayaa bixisay sawirrada iyo faahfaahinta mashruuca."
   }
 ]

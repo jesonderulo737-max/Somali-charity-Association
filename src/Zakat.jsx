@@ -96,13 +96,14 @@ const lectures = [
   {id:'0OUMDdOAhyA',title:'Sakada fidriga',speaker:'Sheekh Xasan Daheeye Axmed',source:'https://islamhouse.com/so/videos/898816/',poster:'https://d1.islamhouse.com/data/so/ih_videos/pic/pic_index/898816.jpg'},
 ];
 function LectureCard({lecture,t,playing,onPlay}){
-  const [poster,setPoster]=useState('https://i.ytimg.com/vi/'+lecture.id+'/hqdefault.jpg');
+  const remotePoster='https://i.ytimg.com/vi/'+lecture.id+'/hqdefault.jpg';
+  const [poster,setPoster]=useState('/api/zakat-thumbnail?id='+lecture.id);
   const [unavailable,setUnavailable]=useState(false);
   return <article className="zk-card zk-video-card">
     <div className="zk-video-frame">
       {playing?<iframe src={'https://www.youtube-nocookie.com/embed/'+lecture.id+'?autoplay=1'} title={lecture.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
         :<button type="button" className="zk-video-poster" onClick={onPlay} aria-label={t('show')+': '+lecture.title}>
-          {!unavailable&&<img src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>{if(lecture.poster&&poster!==lecture.poster)setPoster(lecture.poster);else setUnavailable(true);}}/>}
+          {!unavailable&&<img src={poster} alt="" loading="eager" decoding="async" referrerPolicy="no-referrer" onError={()=>{if(poster.startsWith('/api/'))setPoster(remotePoster);else if(lecture.poster&&poster!==lecture.poster)setPoster(lecture.poster);else setUnavailable(true);}}/>}
           <span className="zk-play" aria-hidden="true"><img src="/icons/zakat/mdi-play-circle.svg" alt=""/></span>
         </button>}
     </div>
