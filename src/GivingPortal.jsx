@@ -101,7 +101,7 @@ export function GivingPortal({onProgramDonate}){
    <div>{featured.slice(0,3).map((area,index)=><button type="button" key={area.slug} onClick={()=>openProgramme(area.slug)}><Icon name={['water','education','food'][index]}/><strong>{t(area.title)}</strong><span aria-hidden="true">→</span></button>)}</div>
   </section>
   <section className="portal-explorer" aria-labelledby="portal-explorer-title" ref={explorer} tabIndex={-1}>
-   <div className="portal-heading"><h2 id="portal-explorer-title">{t('Baadh mashaariicda')}</h2><a className="text-button" href="/mashaariicda">{t('Eeg mashaariicda →')}</a></div>
+   <div className="portal-heading"><h2 id="portal-explorer-title">{t('Qaybaha deeqaha')}</h2><a className="text-button" href="/mashaariicda">{t('Eeg mashaariicda →')}</a></div>
    <div className="portal-field">
    <div className="portal-categories" role="group" aria-label={t('Mashaariicda')}>
     {givingFields.map(area=><button key={area.slug} type="button" aria-pressed={selected===area.slug} onClick={()=>{setRegular(false);selectProject(area.slug);}}>{area[language]}</button>)}
