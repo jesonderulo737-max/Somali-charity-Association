@@ -489,9 +489,8 @@ main:has(.portal-lead){
 .sadaqah-month button{min-width:44px;min-height:44px;font-size:23px;}
 .sadaqah-days button[aria-pressed=true]{background:var(--giving-accent);color:white;}
 .sadaqah-calendar-picker button:disabled{opacity:.42;cursor:default;}
-.sadaqah-time{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;}
-.sadaqah-time input{color:var(--ink);background:var(--surface-soft);border:1px solid var(--border);padding:6px;min-height:40px;border-radius:7px;}
-.periodic-dialog .sadaqah-next{margin:10px 0 0;color:var(--muted);font-size:13px;}
+.sadaqah-email{display:grid;gap:6px;margin:12px 0;}
+.sadaqah-email input{color:var(--ink);background:var(--surface-soft);border:1px solid var(--border);padding:6px;min-height:40px;border-radius:7px;}
 @media(max-width:600px){
  .portal-periodic .periodic-intro{grid-template-columns:1fr;padding:18px 0 24px;}
  .portal-periodic .periodic-grid{grid-template-columns:repeat(2,minmax(0,1fr));}

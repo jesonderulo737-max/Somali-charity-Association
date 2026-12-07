@@ -23,21 +23,42 @@ const templates = {
   test: ['SCO email delivery test','Tijaabada iimaylka SCO','This is a controlled delivery test from Somali Charity Organization.','Tani waa farriin lagu tijaabinayo adeegga iimaylka SCO.'],
 };
 export const templateIds = Object.keys(templates).filter(id=>!['password_reset','test'].includes(id));
+const sadaqahCopy = {
+  en: ['Confirm your SCO Sadaqah reminders','Your SCO Sadaqah reminder','Confirm your request within 24 hours. You send each donation yourself.','This is the reminder you requested. Thank you for considering a gift to support SCO’s work with children and families.','Confirm reminders','Donate now','Stop reminders','Website','Email','Call'],
+  so: ['Xaqiiji xusuusinta sadaqada SCO','Xusuusinta sadaqada SCO','Ku xaqiiji codsigaaga 24 saacadood gudahood. Adiga ayaa diraya deeq kasta.','Tani waa xusuusintii aad codsatay. Waad ku mahadsan tahay inaad ka fikirayso taageerada carruurta iyo qoysaska.','Xaqiiji xusuusinta','Hadda sadaqa bixi','Jooji xusuusinta','Bogga SCO','Iimayl','Wac'],
+  ar: ['أكّد تذكيرات الصدقة من SCO','تذكير الصدقة من SCO','أكّد طلبك خلال ٢٤ ساعة. ترسل كل تبرع بنفسك.','هذا هو التذكير الذي طلبته. شكراً لتفكيرك في دعم عملنا مع الأطفال والأسر.','أكّد التذكيرات','تبرع الآن','أوقف التذكيرات','الموقع','البريد الإلكتروني','اتصل']
+};
+const scheduleLabels = {
+  daily:['Daily','Maalin kasta','يومياً'],weekly:['Weekly','Toddobaad kasta','أسبوعياً'],
+  friday:['Every Friday','Jimce kasta','كل جمعة'],monthly:['Monthly','Bil kasta','شهرياً'],
+  'monday-thursday':['Every Monday and Thursday','Isniin iyo Khamiis kasta','كل اثنين وخميس'],
+};
 const photos = {sponsorship_opportunity:'/slides/orphanage/exterior.jpg',project_update:'/slides/food-distribution.jpg',eid:'/slides/eid-support.jpg'};
 const escape = text => String(text ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function renderEmail(kind, language, config, payload = {}) {
-  const template=templates[kind];
+  const confirmation=kind==='sadaqah_confirm';
+  const sadaqah=confirmation||kind==='sadaqah_reminder';
+  const template=sadaqah?[]:templates[kind];
   if(!template)throw Error('unknown-template');
   const so=language==='so';
-  const subject=payload.title||template[so?1:0];
-  const message=payload.message||template[so?3:2];
+  const copy=sadaqah?sadaqahCopy[language]||sadaqahCopy.en:null;
+  const subject=sadaqah?copy[confirmation?0:1]:payload.title||template[so?1:0];
+  const message=sadaqah?copy[confirmation?2:3]:payload.message||template[so?3:2];
   const website=config.origin;
-  const button=kind==='confirm'?(so?'Xaqiiji doorashadaada':'Confirm your preferences'):kind==='password_reset'?(so?'Beddel furaha sirta ah':'Set a new password'):(so?'Booqo bogga SCO':'Visit SCO');
+  const button=sadaqah?copy[confirmation?4:5]:kind==='confirm'?(so?'Xaqiiji doorashadaada':'Confirm your preferences'):kind==='password_reset'?(so?'Beddel furaha sirta ah':'Set a new password'):(so?'Booqo bogga SCO':'Visit SCO');
   const cta=payload.url||website;
-  const footer=payload.manageUrl?' <a href="'+escape(payload.manageUrl)+'" style="color:#075c8c">'+(so?'Beddel doorashada ama ka bax':'Manage preferences or unsubscribe')+'</a>':'';
+  const contacts=sadaqah?[
+    [copy[7],website],[copy[8]+': info@charity.so','mailto:info@charity.so'],[copy[9]+' +252 61 6666744','tel:+252616666744'],
+    ['Facebook','https://www.facebook.com/somali.charity1/'],['YouTube','https://www.youtube.com/@AliKhadaab1/videos'],
+  ]:[];
+  const footerLinks=contacts.map(([label,url])=>'<a href="'+escape(url)+'" style="color:#075c8c">'+escape(label)+'</a>').join(' · ');
+  const footer=payload.manageUrl?' <a href="'+escape(payload.manageUrl)+'" style="color:#075c8c">'+(sadaqah?copy[6]:so?'Beddel doorashada ama ka bax':'Manage preferences or unsubscribe')+'</a>':'';
   const image=photos[kind]?'<img src="'+escape(config.domain+photos[kind])+'" alt="" width="560" style="display:block;max-width:100%;height:auto;border-radius:8px;margin:0 0 22px">':'';
-  const details=payload.details?.length?'<ul style="padding-left:22px">'+payload.details.map(line=>'<li>'+escape(line)+'</li>').join('')+'</ul>':'';
-  const htmlContent='<!doctype html><html lang="'+(so?'so':'en')+'"><body style="margin:0;background:#eef4f8;color:#102942;font:16px/1.6 Arial,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:22px 12px"><table role="presentation" width="100%" style="max-width:620px;background:#fff;border-radius:12px" cellspacing="0" cellpadding="0"><tr><td style="padding:22px 24px;background:#102f4d;color:#fff;border-radius:12px 12px 0 0"><img src="'+escape(config.domain+'/sco-logo.jpeg')+'" width="36" height="36" alt="SCO" style="vertical-align:middle;border-radius:50%;margin-right:10px"><strong>Somali Charity Organization</strong></td></tr><tr><td style="padding:26px 24px">'+image+'<h1 style="font-size:25px;line-height:1.25;margin:0 0 18px">'+escape(subject)+'</h1><p>'+escape(message).replace(/\r?\n/g,'<br>')+'</p>'+details+'<p style="margin-top:25px"><a href="'+escape(cta)+'" style="padding:12px 17px;display:inline-block;background:#075c8c;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">'+escape(button)+'</a></p></td></tr><tr><td style="padding:16px 24px;border-top:1px solid #dee7ee;font-size:13px">Somali Charity Organization · Ceelasha biyaha, Qoor suul'+footer+'</td></tr></table></td></tr></table></body></html>';
-  const textContent=[subject,message,...(payload.details||[]),button+': '+cta,payload.manageUrl].filter(Boolean).join('\n\n');
+  const languageIndex=language==='ar'?2:so?1:0;
+  const date=payload.date&&new Intl.DateTimeFormat(language,{dateStyle:'long',timeZone:'UTC'}).format(new Date(payload.date+'T00:00:00Z'));
+  const lines=sadaqah?[scheduleLabels[payload.schedule]?.[languageIndex],date].filter(Boolean):payload.details||[];
+  const details=lines.length?'<ul style="padding-left:22px">'+lines.map(line=>'<li>'+escape(line)+'</li>').join('')+'</ul>':'';
+  const htmlContent='<!doctype html><html lang="'+(sadaqah&&language==='ar'?'ar" dir="rtl':so?'so':'en')+'"><body style="margin:0;background:#eef4f8;color:#102942;font:16px/1.6 Arial,sans-serif"><table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:22px 12px"><table role="presentation" width="100%" style="max-width:620px;background:#fff;border-radius:12px" cellspacing="0" cellpadding="0"><tr><td style="padding:22px 24px;background:#102f4d;color:#fff;border-radius:12px 12px 0 0"><img src="'+escape(config.domain+'/sco-logo.jpeg')+'" width="36" height="36" alt="SCO" style="vertical-align:middle;border-radius:50%;margin-right:10px"><strong>Somali Charity Organization</strong></td></tr><tr><td style="padding:26px 24px">'+image+'<h1 style="font-size:25px;line-height:1.25;margin:0 0 18px">'+escape(subject)+'</h1><p>'+escape(message).replace(/\r?\n/g,'<br>')+'</p>'+details+'<p style="margin-top:25px"><a href="'+escape(cta)+'" style="padding:12px 17px;display:inline-block;background:#075c8c;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">'+escape(button)+'</a></p></td></tr><tr><td style="padding:16px 24px;border-top:1px solid #dee7ee;font-size:13px">Somali Charity Organization · Ceelasha biyaha, Qoor suul'+(footerLinks?'<p>'+footerLinks+'</p>':'')+footer+'</td></tr></table></td></tr></table></body></html>';
+  const textContent=[subject,message,...lines,button+': '+cta,...contacts.map(([label,url])=>label+' — '+url),payload.manageUrl&&(sadaqah?copy[6]+': ':'')+payload.manageUrl].filter(Boolean).join('\n\n');
   return {subject,htmlContent,textContent};
 }

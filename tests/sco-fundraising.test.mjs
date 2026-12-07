@@ -11,6 +11,8 @@ import { deliver, deliveryStats, enqueue } from '../server/email-queue.js';
 import { reconcileCheckout } from '../server/card-reconciliation.js';
 import { renderEmail } from '../server/email-templates.js';
 import { changePreferences, confirmSubscription, handleBrevoEvent, managementLinks, subscribe, unsubscribe } from '../server/subscribers.js';
+import { queueSadaqahEmails, requestSadaqahEmail, updateSadaqahEmail } from '../server/sadaqah-email.js';
+import { mogadishuDateKey } from '../src/sadaqah-schedules.js';
 import { queueScheduled } from '../server/scheduler.js';
 import { staffRequest } from '../server/staff.js';
 import { migrate } from '../scripts/sco-migrate.mjs';
@@ -79,7 +81,7 @@ test('subscription and draft input validation and environment isolation', () => 
 test('migrations are repeatable, isolate databases, and enforce FK relationships', async t => {
   const { db, config } = await fixture(t);
   await migrate(config, db);
-  assert.equal((await rows(db, sql('SELECT * FROM schema_migrations'))).length, 2);
+  assert.equal((await rows(db, sql('SELECT * FROM schema_migrations'))).length, 3);
   await assert.rejects(checkedStore({ ...config, environment: 'preview' }, db), /environment-mismatch/);
   await assert.rejects(db.execute(sql('INSERT INTO subscription_preferences VALUES (?,?)', 'absent','monthly')), /FOREIGN KEY/);
 });
@@ -208,4 +210,40 @@ test('email templates render both languages and escape campaign text', () => {
     assert.doesNotMatch(content.htmlContent,/<script>/);
     assert.match(content.textContent,/<script>bad<\/script>/);
   }
+});
+
+test('Sadaqah reminder verifies the address, sends one branded email per due date and stops queued mail', async t => {
+  const { db, config } = await fixture(t);
+  const mail = fakeMail(config, { replyTo:'info@charity.so' });
+  const fake = fakeBrevo();
+  const future = offset => new Date(Date.now() + offset * 86400000);
+  const date = mogadishuDateKey(future(2));
+  const email = 'reminder@example.com';
+  await requestSadaqahEmail(db, config, mail, { email, language:'ar', schedule:'daily', date }, phone, fake.request);
+  const confirmation = fake.calls[0].options.data;
+  const access = confirmation.textContent.match(/#sadaqah-confirm=([^\s]+)/)[1];
+  assert.equal(confirmation.sender.email, mail.sender);
+  assert.equal(confirmation.replyTo.email, mail.replyTo);
+  assert.match(confirmation.htmlContent, /lang="ar" dir="rtl"/);
+  await queueSadaqahEmails(db, config, Date.now());
+  assert.equal((await rows(db, "SELECT id FROM email_jobs WHERE kind='sadaqah_reminder'")).length, 0);
+  await assert.rejects(updateSadaqahEmail(db, config, 'stop', access), /invalid-link/);
+  await updateSadaqahEmail(db, config, 'confirm', access);
+  await queueSadaqahEmails(db, config, +future(2));
+  await queueSadaqahEmails(db, config, +future(2));
+  await deliver(db, mail, { request:fake.request });
+  assert.equal(fake.calls.length, 2);
+  const reminder = fake.calls[1].options.data;
+  assert.match(reminder.htmlContent, /sco-logo\.jpeg/);
+  assert.match(reminder.htmlContent, /facebook\.com/);
+  assert.match(reminder.htmlContent, /youtube\.com/);
+  assert.match(reminder.htmlContent, /mailto:info@charity\.so/);
+  assert.match(reminder.htmlContent, /\/deeq/);
+  assert.match(reminder.headers['List-Unsubscribe'], /action=stop-sadaqah/);
+  const stop = reminder.textContent.match(/#sadaqah-stop=([^\s]+)/)[1];
+  await queueSadaqahEmails(db, config, +future(3));
+  await updateSadaqahEmail(db, config, 'stop', stop);
+  await deliver(db, mail, { request:fake.request });
+  assert.equal(fake.calls.length, 2);
+  assert.equal((await rows(db, 'SELECT id FROM subscribers')).length, 0);
 });

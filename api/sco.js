@@ -2,6 +2,7 @@ import { authFor, currentStaff } from '../server/auth.js';
 import { allowedOrigin, dbConfig, emailConfig, staffEnabled } from '../server/sco-services.js';
 import { checkedStore, equalsSecret, openStore, RequestError, rows, sql } from '../server/fundraising-db.js';
 import { changePreferences, confirmSubscription, handleBrevoEvent, preferencesFor, subscribe, unsubscribe } from '../server/subscribers.js';
+import { reminderAvailable, requestSadaqahEmail, updateSadaqahEmail } from '../server/sadaqah-email.js';
 import { deliver } from '../server/email-queue.js';
 import { staffRequest } from '../server/staff.js';
 
@@ -50,7 +51,7 @@ export default async function handler(req, res) {
   try {
     if (!config) throw new RequestError(503, 'unavailable');
     const isWebhook = req.method === 'POST' && action === 'brevo';
-    const oneClick = req.method === 'POST' && action === 'unsubscribe';
+    const oneClick = req.method === 'POST' && ['unsubscribe','stop-sadaqah'].includes(action);
     if (isWebhook) {
       const secret = process.env.SCO_BREVO_WEBHOOK_SECRET;
       if (!mail || !secret || !equalsSecret(secret, req.headers['x-sco-webhook'])) throw new RequestError(401, 'unauthorized');
@@ -68,12 +69,23 @@ export default async function handler(req, res) {
       return res.status(204).end();
     }
     if (oneClick) {
-      await unsubscribe(db, config, req.query.access);
+      if (action === 'stop-sadaqah') await updateSadaqahEmail(db, config, 'stop', req.query.access);
+      else await unsubscribe(db, config, req.query.access);
       return res.status(204).end();
     }
 
     const body = jsonBody(req);
     switch (body.action) {
+      case 'request-sadaqah-reminder': {
+        if (!mail || !await reminderAvailable(db)) throw new RequestError(503, 'unavailable');
+        const ip = req.headers['x-vercel-forwarded-for'] ?? req.socket?.remoteAddress;
+        await requestSadaqahEmail(db, config, mail, body, ip);
+        return reply(res, 202, { accepted: true });
+      }
+      case 'confirm-sadaqah-reminder':
+      case 'stop-sadaqah-reminder':
+        if (!await reminderAvailable(db) || (body.action.startsWith('confirm') && !mail)) throw new RequestError(503, 'unavailable');
+        return reply(res, 200, await updateSadaqahEmail(db, config, body.action.split('-')[0], body.access));
       case 'subscribe': {
         if (!mail) throw new RequestError(503, 'unavailable');
         const ip = req.headers['x-vercel-forwarded-for'] ?? req.socket?.remoteAddress;

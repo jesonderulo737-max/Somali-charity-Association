@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {useLanguage} from './Language.jsx';
-import {canStartSadaqah,localDateKey,nextSadaqahDate,sadaqahCalendar,sadaqahSchedules} from './sadaqah-schedules.js';
+import {scoRequest} from './sco-api.js';
+import {localDateKey,mogadishuDateKey,sadaqahSchedules} from './sadaqah-schedules.js';
 import {SadaqahCalendarPicker} from './SadaqahCalendarPicker.jsx';
 
 function CalendarIcon({mark}){
@@ -13,42 +14,46 @@ function CalendarIcon({mark}){
 }
 
 export function PeriodicSadaqah({onProgramDonate}){
- const {t}=useLanguage();
+ const {t,locale}=useLanguage();
+ const words={
+  en:['Choose a schedule and receive email reminders. You send each donation yourself.','Choose your first reminder date. Emails are sent in the morning, Mogadishu time.','Email address','Email me reminders','Sending…','Check your inbox for a confirmation link. Your reminders start after you confirm.','We couldn’t request your reminder. Please try again later.'],
+  so:['Dooro jadwal si aad iimayl ugu hesho xusuusin. Adiga ayaa diraya deeq kasta.','Dooro taariikhda bilowga. Iimayllada waxaa la diraa subaxdii, waqtiga Muqdisho.','Cinwaanka iimaylka','Iimayl iigu soo dir xusuusin','Waa la dirayaa…','Ka eeg iimaylkaaga xiriirka xaqiijinta. Xusuusintu waxay bilaabmaysaa markaad xaqiijiso.','Codsiga lama dhammaystirin. Fadlan mar kale isku day.'],
+  ar:['اختر جدولاً لتصلك التذكيرات بالبريد الإلكتروني. ترسل كل تبرع بنفسك.','اختر تاريخ أول تذكير. تُرسل الرسائل صباحاً بتوقيت مقديشو.','البريد الإلكتروني','أرسل لي تذكيرات','جارٍ الإرسال…','تحقق من بريدك للعثور على رابط التأكيد. تبدأ التذكيرات بعد التأكيد.','تعذر طلب التذكير. يرجى المحاولة لاحقاً.']
+ }[locale];
  const [schedule,setSchedule]=useState(null);
  const [month,setMonth]=useState(null);
  const [date,setDate]=useState('');
- const [time,setTime]=useState('09:00');
+ const [email,setEmail]=useState('');
+ const [status,setStatus]=useState('');
  const dialog=useRef(null);
- const start=date&&time?new Date(date+'T'+time+':00'):null;
- const valid=schedule&&start&&canStartSadaqah(schedule,start);
+ const requestVersion=useRef(0);
  function open(choice){
-  const next=nextSadaqahDate(choice);
+  requestVersion.current++;
+  const next=new Date(mogadishuDateKey()+'T12:00:00');
+  do { next.setDate(next.getDate()+1); }
+  while (choice.days&&!choice.days.includes(next.getDay()));
   setSchedule(choice);
   setMonth(next);
   setDate(localDateKey(next));
-  setTime('09:00');
+  setStatus('');
   dialog.current.showModal();
  }
- function download(){
-  if(!valid)return;
-  const label=t(schedule.label);
-  const contents=sadaqahCalendar(schedule,{
-   uid:window.crypto.randomUUID(),start,
-   summary:t('Sadqo joogto ah')+' · '+label,
-   description:t('Fur bogga deeqaha SCO si aad adigu u dirto deeqdaada.')
-  });
-  const url=window.URL.createObjectURL(new window.Blob([contents],{type:'text/calendar;charset=utf-8'}));
-  const link=document.createElement('a');
-  link.href=url;
-  link.download='sco-sadaqah-'+schedule.id+'.ics';
-  link.click();
-  window.setTimeout(()=>window.URL.revokeObjectURL(url),1000);
+ async function requestReminder(event){
+  event.preventDefault();
+  const version=requestVersion.current;
+  setStatus('sending');
+  try {
+   await scoRequest('request-sadaqah-reminder',{email,date,schedule:schedule.id,language:locale});
+   if(version===requestVersion.current)setStatus('sent');
+  } catch {
+   if(version===requestVersion.current)setStatus('error');
+  }
  }
  return <section className="portal-periodic" aria-labelledby="portal-periodic-title">
   <h2 id="portal-periodic-title"><CalendarIcon mark="♡"/>{t('Sadqo joogto ah')}</h2>
   <div className="periodic-intro">
    <blockquote>{t('Nebigu ﷺ wuxuu sheegay in camalka Alle ugu jecel yahay kan joogtada ah, xitaa haddii uu yar yahay.')}</blockquote>
-   <p>{t('Dooro jadwal oo ku dar xusuusin jadwalkaaga. Adiga ayaa diraya deeq kasta.')}</p>
+   <p>{words[0]}</p>
   </div>
   <div className="periodic-grid">
    {sadaqahSchedules.map(choice=><button type="button" key={choice.id} aria-haspopup="dialog" onClick={()=>open(choice)}>
@@ -58,13 +63,17 @@ export function PeriodicSadaqah({onProgramDonate}){
   <dialog className="periodic-dialog" ref={dialog} aria-labelledby="periodic-dialog-title">
    <h2 id="periodic-dialog-title">{schedule&&t(schedule.label)}</h2>
    <button type="button" className="immediate-close" aria-label={t('Xir')} onClick={()=>dialog.current.close()}>×</button>
-   <p>{t('Dooro maalinta iyo waqtiga deegaankaaga. Adiga ayaa diraya deeq kasta.')}</p>
+   <p>{words[1]}</p>
+   <form onSubmit={requestReminder}>
    {schedule&&month&&<SadaqahCalendarPicker schedule={schedule} month={month} setMonth={setMonth}
-    date={date} setDate={setDate} time={time} setTime={setTime} start={start}/>}
+    date={date} setDate={setDate}/>}
+   <label className="sadaqah-email">{words[2]} <input type="email" maxLength={254} autoComplete="email" required value={email} onChange={event=>setEmail(event.target.value)}/></label>
    <div className="portal-actions">
-    <button type="button" className="primary" disabled={!valid} onClick={download}>{t('Soo dejiso xusuusinta')}</button>
+    <button type="submit" className="primary" disabled={status==='sending'||status==='sent'}>{status==='sending'?words[4]:words[3]}</button>
     <button type="button" onClick={()=>{dialog.current.close();onProgramDonate('Where most needed');}}>{t('Hadda sadaqa bixi')}</button>
    </div>
+   {(status==='sent'||status==='error')&&<p role="status">{words[status==='sent'?5:6]}</p>}
+   </form>
   </dialog>
  </section>;
 }
