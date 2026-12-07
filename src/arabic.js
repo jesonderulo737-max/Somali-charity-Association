@@ -69,7 +69,7 @@ export const arabic = {
   "Taageer dhismaha ceelasha iyo helitaanka biyo nadiif ah.": "ادعم حفر الآبار وتوفير المياه النظيفة.",
   "Taageer waxbarashada iyo daryeelka carruurta.": "ادعم تعليم الأطفال ورعايتهم.",
   "Taageer qoysaska u baahan raashin iyo afur.": "ادعم الأسر المحتاجة إلى الغذاء ووجبات الإفطار.",
-  "Taageer gurmadka biyaha ee dadka ay abaartu saameysay.": "ادعم إغاثة المجتمعات المتضررة من الجفاف بالمياه.",
+  "Qaar ka mid ah bulshooyinka ku nool miyiga ee ay abaartu saameysay waxay si degdeg ah ugu baahan yihiin gargaar bani’aadannimo si ay u helaan biyo nadiif ah oo la cabbo. Naga caawi inaan biyo gaarsiinno qoysaska u baahan.": "تحتاج بعض المجتمعات الريفية المتضررة من الجفاف إلى مساعدات إنسانية عاجلة للحصول على مياه شرب آمنة. ساعدونا في إيصال إمدادات المياه الطارئة إلى الأسر المحتاجة.",
   "Taageer mashaariicda bulshada sida masaajidda iyo ceelasha.": "ادعم المشاريع المجتمعية مثل المساجد والآبار.",
   "Faahfaahinta mashruuca": "تفاصيل المشروع",
   "Waxaan qabanno": "ماذا نفعل",

@@ -51,7 +51,6 @@ const sections = [['money','wallet'],['gold','gold'],['livestock','herd'],['stoc
 const currencies = ['USD','SOS','QAR','EUR','GBP'];
 const fatwaRoute = '/sakada?view=fatwa';
 const calculatorRoute = '/sakada';
-const videoUrl = 'https://www.youtube.com/watch?v=yTgWMrpxbZ0';
 const initialRows = [{id:0,kind:'24',value:''}];
 
 function Numeric({label, name, whole=false, required=false, min=0, max}){
@@ -91,26 +90,34 @@ function Fatwa({t,index}){
   </div>;
 }
 
-function Videos({t}){
-  const [playing,setPlaying]=useState(false);
-  return <section id="zakat-videos" className="zk-media"><h2>{t('videos')}</h2>
-    <div className="zk-video-grid">
-      <article className="zk-card">
-        <h3 lang="so">Zakada lacagta ma dahab baa mise qalin?</h3>
-        <p lang="so">Dr. Sheekh Maxamuud Shibli</p>
-        {playing?<iframe src="https://www.youtube-nocookie.com/embed/yTgWMrpxbZ0?autoplay=1" title="Zakada lacagta — Sheekh Shibli" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
-          :<button type="button" className="zk-primary" onClick={()=>setPlaying(true)}>{t('show')}</button>}
-        <a href={videoUrl}>{t('watch')} ↗</a>
-      </article>
-      <article className="zk-card">
-        <h3 lang="so">Su’aalo ku saabsan sakada iyo shirkadaha</h3><p lang="so">Sheekh Maxamed Cabdi Umal</p>
-        <a href="https://islamhouse.com/so/videos/898810/" lang="so">Qaybta 1 ↗</a>
-        <a href="https://islamhouse.com/so/category/461271/videos/so/1" lang="so">Qaybaha kale ↗</a>
-      </article>
-      <article className="zk-card"><h3 lang="so">Sakada fidriga</h3><p lang="so">Sheekh Xasan Daheeye Axmed</p>
-        <a href="https://islamhouse.com/so/videos/898816/" lang="so">Daawo muuqaalka ↗</a>
-      </article>
+const lectures = [
+  {id:'yTgWMrpxbZ0',title:'Zakada lacagta ma dahab baa mise qalin?',speaker:'Dr. Sheekh Maxamuud Shibli'},
+  {id:'dpkr--h-roE',title:'Su’aalo ku saabsan sakada iyo shirkadaha',speaker:'Sheekh Maxamed Cabdi Umal',source:'https://islamhouse.com/so/videos/898810/',more:'https://islamhouse.com/so/category/461271/videos/so/1',poster:'https://d1.islamhouse.com/data/so/ih_videos/pic/pic_index/898810.jpg'},
+  {id:'0OUMDdOAhyA',title:'Sakada fidriga',speaker:'Sheekh Xasan Daheeye Axmed',source:'https://islamhouse.com/so/videos/898816/',poster:'https://d1.islamhouse.com/data/so/ih_videos/pic/pic_index/898816.jpg'},
+];
+function LectureCard({lecture,t,playing,onPlay}){
+  const [poster,setPoster]=useState('https://i.ytimg.com/vi/'+lecture.id+'/hqdefault.jpg');
+  const [unavailable,setUnavailable]=useState(false);
+  return <article className="zk-card zk-video-card">
+    <div className="zk-video-frame">
+      {playing?<iframe src={'https://www.youtube-nocookie.com/embed/'+lecture.id+'?autoplay=1'} title={lecture.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>
+        :<button type="button" className="zk-video-poster" onClick={onPlay} aria-label={t('show')+': '+lecture.title}>
+          {!unavailable&&<img src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>{if(lecture.poster&&poster!==lecture.poster)setPoster(lecture.poster);else setUnavailable(true);}}/>}
+          <span className="zk-play" aria-hidden="true"><img src="/icons/zakat/mdi-play-circle.svg" alt=""/></span>
+        </button>}
     </div>
+    <div className="zk-video-copy">
+      <h3 lang="so">{lecture.title}</h3><p lang="so">{lecture.speaker}</p>
+      <a href={'https://www.youtube.com/watch?v='+lecture.id}>{t('watch')} ↗</a>
+      {lecture.source&&<a href={lecture.source} lang="so">{lecture.more?'Qaybta 1':'Daawo muuqaalka'} ↗</a>}
+      {lecture.more&&<a href={lecture.more} lang="so">Qaybaha kale ↗</a>}
+    </div>
+  </article>;
+}
+function Videos({t}){
+  const [playing,setPlaying]=useState(null);
+  return <section id="zakat-videos" className="zk-media"><h2>{t('videos')}</h2>
+    <div className="zk-video-grid">{lectures.map(lecture=><LectureCard key={lecture.id} lecture={lecture} t={t} playing={playing===lecture.id} onPlay={()=>setPlaying(lecture.id)}/>)}</div>
   </section>;
 }
 
@@ -159,7 +166,7 @@ export function Zakat(){
     <div className="zk-wrap">
       <div className="zk-nav" role="navigation" aria-label={t('about')}>
         <a aria-current={!isFatwa?'page':undefined} href={calculatorRoute}>{t('title')}</a>
-        <a aria-current={isFatwa?'page':undefined} href={fatwaRoute}>{t('fatwa')}</a>
+        <a className="zk-nav-fatwa" aria-current={isFatwa?'page':undefined} href={fatwaRoute}><span className="zk-icon" data-icon="book" aria-hidden="true"/>{t('fatwa')}</a>
         <a href="#zakat-videos">{t('videos')}</a>
         <a href="/xiriir">{t('donate')}</a>
       </div>
@@ -221,7 +228,7 @@ export function Zakat(){
               {livestock?Object.entries(livestockThresholds).map(([kind,count])=><div key={kind}>{t(kind)} · {number(count)}+</div>):
                 <><strong>{gold||!nisab?t('pure'):money(nisab)}</strong>{!gold&&<p>{t('basis')}</p>}</>}
             </aside>
-            <a className="zk-card zk-resource" href={fatwaRoute}>{t('fatwa')} ↗</a>
+            <a className="zk-card zk-resource zk-fatwa-resource" href={fatwaRoute}><span><span className="zk-icon" data-icon="book" aria-hidden="true"/>{t('fatwa')}</span><span aria-hidden="true">↗</span></a>
             <Questions t={t} index={index}/>
           </div>
         </div>

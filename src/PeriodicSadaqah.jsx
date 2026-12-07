@@ -1,4 +1,4 @@
-import React,{useRef,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {useLanguage} from './Language.jsx';
 import {scoRequest} from './sco-api.js';
 import {localDateKey,mogadishuDateKey,sadaqahSchedules} from './sadaqah-schedules.js';
@@ -20,6 +20,12 @@ export function PeriodicSadaqah({onProgramDonate}){
   so:['Dooro jadwal si aad iimayl ugu hesho xusuusin. Adiga ayaa diraya deeq kasta.','Dooro taariikhda bilowga. Iimayllada waxaa la diraa subaxdii, waqtiga Muqdisho.','Cinwaanka iimaylka','Iimayl iigu soo dir xusuusin','Waa la dirayaa…','Ka eeg iimaylkaaga xiriirka xaqiijinta. Xusuusintu waxay bilaabmaysaa markaad xaqiijiso.','Codsiga lama dhammaystirin. Fadlan mar kale isku day.'],
   ar:['اختر جدولاً لتصلك التذكيرات بالبريد الإلكتروني. ترسل كل تبرع بنفسك.','اختر تاريخ أول تذكير. تُرسل الرسائل صباحاً بتوقيت مقديشو.','البريد الإلكتروني','أرسل لي تذكيرات','جارٍ الإرسال…','تحقق من بريدك للعثور على رابط التأكيد. تبدأ التذكيرات بعد التأكيد.','تعذر طلب التذكير. يرجى المحاولة لاحقاً.']
  }[locale];
+ const availabilityCopy={
+  en:'Email reminders are temporarily unavailable. You can still choose a date and donate manually.',
+  so:'Adeegga xusuusinta iimaylka si ku-meel-gaar ah uma shaqaynayo. Weli waad dooran kartaa taariikh oo deeqda gacanta ku bixin kartaa.',
+  ar:'تذكيرات البريد الإلكتروني غير متاحة مؤقتاً. يمكنك اختيار التاريخ والتبرع يدوياً.'
+ }[locale];
+ const [remindersReady,setRemindersReady]=useState(false);
  const [schedule,setSchedule]=useState(null);
  const [month,setMonth]=useState(null);
  const [date,setDate]=useState('');
@@ -27,6 +33,7 @@ export function PeriodicSadaqah({onProgramDonate}){
  const [status,setStatus]=useState('');
  const dialog=useRef(null);
  const requestVersion=useRef(0);
+ useEffect(()=>{let active=true;window.fetch('/api/sco',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(active)setRemindersReady(data?.sadaqahReminders===true);}).catch(()=>{});return()=>{active=false;};},[]);
  function open(choice){
   requestVersion.current++;
   const next=new Date(mogadishuDateKey()+'T12:00:00');
@@ -40,6 +47,7 @@ export function PeriodicSadaqah({onProgramDonate}){
  }
  async function requestReminder(event){
   event.preventDefault();
+  if(!remindersReady||!schedule)return;
   const version=requestVersion.current;
   setStatus('sending');
   try {
@@ -53,7 +61,7 @@ export function PeriodicSadaqah({onProgramDonate}){
   <h2 id="portal-periodic-title"><CalendarIcon mark="♡"/>{t('Sadqo joogto ah')}</h2>
   <div className="periodic-intro">
    <blockquote>{t('Nebigu ﷺ wuxuu sheegay in camalka Alle ugu jecel yahay kan joogtada ah, xitaa haddii uu yar yahay.')}</blockquote>
-   <p>{words[0]}</p>
+   <p>{remindersReady?words[0]:availabilityCopy}</p>
   </div>
   <div className="periodic-grid">
    {sadaqahSchedules.map(choice=><button type="button" key={choice.id} aria-haspopup="dialog" onClick={()=>open(choice)}>
@@ -63,13 +71,13 @@ export function PeriodicSadaqah({onProgramDonate}){
   <dialog className="periodic-dialog" ref={dialog} aria-labelledby="periodic-dialog-title">
    <h2 id="periodic-dialog-title">{schedule&&t(schedule.label)}</h2>
    <button type="button" className="immediate-close" aria-label={t('Xir')} onClick={()=>dialog.current.close()}>×</button>
-   <p>{words[1]}</p>
+   <p>{remindersReady?words[1]:availabilityCopy}</p>
    <form onSubmit={requestReminder}>
    {schedule&&month&&<SadaqahCalendarPicker schedule={schedule} month={month} setMonth={setMonth}
     date={date} setDate={setDate}/>}
-   <label className="sadaqah-email">{words[2]} <input type="email" maxLength={254} autoComplete="email" required value={email} onChange={event=>setEmail(event.target.value)}/></label>
+   {remindersReady&&<label className="sadaqah-email">{words[2]} <input type="email" maxLength={254} autoComplete="email" required value={email} onChange={event=>setEmail(event.target.value)}/></label>}
    <div className="portal-actions">
-    <button type="submit" className="primary" disabled={status==='sending'||status==='sent'}>{status==='sending'?words[4]:words[3]}</button>
+    {remindersReady&&<button type="submit" className="primary" disabled={status==='sending'||status==='sent'}>{status==='sending'?words[4]:words[3]}</button>}
     <button type="button" onClick={()=>{dialog.current.close();onProgramDonate('Where most needed');}}>{t('Hadda sadaqa bixi')}</button>
    </div>
    {(status==='sent'||status==='error')&&<p role="status">{words[status==='sent'?5:6]}</p>}
