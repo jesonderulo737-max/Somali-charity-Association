@@ -61,7 +61,7 @@ function PageContent({route,onWatch,onSupport,onProgramDonate,giving}){
  }
 }
 export function App(){
- const {t}=useLanguage();
+ const {t,locale}=useLanguage();
 
  const [screen,setScreen]=useState(()=>({route:resolveRoute(window.location.pathname,window.location.hash),key:0}));
  const [cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
@@ -117,9 +117,12 @@ export function App(){
    ? <Home onProgramDonate={donateTo}/>
    : <div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram} onProgramDonate={donateTo} giving={giving}/></div>}
   </main>
-  <button className="portal-quick" type="button" onClick={()=>donateTo('Where most needed')}>
-   <span className="portal-quick-icon" aria-hidden="true"><img src="/icons/charity/10-quick-donation.webp" width="144" height="144" alt=""/></span>
-   {t('Deeq degdeg ah')}
+  <button className={'portal-quick'+(locale==='en'?' portal-quick-glossy':'')} type="button"
+   aria-label={locale==='en'?'Quick Donation':t('Deeq degdeg ah')} onClick={()=>donateTo('Where most needed')}>
+   <span className={locale==='en'?'portal-quick-graphic':'portal-quick-icon'} aria-hidden="true">
+    <img src="/icons/charity/quick-donation-glossy.webp" width="1448" height="1086" alt=""/>
+   </span>
+   {locale!=='en'&&t('Deeq degdeg ah')}
   </button>
   <SiteFooter/>
   <VideoDialog program={video} onClose={()=>setVideo(null)}/>

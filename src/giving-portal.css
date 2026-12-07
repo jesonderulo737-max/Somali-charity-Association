@@ -373,7 +373,20 @@ main:has(.portal-lead){
  height:24px;
  overflow:hidden;
 }
-.portal-quick-icon img{position:absolute;max-width:none;width:112px;height:112px;left:-44px;top:-33px;}
+.portal-quick-icon img{position:absolute;max-width:none;width:104px;height:78px;left:-38px;top:-21px;}
+.portal-quick.portal-quick-glossy{
+ display:block;
+ width:138px;
+ min-height:0;
+ padding:0;
+ border:0;
+ overflow:hidden;
+ border-radius:14px;
+ background:#9e0c59;
+}
+.portal-quick-graphic{position:relative;display:block;aspect-ratio:1082/649;}
+.portal-quick-graphic img{position:absolute;max-width:none;width:133.83%;height:auto;left:-16.73%;top:-33.44%;}
+@media(max-width:640px){.portal-quick.portal-quick-glossy{width:118px;border-radius:12px;}}
 .immediate-panel{
  position:fixed;
  inset:0 auto 0 0;
