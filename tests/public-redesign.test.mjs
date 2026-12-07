@@ -5,6 +5,7 @@ import {english} from '../src/english.js';
 import {givingFields} from '../src/giving-fields.js';
 
 test('donation fields have equally sized bilingual descriptions and the supplied health image',async()=>{
+ assert.equal(givingFields[0].slug,'ceelasha');
  for(const field of givingFields){
   assert.equal(field.descriptionEn.trim().split(/\s+/).length,40,field.slug);
   assert.equal(field.descriptionSo.trim().split(/\s+/).length,40,field.slug);

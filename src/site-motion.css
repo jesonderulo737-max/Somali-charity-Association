@@ -1,6 +1,5 @@
 /* SCO motion: lightweight, one-time scroll reveals and restrained interaction feedback. */
 :root{--sco-motion-ease:cubic-bezier(.22,.75,.25,1);}
-.sco-scroll-progress{position:fixed;z-index:45;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;background:#ffb04f;pointer-events:none;}
 @media(prefers-reduced-motion:no-preference){
  @keyframes sco-reveal{from{opacity:.32;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
  @keyframes sco-enter{from{opacity:.5;transform:translateY(9px);}to{opacity:1;transform:translateY(0);}}
@@ -30,5 +29,4 @@
 }
 @media(prefers-reduced-motion:reduce){
  .sco-reveal-in,.sco-hero-copy>*,.sco-hero-image img,dialog[open],.site-header .nav-more[open]>div{animation:none!important;}
- .sco-scroll-progress{display:none;}
 }

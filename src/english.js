@@ -1,5 +1,6 @@
 // English display copy. Somali source text stays in the relevant components and content files.
 export const english = {
+  'Deeqdani waxay ku socotaa sanduuqa guud ee SCO.': 'Supports the SCO general fund.',
   'Mashaariicda degdegga ah': 'Immediate Projects',
   'Goobtan weli mashruuc gaar ah laguma daabicin.': 'No individual project has been published for this location yet.',
   'Fursadaha deeqda': 'Giving options',

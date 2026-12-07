@@ -32,7 +32,7 @@ export function GivingPortal({onProgramDonate}){
  const rail=useRef(null);
  const immediatePanel=useRef(null);
  const explorer=useRef(null);
- const [selected,setSelected]=useState(featuredSlugs[0]);
+ const [selected,setSelected]=useState(givingFields[0].slug);
  const [regular,setRegular]=useState(false);
  const project=givingFields.find(area=>area.slug===selected);
  function openProgramme(slug){
@@ -111,9 +111,9 @@ export function GivingPortal({onProgramDonate}){
     <div className="portal-selection-copy">
      <div><h3 aria-live="polite">{project[language]}</h3><p>{language==='so'?project.descriptionSo:project.descriptionEn}</p></div>
      <div className="portal-actions">
-      {project.program?<button type="button" className="primary" onClick={()=>onProgramDonate(project.program,regular)}>{t('Sadaqa bixi')}</button>
-       :project.completed?<a href={areaPath(project.slug)}>{t('Eeg shaqada la qabtay →')}</a>
-       :<a href="/xiriir">{t('Nala soo xiriir')}</a>}
+      {project.completed&&<a href={areaPath(project.slug)}>{t('Eeg shaqada la qabtay →')}</a>}
+      <button type="button" className="primary" onClick={()=>onProgramDonate(project.program??'Where most needed',regular)}>{t('Sadaqa bixi')}</button>
+      {!project.program&&<small>{t('Deeqdani waxay ku socotaa sanduuqa guud ee SCO.')}</small>}
      </div>
     </div>
    </div>

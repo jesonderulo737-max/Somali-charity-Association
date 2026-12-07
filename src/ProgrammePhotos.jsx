@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {useLanguage} from './Language.jsx';
 import {ProjectImage} from './ProjectImage.jsx';
 
@@ -28,14 +28,36 @@ export function ProgrammePhotos({project,priority=false,sizes}){
  const {language,t}=useLanguage();
  const photos=galleries[project.slug]??[{src:project.image,position:'50% 40%',en:t(project.alt??project.title),so:t(project.alt??project.title)}];
  const [{index,previous},setSlide]=useState({index:0,previous:null});
+ const frame=useRef(null);
+ const [interacting,setInteracting]=useState(false);
+ const [visible,setVisible]=useState(false);
+ const [canAnimate,setCanAnimate]=useState(false);
+ useEffect(()=>{
+  if(photos.length<2||!window.IntersectionObserver)return;
+  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const update=()=>setCanAnimate(!media.matches&&!document.hidden);
+  const observer=new window.IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.35});
+  observer.observe(frame.current);
+  media.addEventListener('change',update);
+  document.addEventListener('visibilitychange',update);
+  update();
+  return ()=>{
+   observer.disconnect();
+   media.removeEventListener('change',update);
+   document.removeEventListener('visibilitychange',update);
+  };
+ },[photos.length]);
+ useEffect(()=>{
+  if(!visible||!canAnimate||interacting||photos.length<2)return;
+  const timer=window.setTimeout(()=>{
+   setSlide(current=>({index:(current.index+1)%photos.length,previous:current.index}));
+  },5500);
+  return ()=>window.clearTimeout(timer);
+ },[index,visible,canAnimate,interacting,photos.length]);
  const photo=photos[index];
  const caption=photo[language];
- function move(delta){
-  const animate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setSlide(current=>({index:(current.index+delta+photos.length)%photos.length,previous:animate?current.index:null}));
- }
  return <figure className="programme-photos">
-  <div className="programme-photo-frame">
+ <div className="programme-photo-frame" ref={frame} onPointerEnter={()=>setInteracting(true)} onPointerLeave={()=>setInteracting(false)}>
    {previous!==null&&<div className="programme-photo-layer programme-photo-out" aria-hidden="true" style={{objectPosition:photos[previous].position}}>
     <ProjectImage src={photos[previous].src} alt="" sizes={sizes}/>
    </div>}
@@ -43,12 +65,7 @@ export function ProgrammePhotos({project,priority=false,sizes}){
     onAnimationEnd={()=>setSlide(current=>current.index===index?{index,previous:null}:current)}>
     <ProjectImage src={photo.src} alt={caption} priority={priority&&index===0} sizes={sizes}/>
    </div>
-   {photos.length>1&&<div className="programme-photo-controls">
-    <button type="button" aria-label={t('Sawirka hore')} onClick={()=>move(-1)}>‹</button>
-    <span aria-hidden="true">{index+1}/{photos.length}</span>
-    <button type="button" aria-label={t('Sawirka xiga')} onClick={()=>move(1)}>›</button>
-   </div>}
   </div>
-  <figcaption aria-live="polite">{caption}</figcaption>
+  <figcaption>{caption}</figcaption>
  </figure>;
 }

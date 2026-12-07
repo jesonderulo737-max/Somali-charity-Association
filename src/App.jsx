@@ -67,8 +67,7 @@ export function App(){
  const [cause,setCause]=useState(causes[0]),[monthly,setMonthly]=useState(false),[amount,setAmount]=useState('0.5'),[video,setVideo]=useState(null),[donation,setDonation]=useState(false);
  const scrollTarget=useRef(window.history.state?.scoScrollY??0);
  const route=screen.route;
- const progress=useRef(null);
- useEffect(()=>installSiteMotion(document.getElementById('root'),progress.current),[screen.key]);
+ useEffect(()=>installSiteMotion(document.getElementById('root'),null),[screen.key]);
  useEffect(()=>{
   const oldRestoration=window.history.scrollRestoration;window.history.scrollRestoration='manual';
   const initial=resolveRoute(window.location.pathname,window.location.hash);
@@ -110,15 +109,15 @@ export function App(){
  const giving=<section className="giving giving-direct" id="giving" aria-label={t("Dooro deeqdaada")}><div><h2>{t("Mashruuc taageer")}</h2><p>{t("Dooro mashruuca aad rabto inaad sadaqadaada ku bixiso.")}</p></div><label className="sr-only" htmlFor="cause">{t("Dooro mashruuca aad taageerayso")}</label><select id="cause" value="" onChange={e=>{changeCause(e.target.value);setDonation(true);}}><option value="" disabled>{t("Dooro mashruuc")}</option>{causes.map(c=><option key={c} value={c}>{t(programLabel(c))}{selectedProgram(c).minimumUSD===null?' — '+t("hubi qaddarka"):' — '+t('laga bilaabo')+' $'+amountText(selectedProgram(c).minimumUSD)}</option>)}</select><button className="give-button" onClick={()=>setDonation(true)}>{t("Hadda sadaqa bixi →")}</button></section>;
  function donateTo(name,regular=false){changeCause(name);setMonthly(regular);setDonation(true);}
  return <>
-  <div ref={progress} className="sco-scroll-progress" aria-hidden="true"/>
   <a className="skip" href="#main">{t("U gudub qoraalka bogga")}</a>
   <SiteHeader currentPath={route.path}/>
   <main id="main" tabIndex={-1}>{route.id==='home'
    ? <Home onProgramDonate={donateTo}/>
    : <div className="page-content" key={route.path}><Breadcrumb route={route}/><PageContent route={route} onWatch={setVideo} onSupport={supportProgram} onProgramDonate={donateTo} giving={giving}/></div>}
   </main>
-  <button className="portal-quick portal-quick-art" type="button" aria-label={t('Deeq degdeg ah')} onClick={()=>donateTo('Where most needed')}>
-   <img src="/icons/charity/10-quick-donation.webp" width="144" height="144" alt=""/>
+  <button className="portal-quick" type="button" onClick={()=>donateTo('Where most needed')}>
+   <span className="portal-quick-icon" aria-hidden="true"><img src="/icons/charity/10-quick-donation.webp" width="144" height="144" alt=""/></span>
+   {t('Deeq degdeg ah')}
   </button>
   <SiteFooter/>
   <VideoDialog program={video} onClose={()=>setVideo(null)}/>
