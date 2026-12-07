@@ -21,6 +21,8 @@ const galleries={
  ],
  ceelasha:waterPhotos,
  waxbarashada:[
+  {src:'/project-media/education-classroom.jpg',position:'50% 45%',en:'Students sit together at an SCO education activity.',so:'Arday ayaa wada fadhiya hawl waxbarasho oo SCO ah.'},
+  {src:'/project-media/education-reading.jpg',position:'50% 62%',fit:'contain',en:'A student reads an Arabic textbook with classmates nearby.',so:'Ardayad ayaa akhrinaysa buug Carabi ah, arday kalena way ag fadhiyaan.'},
   {src:'/slides/graduates.jpg',position:'50% 34%',en:'Students gather at an SCO graduation ceremony.',so:'Arday ayaa isugu yimid xaflad qalin-jabin oo SCO ah.'},
   {src:'/slides/orphanage/interior-room.jpg',position:'50% 44%',en:'An education room at the SCO care centre.',so:'Qol waxbarasho oo ku yaal xarunta daryeelka SCO.'}
  ],
@@ -42,6 +44,8 @@ const arabicCaptions={
  '/slides/orphanage/housing-corridor.jpg':'ممر يربط الغرف في مركز رعاية الأيتام.',
  '/slides/orphanage/interior-room.jpg':'غرفة للتعليم في مركز الرعاية التابع للمنظمة.',
  '/slides/graduates.jpg':'طلاب في حفل تخرج نظمته منظمة الصومال الخيرية.',
+ '/project-media/education-classroom.jpg':'طلاب يجلسون معاً في نشاط تعليمي للمنظمة.',
+ '/project-media/education-reading.jpg':'طالبة تقرأ كتاباً باللغة العربية وبجوارها زميلاتها.',
  '/project-media/livelihood-tailor.jpg':'خياط في سوق حمر وين بمقديشو. صورة أرشيفية عام 2013.',
  '/project-media/livelihood-market.jpg':'بائع خضروات في سوق حمر وين بمقديشو. صورة أرشيفية عام 2013.',
  '/project-media/relief-field.jpg':'فريق يعمل في الهواء الطلق باستخدام الدلاء والمجارف.'
@@ -81,10 +85,10 @@ export function ProgrammePhotos({project,priority=false,sizes}){
  const caption=locale==='ar'?(arabicCaptions[photo.src]??photo[language]):photo[language];
  return <figure className="programme-photos">
  <div className="programme-photo-frame" ref={frame} onPointerEnter={()=>setInteracting(true)} onPointerLeave={()=>setInteracting(false)}>
-   {previous!==null&&<div className="programme-photo-layer programme-photo-out" aria-hidden="true" style={{objectPosition:photos[previous].position}}>
+   {previous!==null&&<div className="programme-photo-layer programme-photo-out" aria-hidden="true" style={{objectPosition:photos[previous].position,'--programme-photo-fit':photos[previous].fit}}>
     <ProjectImage src={photos[previous].src} alt="" sizes={sizes}/>
    </div>}
-   <div key={photo.src} className={'programme-photo-layer'+(previous!==null?' programme-photo-in':'')} style={{objectPosition:photo.position}}
+   <div key={photo.src} className={'programme-photo-layer'+(previous!==null?' programme-photo-in':'')} style={{objectPosition:photo.position,'--programme-photo-fit':photo.fit}}
     onAnimationEnd={()=>setSlide(current=>current.index===index?{index,previous:null}:current)}>
     <ProjectImage src={photo.src} alt={caption} priority={priority&&index===0} sizes={sizes}/>
    </div>

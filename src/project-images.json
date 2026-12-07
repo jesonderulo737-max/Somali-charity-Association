@@ -1,6 +1,14 @@
 {
-  "/slides/orphanage/housing-corridor.jpg": {"width":1080,"height":720,"variants":[]},
-  "/slides/orphanage/interior-room.jpg": {"width":1080,"height":720,"variants":[]},
+  "/slides/orphanage/housing-corridor.jpg": {
+    "width": 1080,
+    "height": 720,
+    "variants": []
+  },
+  "/slides/orphanage/interior-room.jpg": {
+    "width": 1080,
+    "height": 720,
+    "variants": []
+  },
   "/project-media/health-care.jpg": {
     "width": 678,
     "height": 452,
@@ -170,6 +178,34 @@
       },
       {
         "src": "/project-media/livelihood-market-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/education-reading.jpg": {
+    "width": 958,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/project-media/education-reading-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/education-reading-958.webp",
+        "width": 958
+      }
+    ]
+  },
+  "/project-media/education-classroom.jpg": {
+    "width": 1200,
+    "height": 801,
+    "variants": [
+      {
+        "src": "/project-media/education-classroom-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/education-classroom-960.webp",
         "width": 960
       }
     ]
