@@ -3,9 +3,36 @@ import { useLanguage, LanguageToggle } from './Language.jsx';
 import { supporterTopics } from './supporter-topics.js';
 import { scoRequest } from './sco-api.js';
 
+function SadaqahEmailAction({action,access}){
+  const {locale}=useLanguage();
+  const [status,setStatus]=useState('');
+  const copy={
+    en:['Sadaqah email reminders','Confirm my reminders','Stop my reminders','Your reminders are active.','Your reminders have stopped.','This link could not be used. You can request a new reminder on the homepage.','Back to the homepage'],
+    so:['Xusuusinta sadaqada','Xaqiiji xusuusinta','Jooji xusuusinta','Xusuusintaadu way shaqaynaysaa.','Xusuusintaadii waa la joojiyey.','Xiriirkani ma shaqayn. Bogga hore ka codso xusuusin cusub.','Ku noqo bogga hore'],
+    ar:['تذكيرات الصدقة','أكّد تذكيراتي','أوقف تذكيراتي','تم تفعيل تذكيراتك.','تم إيقاف تذكيراتك.','تعذر استخدام هذا الرابط. يمكنك طلب تذكير جديد من الصفحة الرئيسية.','العودة إلى الصفحة الرئيسية']
+  }[locale];
+  async function submit(){
+    setStatus('busy');
+    try {
+      const result=await scoRequest(action+'-sadaqah-reminder',{access});
+      setStatus(result.status);
+      window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
+    } catch { setStatus('error'); }
+  }
+  return <main className="staff-shell supporter-settings" id="main">
+    <div className="staff-top"><a className="brand" href="/"><img src="/sco-logo.jpeg" alt=""/><span>SCO</span></a><LanguageToggle/></div>
+    <section className="staff-login">
+      <h1>{copy[0]}</h1>
+      {['','busy','error'].includes(status)&&<button className="primary" type="button" disabled={status==='busy'} onClick={submit}>{copy[action==='confirm'?1:2]}</button>}
+      {['active','stopped','error'].includes(status)&&<p role="status">{copy[{active:3,stopped:4,error:5}[status]]}</p>}
+      <a className="text-button" href="/">{copy[6]}</a>
+    </section>
+  </main>;
+}
+
 function linkFromLocation() {
   const params = new window.URLSearchParams(window.location.hash.slice(1));
-  return { confirm: params.get('confirm'), manage: params.get('manage') };
+  return { confirm: params.get('confirm'), manage: params.get('manage'), sadaqahConfirm: params.get('sadaqah-confirm'), sadaqahStop: params.get('sadaqah-stop') };
 }
 
 export function SupporterPreferences() {
@@ -19,7 +46,7 @@ export function SupporterPreferences() {
   const so = language === 'so';
   useEffect(() => {
     const fromLink = new window.URLSearchParams(window.location.search).get('lang');
-    if (fromLink === 'en' || fromLink === 'so') setLanguage(fromLink);
+    if (['en','so','ar'].includes(fromLink)) setLanguage(fromLink);
   }, [setLanguage]);
 
   useEffect(() => {
@@ -55,6 +82,8 @@ export function SupporterPreferences() {
       setBusy(false);
     }
   }
+
+  if (link.sadaqahConfirm || link.sadaqahStop) return <SadaqahEmailAction action={link.sadaqahConfirm?'confirm':'stop'} access={link.sadaqahConfirm||link.sadaqahStop}/>;
 
   const messages = {
     confirmed: so ? 'Waad xaqiijisay doorashooyinkaaga.' : 'Your email preferences are confirmed.',

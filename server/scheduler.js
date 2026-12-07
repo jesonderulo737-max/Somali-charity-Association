@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { one, rows, sql, write } from './fundraising-db.js';
 import { deliver, enqueue, releaseStaleJobs } from './email-queue.js';
+import { queueSadaqahEmails } from './sadaqah-email.js';
 import { managementLinks } from './subscribers.js';
 
 const localCalendar = new Intl.DateTimeFormat('en-CA', {
@@ -25,6 +26,7 @@ async function reminder(db, kind, recipient, period, job) {
 
 export async function queueScheduled(db, config, mail, now = Date.now()) {
   const { period, day, lastDay } = calendar(now);
+  await queueSadaqahEmails(db, config, now);
   // Roll over on the first service day, with two days of recovery if a scheduled run is missed.
   if (day <= 3) {
     const monthly = await rows(db, sql("SELECT s.* FROM subscribers s JOIN subscription_preferences p ON s.id=p.subscriber_id WHERE s.status='confirmed' AND p.topic='monthly' AND s.confirmed_at<=?", now));

@@ -24,14 +24,16 @@ async function claim(db, config, filterId) {
       now,filterId??null,filterId??null,now));
     if(!job)return null;
     const sub=job.subscriber_id ? await one(tx,sql('SELECT status,language FROM subscribers WHERE id=?',job.subscriber_id)) : null;
-    const suppressed=await one(tx,sql('SELECT reason FROM email_suppression WHERE email=?',job.recipient));
+    const suppressed=await one(tx,sql('SELECT reason,created_at FROM email_suppression WHERE email=?',job.recipient));
     const payload=JSON.parse(job.payload);
     const sponsor=payload.sponsorshipId ? await one(tx,sql("SELECT s.status,s.reminder_consent FROM sponsorships s JOIN donors d ON d.id=s.donor_id WHERE s.id=? AND d.email=?",payload.sponsorshipId,job.recipient)) : null;
     const paid=payload.sponsorshipId ? await one(tx,sql("SELECT 1 FROM sponsorships s JOIN sponsorship_payments p ON p.sponsorship_id=s.id JOIN donations d ON d.id=p.donation_id WHERE s.id=? AND p.period=? AND d.status='verified' GROUP BY s.id HAVING SUM(d.amount_minor)>=s.amount_minor",payload.sponsorshipId,payload.period)) : null;
+    const activeReminder=payload.sadaqahReminderId && await one(tx,sql(
+      "SELECT 1 FROM sadaqah_email_reminders WHERE id=? AND email=? AND status='active' AND expires_at-86400000 > ?",payload.sadaqahReminderId,job.recipient,suppressed?.created_at??0));
     const hasTopic=job.channel==='marketing'&&job.subscriber_id
       ? await one(tx,sql('SELECT 1 FROM subscription_preferences WHERE subscriber_id=? AND topic=?',job.subscriber_id,payload.topic))
       : null;
-    if((payload.expiresAt&&payload.expiresAt<=now)|| (payload.sponsorshipId&&(sponsor?.status!=='active'||!sponsor.reminder_consent||paid)) || (job.kind==='welcome'&&sub?.status!=='confirmed') || !config.canSend(job.recipient)||(job.channel!=='sync'&&suppressed&&suppressed.reason!=='unsubscribed')||
+    if((payload.sadaqahReminderId&&!activeReminder)||(payload.expiresAt&&payload.expiresAt<=now)|| (payload.sponsorshipId&&(sponsor?.status!=='active'||!sponsor.reminder_consent||paid)) || (job.kind==='welcome'&&sub?.status!=='confirmed') || !config.canSend(job.recipient)||(job.channel!=='sync'&&suppressed&&suppressed.reason!=='unsubscribed')||
        (job.channel==='marketing'&&(!sub||sub.status!=='confirmed'||sub.language!==job.language||!hasTopic||suppressed))){
       await tx.execute(sql("UPDATE email_jobs SET status='suppressed',failure_code='ineligible',payload='{}' WHERE id=?",job.id));
       return {skipped:true};
@@ -77,9 +79,10 @@ export async function deliver(db, config, {jobId,request=brevo}={}) {
     if(job.channel==='sync')result=await syncContact(db,config,job,request);
     else{
       const override=await one(db,sql('SELECT title,message FROM email_template_overrides WHERE kind=? AND language=?',job.kind,job.language));
-      const content=renderEmail(job.kind,job.language,config,{...override,...payload});
+      const emailLanguage=job.kind.startsWith('sadaqah_')?payload.locale:job.language;
+      const content=renderEmail(job.kind,emailLanguage,config,{...override,...payload});
       const headers={};
-      if(job.channel==='marketing'&&payload.oneClickUrl){
+      if(payload.oneClickUrl){
         headers['List-Unsubscribe']='<'+payload.oneClickUrl+'>';
         headers['List-Unsubscribe-Post']='List-Unsubscribe=One-Click';
       }
