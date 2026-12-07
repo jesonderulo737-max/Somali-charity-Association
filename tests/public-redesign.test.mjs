@@ -9,6 +9,7 @@ test('donation fields have equally sized bilingual descriptions and the supplied
  for(const field of givingFields){
   assert.equal(field.descriptionEn.trim().split(/\s+/).length,40,field.slug);
   assert.equal(field.descriptionSo.trim().split(/\s+/).length,40,field.slug);
+  assert.equal(field.descriptionAr.trim().split(/\s+/).length,40,field.slug);
   await access(new URL('../public'+field.image,import.meta.url));
  }
  assert.equal(givingFields.find(field=>field.slug==='health').image,'/project-media/health-care.jpg');

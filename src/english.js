@@ -1,5 +1,8 @@
 // English display copy. Somali source text stays in the relevant components and content files.
 export const english = {
+  'Luqadda': 'Language',
+  'Ololayaasha hadda socda': 'Current campaigns',
+  'Ceelasha': 'Wells',
   'Hadda sadaqa bixi': 'Donate now',
   'Sadaqo maalinle ah': 'Daily Sadaqah',
   'Toddobaad kasta': 'Weekly',

@@ -80,6 +80,8 @@ export function App(){
    const url=new window.URL(anchor.href,window.location.href);if(url.origin!==window.location.origin||['/staff','/supporter'].includes(url.pathname))return;
    if(url.hash&&!legacyPages[url.hash])return;
    const next=resolveRoute(url.pathname,url.hash);event.preventDefault();
+   const articleLanguage=new window.URLSearchParams(window.location.search).get('lang');
+   if(articleLanguage&&!url.searchParams.has('lang'))url.searchParams.set('lang',articleLanguage);
    window.history.replaceState({...window.history.state,scoScrollY:window.scrollY},'',window.location.href);
    const destination=next.path+url.search;
    if(window.location.pathname+window.location.search+window.location.hash!==destination)window.history.pushState({scoScrollY:0},'',destination);

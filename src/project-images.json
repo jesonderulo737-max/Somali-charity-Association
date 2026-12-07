@@ -1,5 +1,11 @@
 {
-  "/project-media/health-care.jpg": {"width":678,"height":452,"variants":[]},
+  "/slides/orphanage/housing-corridor.jpg": {"width":1080,"height":720,"variants":[]},
+  "/slides/orphanage/interior-room.jpg": {"width":1080,"height":720,"variants":[]},
+  "/project-media/health-care.jpg": {
+    "width": 678,
+    "height": 452,
+    "variants": []
+  },
   "/slides/food-packages.jpg": {
     "width": 914,
     "height": 609,
@@ -136,6 +142,34 @@
       },
       {
         "src": "/project-media/food-packs-close-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/livelihood-tailor.jpg": {
+    "width": 1200,
+    "height": 825,
+    "variants": [
+      {
+        "src": "/project-media/livelihood-tailor-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/livelihood-tailor-960.webp",
+        "width": 960
+      }
+    ]
+  },
+  "/project-media/livelihood-market.jpg": {
+    "width": 1200,
+    "height": 813,
+    "variants": [
+      {
+        "src": "/project-media/livelihood-market-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/project-media/livelihood-market-960.webp",
         "width": 960
       }
     ]

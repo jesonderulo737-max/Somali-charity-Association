@@ -29,7 +29,7 @@ function ProjectActions({project,onProgramDonate}){
 }
 
 export function GivingPortal({onProgramDonate}){
- const {t,language}=useLanguage();
+ const {t,locale}=useLanguage();
  const rail=useRef(null);
  const immediatePanel=useRef(null);
  const [selected,setSelected]=useState(givingFields[0].slug);
@@ -46,7 +46,7 @@ export function GivingPortal({onProgramDonate}){
   const track=rail.current;
   const card=track.children[0];
   const gap=parseFloat(window.getComputedStyle(track).columnGap)||0;
-  track.scrollBy({left:direction*(card.offsetWidth+gap),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  track.scrollBy({left:direction*(locale==='ar'?-1:1)*(card.offsetWidth+gap),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  }
  return <>
   <section className="portal-lead" aria-labelledby="portal-title">
@@ -72,19 +72,19 @@ export function GivingPortal({onProgramDonate}){
     </div>
    </dialog>
    <div className="portal-heading">
-    <div><h1 id="portal-title">{t('Taageer hawlaha SCO')}</h1><p>{t('Dooro mashruuc aad ku taageerto qoysaska Soomaaliyeed.')}</p></div>
+    <h1 id="portal-title">{t('Ololayaasha hadda socda')}</h1>
     <a className="text-button" href="/mashaariicda">{t('Eeg mashaariicda →')}</a>
    </div>
    <div className="portal-carousel">
    <div className="portal-track" ref={rail} aria-label={t('Mashaariicda la soo xulay')}>
     {featured.map((area,index)=><article className="portal-card" key={area.slug}>
      <ProgrammePhotos project={area} priority={index===0} sizes="(max-width: 640px) 80vw, 33vw"/>
-     <div className="portal-card-copy"><h2>{t(area.slug==='ceelasha'?'Gurmadka biyaha':area.title)}</h2><p>{t(area.description)}</p><ProjectActions project={area} onProgramDonate={onProgramDonate}/></div>
+     <div className="portal-card-copy"><h2>{t(area.slug==='ceelasha'?'Ceelasha':area.slug==='waxbarashada'?'Waxbarashada':area.title)}</h2><p>{t(area.description)}</p><ProjectActions project={area} onProgramDonate={onProgramDonate}/></div>
     </article>)}
    </div>
    <div className="portal-rail-controls">
-    <button type="button" aria-label={t('Mashruucii hore')} onClick={()=>move(-1)}>←</button>
-    <button type="button" aria-label={t('Mashruuca xiga')} onClick={()=>move(1)}>→</button>
+    <button type="button" aria-label={t('Mashruucii hore')} onClick={()=>move(-1)}>{locale==='ar'?'→':'←'}</button>
+    <button type="button" aria-label={t('Mashruuca xiga')} onClick={()=>move(1)}>{locale==='ar'?'←':'→'}</button>
    </div>
    </div>
   </section>
@@ -93,12 +93,12 @@ export function GivingPortal({onProgramDonate}){
    <div className="portal-heading"><h2 id="portal-explorer-title">{t('Qaybaha deeqaha')}</h2><a className="text-button" href="/mashaariicda">{t('Eeg mashaariicda →')}</a></div>
    <div className="portal-field">
    <div className="portal-categories" role="group" aria-label={t('Mashaariicda')}>
-    {givingFields.map(area=><button key={area.slug} type="button" aria-pressed={selected===area.slug} onClick={()=>selectProject(area.slug)}>{area[language]}</button>)}
+    {givingFields.map(area=><button key={area.slug} type="button" aria-pressed={selected===area.slug} onClick={()=>selectProject(area.slug)}>{area[locale]}</button>)}
    </div>
    <div className="portal-selection">
     <ProgrammePhotos key={project.slug} project={project} sizes="(max-width: 1440px) 90vw, 1288px"/>
     <div className="portal-selection-copy">
-     <div><h3 aria-live="polite">{project[language]}</h3><p>{language==='so'?project.descriptionSo:project.descriptionEn}</p></div>
+     <div><h3 aria-live="polite">{project[locale]}</h3><p>{locale==='ar'?project.descriptionAr:locale==='so'?project.descriptionSo:project.descriptionEn}</p></div>
      <div className="portal-actions">
       {project.completed&&<a href={areaPath(project.slug)}>{t('Eeg shaqada la qabtay →')}</a>}
       <button type="button" className="primary" onClick={()=>onProgramDonate(project.program??'Where most needed')}>{t('Sadaqa bixi')}</button>
