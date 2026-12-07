@@ -8,6 +8,7 @@ import { LanguageProvider } from "./Language.jsx";
 import "./styles.css";
 import "./site-motion.css";
 import "./supporter.css";
+import "./ngo-design.css";
 
 const page = window.location.pathname.replace(/\/$/, "");
 

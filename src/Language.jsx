@@ -1,4 +1,4 @@
-import React, {createContext, useContext, useLayoutEffect, useState} from 'react';
+import React, {createContext, useContext, useLayoutEffect, useState, useCallback} from 'react';
 import {english} from './english.js';
 import {arabic} from './arabic.js';
 const storageKey = 'sco-language-v1';
@@ -7,7 +7,7 @@ const LanguageContext = createContext(null);
 export function LanguageProvider({children,allowArabic=false}) {
  const [locale,setLocale]=useState(()=>{try{const saved=window.localStorage.getItem(storageKey);return saved==='so'||(allowArabic&&saved==='ar')?saved:'en';}catch{return 'en';}});
  const language=locale==='so'?'so':'en';
- function setLanguage(next){if(next==='en'||next==='so'||(allowArabic&&next==='ar'))setLocale(next);}
+ const setLanguage=useCallback(next=>{if(next==='en'||next==='so'||(allowArabic&&next==='ar'))setLocale(next);},[allowArabic]);
  useLayoutEffect(()=>{document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';try{if(allowArabic||window.localStorage.getItem(storageKey)!=='ar')window.localStorage.setItem(storageKey,locale);}catch{}},[locale,allowArabic]);
  return <LanguageContext.Provider value={{language,locale,setLanguage,t:text=>translate(text,locale),allowArabic}}>{children}</LanguageContext.Provider>;
 }

@@ -4,10 +4,8 @@ import {useContentSetting} from './PublishedContent.jsx';
 import {ServiceAreas} from './ServiceAreas.jsx';
 import {InstitutionalLinks} from './NgoPages.jsx';
 
-export const organizationPurpose = {
-  mission: 'Deeqaha aan helno ayaan qoysaska u baahan ku gaarsiinnaa biyo iyo cunto. Waxbarasho iyo daryeel ayaan ku siinnaa carruurta agoonta ah.',
-  vision: 'Waxaan rabnaa in carruurta Soomaaliyeed ay helaan waxbarasho iyo daryeel, qoysaskooduna helaan biyo iyo cunto ku filan.',
-};
+import {organizationPurpose} from './ngo-content.js';
+export {organizationPurpose};
 
 export function About({page = false}) {
   const {t} = useLanguage();

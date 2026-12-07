@@ -4,7 +4,7 @@ import {projectAreas,institutionPages,reportPages,areaPath,institutionPath,repor
 export const primaryLinks=[['Bogga hore','/'],['Wararka','/wararka']];
 export const moreLinks=[['Hawlaha','/hawlaha'],['Sakada','/sakada'],['Nala soo xiriir','/xiriir']];
 const groups=[
- ['Annaga nagu saabsan',[['Yaan nahay','/nagu-saabsan'],...institutionPages.map(p=>[p.title,institutionPath(p.slug)]),['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
+ ['Annaga nagu saabsan',[['Annaga nagu saabsan','/nagu-saabsan'],...institutionPages.map(p=>[p.title,institutionPath(p.slug)]),['Goobaha aan ka shaqayno','/nagu-saabsan#goobaha']]],
  ['Waxqabadkeenna',[['Mashaariicdeenna','/mashaariicda'],...projectAreas.map(p=>[p.title,areaPath(p.slug)]),['Sawirrada','/sawirrada']]],
  ['Saameynteenna',[['Bogga waxqabadka','/saameyn'],['Hawlaha','/hawlaha'],['Ardayda qalinjabisay','/ardayda']]],
  ['Isla-xisaabtan',[['Isla-xisaabtan iyo caddeyn','/isla-xisaabtan'],...reportPages.map(p=>[p.title,reportPath(p.slug)])]],

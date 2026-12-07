@@ -7,6 +7,7 @@ import {PublishedNewsCard,useContentSetting,usePublishedContent} from './Publish
 import {SupporterSignup} from './SupporterSignup.jsx';
 import {ImpactNumbers} from './ImpactEvidence.jsx';
 import {ProjectGrid} from './NgoPages.jsx';
+import {organizationPurpose} from './ngo-content.js';
 
 const waysToEngage = [
  ['/kafaala-qaadka','Kafaala-qaadka agoonta','Eeg fursadaha aad ku taageeri karto waxbarashada iyo daryeelka carruurta.','Eeg fursadaha kafaala-qaadka →'],
@@ -23,6 +24,7 @@ export function Home({giving,onDonate}){
    <div><span className="eyebrow">{t('Ururka Samafalka Soomaaliyeed')}</span><h2 id="home-purpose">{t("Sadaqadaadu waxay caawisaa qoysas Soomaaliyeed.")}</h2></div>
    <div><p>{introduction||t("Waxaan qoysaska u gudbinnaa biyo iyo raashin, carruurtana waxaan ka taageernaa waxbarashada iyo daryeelka.")}</p><a className="text-button" href="/nagu-saabsan">{t("Baro SCO →")}</a></div>
   </section>
+  <section className="section ngo-purpose-band" aria-label={t("Himiladeenna iyo aragtideenna")}><article><span className="ngo-index" aria-hidden="true">01</span><h2>{t("Himiladeenna")}</h2><p>{t(organizationPurpose.mission)}</p></article><article><span className="ngo-index" aria-hidden="true">02</span><h2>{t("Aragtideenna")}</h2><p>{t(organizationPurpose.vision)}</p></article><a href="/nagu-saabsan/himilo" className="text-button">{t("Baro SCO →")}</a></section>
   <section className="section sco-causes" aria-labelledby="causes-title">
    <div className="section-heading"><div><span className="eyebrow">{t("Mashaariicda hadda")}</span><h2 id="causes-title">{t("Dooro waxqabad aad taageerto")}</h2></div><a className="text-button" href="/mashaariicda">{t("Eeg mashaariicda →")}</a></div>
    <ProjectGrid/>

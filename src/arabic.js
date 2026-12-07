@@ -1,5 +1,8 @@
 // Initial public Arabic translations; untranslated legacy copy falls back to English.
 export const arabic = {
+"Deeqaha aan helno ayaan qoysaska u baahan ku gaarsiinnaa biyo iyo cunto. Waxbarasho iyo daryeel ayaan ku siinnaa carruurta agoonta ah.": "نوصل المياه والغذاء إلى الأسر المحتاجة بفضل التبرعات، ونوفر التعليم والرعاية للأطفال الأيتام.",
+"Waxaan rabnaa in carruurta Soomaaliyeed ay helaan waxbarasho iyo daryeel, qoysaskooduna helaan biyo iyo cunto ku filan.": "نتطلع إلى أن يحصل الأطفال الصوماليون على التعليم والرعاية، وأن تحصل أسرهم على ما يكفي من الماء والغذاء.",
+"Gurmadka biyaha xilliga abaarta": "الإغاثة بالمياه أثناء الجفاف",
   "Waxaan u adeegnaa bulshooyinka Soomaaliyeed": "نخدم المجتمعات الصومالية",
   "Nolol sharaf leh, mustaqbal rajo leh.": "كرامة اليوم، وأمل الغد.",
   "Ururka Samafalka Soomaaliyeed wuxuu taageeraa carruurta iyo qoysaska u baahan biyo, cunto, waxbarasho iyo daryeel.": "تدعم منظمة الصومال الخيرية الأطفال والأسر بالمياه والغذاء والتعليم والرعاية.",

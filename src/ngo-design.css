@@ -97,3 +97,27 @@ body{font-family:Arial,Helvetica,sans-serif;}
  .site-header .nav-more>div{min-width:0;max-height:none;}
 }
 @media(max-width:360px){.sco-hero-actions>*{width:100%;justify-content:center;}.ngo-language select{max-width:55px;}}
+
+/* Keep the institutional mission on the front page, without duplicating the full About page. */
+.ngo-purpose-band{display:grid;grid-template-columns:1fr 1fr auto;align-items:start;gap:24px 36px;background:var(--surface-soft);border-block:1px solid var(--border);padding-block:clamp(26px,4vw,50px);}
+.ngo-purpose-band article{min-width:0;}
+.ngo-purpose-band h2{font-size:clamp(23px,2.8vw,36px);margin:10px 0;}
+.ngo-purpose-band p{font-size:15px;line-height:1.75;margin:0;}
+.ngo-purpose-band>.text-button{align-self:center;white-space:nowrap;}
+.site-header .nav-more>div{max-width:min(420px,90vw);}
+.site-header .nav-more a{white-space:normal;line-height:1.45;}
+@media(min-width:961px) and (max-width:1490px){.site-header nav{gap:clamp(8px,1.6vw,20px);}.site-header nav>a,.site-header .nav-more summary{font-size:12px;}}
+@media(max-width:960px){
+ .site-header{flex-wrap:nowrap;min-height:68px;padding:10px 3%;gap:8px;}
+ .site-header .menu{display:inline-flex;min-width:44px;margin:0;}
+ .site-header nav{display:none;position:absolute;top:100%;inset-inline:0;width:100%;padding:12px 4% 18px;background:var(--surface);border-bottom:1px solid var(--border);max-height:calc(100dvh - 68px);overflow-y:auto;}
+ .site-header nav.open{display:flex;flex-direction:column;align-items:stretch;gap:4px;}
+ .site-header nav>a,.site-header .nav-more summary{padding:9px 12px;font-size:14px;min-height:42px;}
+ .site-header .nav-more>div{position:static;min-width:0;max-width:none;max-height:none;border:0;border-inline-start:2px solid var(--border);border-radius:0;box-shadow:none;margin:0 12px 8px;}
+ .site-header .nav-more a{font-size:14px;padding:10px 12px;}
+ .ngo-purpose-band{grid-template-columns:1fr 1fr;}
+ .ngo-purpose-band>.text-button{grid-column:1/-1;}
+}
+@media(max-width:760px){.ngo-purpose-band{grid-template-columns:1fr;}.ngo-purpose-band>.text-button{grid-column:auto;}}
+[dir=rtl] .site-header .nav-chevron{transform:rotate(90deg);}
+[dir=rtl] .site-header .nav-more[open] .nav-chevron{transform:rotate(-90deg);}

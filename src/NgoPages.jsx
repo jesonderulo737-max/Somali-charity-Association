@@ -1,14 +1,13 @@
 import React from 'react';
 import {useLanguage} from './Language.jsx';
-import {organizationPurpose} from './About.jsx';
+import {organizationPurpose} from './ngo-content.js';
 import {ImpactNumbers,DonorGuidance} from './ImpactEvidence.jsx';
 import {projectAreas,institutionPages,reportPages,areaPath,institutionPath,reportPath} from './ngo-content.js';
-import './ngo-design.css';
 
 export function ProjectGrid(){
  const {t}=useLanguage();
  return <div className="ngo-project-grid">{projectAreas.map((project,index)=><article className="ngo-project-card" key={project.slug}>
-   <a className="ngo-project-photo" href={areaPath(project.slug)}><img src={project.image} alt={t(project.title)} loading="lazy" decoding="async"/></a>
+   <a className="ngo-project-photo" href={areaPath(project.slug)}><img src={project.image} alt={t(project.alt??project.title)} loading="lazy" decoding="async"/></a>
    <div className="ngo-project-copy"><span className="ngo-index" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><h3><a href={areaPath(project.slug)}>{t(project.title)}</a></h3><p>{t(project.description)}</p><a className="text-button" href={areaPath(project.slug)}>{t('Eeg mashruuca →')}</a></div>
  </article>)}</div>;
 }
@@ -16,13 +15,13 @@ function LinkList({links}){
  const {t}=useLanguage();
  return <ul className="ngo-evidence-links">{links.map(([label,href])=><li key={href}><a href={href} target={href.startsWith('https:')?'_blank':undefined} rel={href.startsWith('https:')?'noopener noreferrer':undefined}>{t(label)} <span aria-hidden="true">↗</span></a></li>)}</ul>;
 }
-function PageHero({title,description,image}){
+function PageHero({title,description,image,alt}){
  const {t}=useLanguage();
- return <section className={'ngo-page-hero'+(image?' has-photo':'')}><div><span className="eyebrow">{t('Ururka Samafalka Soomaaliyeed')}</span><h1>{t(title)}</h1>{description&&<p>{t(description)}</p>}</div>{image&&<img src={image} alt={t(title)} decoding="async"/>}</section>;
+ return <section className={'ngo-page-hero'+(image?' has-photo':'')}><div><span className="eyebrow">{t('Ururka Samafalka Soomaaliyeed')}</span><h1>{t(title)}</h1>{description&&<p>{t(description)}</p>}</div>{image&&<img src={image} alt={t(alt??title)} decoding="async"/>}</section>;
 }
 export function ProjectDetail({project,onDonate}){
  const {t}=useLanguage();
- return <><PageHero title={project.title} description={project.description} image={project.image}/><section className="section ngo-detail-grid"><div><h2>{t('Waxaan qabanno')}</h2><p>{t(project.description)}</p><h2>{t('Caddeynta iyo warbixinnada')}</h2><LinkList links={project.links}/></div><aside className="ngo-action-panel"><h2>{t('Taageer mashruucan')}</h2><p>{t('Dooro mashruuca aad rabto inaad sadaqadaada ku bixiso.')}</p><button type="button" className="primary" onClick={()=>onDonate(project.program)}>{t('Sadaqa bixi')}</button><a className="text-button" href="/xiriir">{t('Nala soo xiriir')}</a></aside></section><section className="section ngo-other-work"><h2>{t('Mashaariicdeenna')}</h2><ProjectGrid/></section></>;
+ return <><PageHero title={project.title} description={project.description} image={project.image} alt={project.alt}/><section className="section ngo-detail-grid"><div><h2>{t('Waxaan qabanno')}</h2><p>{t(project.description)}</p><h2>{t('Caddeynta iyo warbixinnada')}</h2><LinkList links={project.links}/></div><aside className="ngo-action-panel"><h2>{t('Taageer mashruucan')}</h2><p>{t('Dooro mashruuca aad rabto inaad sadaqadaada ku bixiso.')}</p><button type="button" className="primary" onClick={()=>onDonate(project.program)}>{t('Sadaqa bixi')}</button><a className="text-button" href="/xiriir">{t('Nala soo xiriir')}</a></aside></section><section className="section ngo-other-work"><h2>{t('Mashaariicdeenna')}</h2><ProjectGrid/></section></>;
 }
 export function InstitutionalLinks(){
  const {t}=useLanguage();
