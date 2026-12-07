@@ -11,10 +11,6 @@
 .zk-tabs button{display:grid;place-items:center;align-content:center;gap:13px;min-width:112px;min-height:110px;padding:10px;color:inherit;background:var(--surface,#fff);border:0;border-radius:11px 11px 0 0;box-shadow:0 -2px 11px #0019251c;cursor:pointer;}
 .zk-tabs button[aria-pressed=true],.zk-primary{background:#326d69;color:white;}
 .zk-icon{display:block;width:42px;height:42px;border-radius:50%;background:#eaf4f2 center/22px no-repeat;}
-.zk-icon[data-icon=wallet]{background-image:url('/icons/zakat/wallet.svg');}
-.zk-icon[data-icon=gold]{background-image:url('/icons/zakat/gold.svg');}
-.zk-icon[data-icon=herd]{background-image:url('/icons/zakat/herd.svg');}
-.zk-icon[data-icon=chart]{background-image:url('/icons/zakat/chart.svg');}
 .zk-columns{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:29px;align-items:start;}
 .zk-stack,.zk-fields{display:grid;gap:15px;}
 .zk-card{color:inherit;background:var(--surface,#fff);padding:18px;border:1px solid var(--border,#dedede);border-radius:9px;box-shadow:0 2px 4px #00192528;}
@@ -62,3 +58,31 @@ html[data-theme=dark] .zk h1,html[data-theme=dark] .zk-nisab h2,html[data-theme=
 .page-content .zk .zk-title{max-width:none;margin:50px 0 64px;color:#a20d59;font-weight:500;}
 :root[data-theme=dark] .page-content .zk .zk-title{color:#ff9fcf;}
 @media(max-width:680px){.page-content .zk .zk-title{margin:32px 0 28px;}}
+
+/* Original Pictogrammers Material Design icons, v7.4.47 (Apache-2.0). */
+.zk-icon{display:inline-grid;place-items:center;width:54px;height:54px;flex:none;background:#e9f2f0;}
+.zk-icon::before{content:"";display:block;width:30px;height:30px;background:var(--zk-icon-color,#326d69);-webkit-mask:var(--zk-icon-image) center/contain no-repeat;mask:var(--zk-icon-image) center/contain no-repeat;}
+.zk-icon[data-icon=wallet]{--zk-icon-image:url('/icons/zakat/mdi-currency-usd.svg');--zk-icon-color:#287a53;}
+.zk-icon[data-icon=gold]{--zk-icon-image:url('/icons/zakat/mdi-gold.svg');--zk-icon-color:#a77616;background:#fbf0d7;}
+.zk-icon[data-icon=herd]{--zk-icon-image:url('/icons/zakat/mdi-cow.svg');--zk-icon-color:#386959;}
+.zk-icon[data-icon=chart]{--zk-icon-image:url('/icons/zakat/mdi-chart-line.svg');--zk-icon-color:#17688e;background:#e5eff8;}
+.zk-icon[data-icon=book]{--zk-icon-image:url('/icons/zakat/mdi-book-open-variant.svg');--zk-icon-color:#326d69;}
+.zk-fatwa-resource>span:first-child,.zk-nav-fatwa{display:inline-flex;align-items:center;gap:12px;}
+.zk-nav-fatwa .zk-icon{width:24px;height:24px;background:transparent;}
+.zk-nav-fatwa .zk-icon::before{width:19px;height:19px;background:currentColor;}
+.zk-fatwa-resource .zk-icon{width:42px;height:42px;}
+.zk-fatwa-resource .zk-icon::before{width:24px;height:24px;}
+.zk-video-card{padding:0;overflow:hidden;display:flex;flex-direction:column;}
+.zk-video-frame{background:#173b4d;aspect-ratio:16/9;position:relative;}
+.zk-video-frame iframe{width:100%;height:100%;aspect-ratio:auto;}
+.zk-video-grid .zk-video-poster{display:grid;place-items:center;position:relative;width:100%;height:100%;padding:0;margin:0;border:0;background:#173b4d;cursor:pointer;}
+.zk-video-poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.zk-video-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0003);pointer-events:none;}
+.zk-video-poster:focus-visible{outline:3px solid #e6a33b;outline-offset:-4px;}
+.zk-play{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 3px 14px #0005;}
+.zk-play img{width:42px;height:42px;}
+.zk-video-copy{padding:18px;flex:1;}
+.zk-video-copy h3{line-height:1.4;}
+.zk-video-copy p{margin:10px 0;color:var(--ink);}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.zk-play{transition:transform 180ms ease;}.zk-video-poster:hover .zk-play{transform:scale(1.1);}}
+@media(max-width:680px){.zk-icon{width:40px;height:40px;}.zk-icon::before{width:24px;height:24px;}}
