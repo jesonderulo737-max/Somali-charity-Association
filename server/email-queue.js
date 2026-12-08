@@ -1,5 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {audit,one,rows,sql,write} from './fundraising-db.js';
+import {sendReminderSmtp} from './reminder-smtp.js';
 import {renderEmail} from './email-templates.js';
 
 export const enqueue = (db, {id=randomUUID(),key,kind,channel='transactional',priority=10,email,language='en',subscriberId=null,campaignId=null,payload={},at=Date.now()}) => db.execute(sql(
@@ -20,8 +21,8 @@ async function claim(db, config, filterId) {
   const now=Date.now();
   return write(db,async tx=>{
     const job=await one(tx,sql(
-      "SELECT * FROM email_jobs WHERE status='pending' AND scheduled_at<=? AND (? IS NULL OR id=?) AND NOT EXISTS (SELECT 1 FROM email_jobs other WHERE other.recipient=email_jobs.recipient AND other.channel='sync' AND email_jobs.channel='sync' AND other.status='sending' AND other.lease_until>?) ORDER BY priority,scheduled_at,id LIMIT 1",
-      now,filterId??null,filterId??null,now));
+      "SELECT * FROM email_jobs WHERE status='pending' AND scheduled_at<=? AND (? IS NULL OR id=?) AND (?=0 OR kind IN ('sadaqah_confirm','sadaqah_reminder')) AND NOT EXISTS (SELECT 1 FROM email_jobs other WHERE other.recipient=email_jobs.recipient AND other.channel='sync' AND email_jobs.channel='sync' AND other.status='sending' AND other.lease_until>?) ORDER BY priority,scheduled_at,id LIMIT 1",
+      now,filterId??null,filterId??null,Number(Boolean(config.sadaqahOnly)),now));
     if(!job)return null;
     const sub=job.subscriber_id ? await one(tx,sql('SELECT status,language FROM subscribers WHERE id=?',job.subscriber_id)) : null;
     const suppressed=await one(tx,sql('SELECT reason,created_at FROM email_suppression WHERE email=?',job.recipient));
@@ -33,7 +34,8 @@ async function claim(db, config, filterId) {
     const hasTopic=job.channel==='marketing'&&job.subscriber_id
       ? await one(tx,sql('SELECT 1 FROM subscription_preferences WHERE subscriber_id=? AND topic=?',job.subscriber_id,payload.topic))
       : null;
-    if((payload.sadaqahReminderId&&!activeReminder)||(payload.expiresAt&&payload.expiresAt<=now)|| (payload.sponsorshipId&&(sponsor?.status!=='active'||!sponsor.reminder_consent||paid)) || (job.kind==='welcome'&&sub?.status!=='confirmed') || !config.canSend(job.recipient)||(job.channel!=='sync'&&suppressed&&suppressed.reason!=='unsubscribed')||
+    const canSend=job.kind.startsWith('sadaqah_')?(config.canSendReminder??config.canSend):config.canSend;
+    if((payload.sadaqahReminderId&&!activeReminder)||(payload.expiresAt&&payload.expiresAt<=now)|| (payload.sponsorshipId&&(sponsor?.status!=='active'||!sponsor.reminder_consent||paid)) || (job.kind==='welcome'&&sub?.status!=='confirmed') || !canSend(job.recipient)||(job.channel!=='sync'&&suppressed&&suppressed.reason!=='unsubscribed')||
        (job.channel==='marketing'&&(!sub||sub.status!=='confirmed'||sub.language!==job.language||!hasTopic||suppressed))){
       await tx.execute(sql("UPDATE email_jobs SET status='suppressed',failure_code='ineligible',payload='{}' WHERE id=?",job.id));
       return {skipped:true};
@@ -86,10 +88,13 @@ export async function deliver(db, config, {jobId,request=brevo}={}) {
         headers['List-Unsubscribe']='<'+payload.oneClickUrl+'>';
         headers['List-Unsubscribe-Post']='List-Unsubscribe=One-Click';
       }
-      result=await request(config,'/smtp/email',{method:'POST',data:{
+      const data={
         sender:{name:'Somali Charity Organization',email:config.sender},to:[{email:job.recipient}],
         ...(config.replyTo?{replyTo:{email:config.replyTo}}:{}),...content,headers,tags:['sco',job.kind],
-      }});
+      };
+      result=config.smtp&&job.kind.startsWith('sadaqah_')
+        ? await sendReminderSmtp(config.smtp,data)
+        : await request(config,'/smtp/email',{method:'POST',data});
     }
     if(!result.ok){
       failure='brevo-'+result.status;

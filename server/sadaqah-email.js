@@ -46,7 +46,7 @@ export async function requestSadaqahEmail(db, config, mail, body, ip, request) {
       (selected.days && !selected.days.includes(date.getUTCDay()))) {
     throw new RequestError(400, 'invalid-reminder');
   }
-  if (!mail.canSend(email)) return;
+  if (!(mail.canSendReminder??mail.canSend)(email)) return;
   if (!await rateLimit(db, config.secret, 'sadaqah-reminder', ip, email)) throw new RequestError(429, 'rate-limited');
   const job = await write(db, async tx => {
     const suppression = await one(tx, sql('SELECT reason FROM email_suppression WHERE email=?', email));

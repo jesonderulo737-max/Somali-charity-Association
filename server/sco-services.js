@@ -37,6 +37,21 @@ export function emailConfig(e=process.env, db=dbConfig(e)) {
       sendCampaigns:e.SCO_CAMPAIGN_SENDS_ENABLED==='true'};
   }catch{return null;}
 }
+export function sadaqahMailConfig(e=process.env, db=dbConfig(e), api=emailConfig(e,db)) {
+  const mode=e.SCO_SADAQAH_SMTP_MODE;
+  if (!['test','live'].includes(mode)) return api;
+  const sender=normalizeEmail(e.SCO_BREVO_FROM);
+  const user=normalizeEmail(e.SCO_BREVO_SMTP_USER);
+  const key=e.SCO_BREVO_SMTP_KEY;
+  const testEmail=normalizeEmail(e.SCO_SADAQAH_SMTP_TEST_EMAIL);
+  if (!db || !sender || !user || !key || (mode==='test'&&!testEmail) || (mode==='live'&&db.environment!=='production')) return api;
+  return {
+    ...api, sender, smtp:{user,key}, smtpTest:mode==='test', sadaqahOnly:!api,
+    replyTo:normalizeEmail(e.SCO_BREVO_REPLY_TO), domain:e.SCO_EMAIL_ASSET_ORIGIN||'https://somalicharity1.org', origin:db.origin,
+    dailyLimit:api?.dailyLimit??(mode==='live'?280:10), transactionalReserve:api?.transactionalReserve??0,
+    canSend:api?.canSend??(()=>true), canSendReminder:email=>mode==='live'||email===testEmail,
+  };
+}
 export const subscriptionConfig = emailConfig;
 export const staffEnabled = (env=process.env) => env.SCO_STAFF_ENABLED==='true' && !!dbConfig(env);
 

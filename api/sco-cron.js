@@ -1,6 +1,6 @@
 import { storeFor } from './sco.js';
 import { checkedStore, equalsSecret } from '../server/fundraising-db.js';
-import { dbConfig, emailConfig } from '../server/sco-services.js';
+import { dbConfig, sadaqahMailConfig } from '../server/sco-services.js';
 import { processQueue } from '../server/scheduler.js';
 
 export default async function handler(req, res) {
@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   if (!config) return res.status(503).json({ error: 'unavailable' });
   try {
     const db = await checkedStore(config, storeFor(config));
-    return res.status(200).json(await processQueue(db, config, emailConfig(process.env, config)));
+    return res.status(200).json(await processQueue(db, config, sadaqahMailConfig(process.env, config)));
   } catch (error) {
     console.error('SCO cron error', error?.name ?? 'Unknown');
     return res.status(503).json({ error: 'unavailable' });

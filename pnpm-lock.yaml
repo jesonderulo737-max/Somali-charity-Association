@@ -17,6 +17,9 @@ importers:
       better-auth:
         specifier: 1.7.29
         version: 1.7.29(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      nodemailer:
+        specifier: 10.6.4
+        version: 10.6.4
       react:
         specifier: 19.2.0
         version: 19.2.0
@@ -867,6 +870,10 @@ packages:
     resolution: {integrity: sha512-6li2QanLsAXpIH2R6j77MzRyvOyrvdTqlKtO4CgBdHGNvN99ZZfyxszHc5o5+IZBWD5u6Hzwg83JoGXmqZNG9Q==}
     engines: {node: '>=18'}
 
+  nodemailer@10.6.4:
+    resolution: {integrity: sha512-uyC6SAynzDI8ANWhtOHb0crABGYgcCGXDLaavYYIH/NqL8upzRfAL/SW8LXPPx93JVFAqKMV6TFTPTc1HfRvxQ==}
+    engines: {node: '>=20.0.0'}
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -1669,6 +1676,8 @@ snapshots:
       formdata-polyfill: 4.0.10
 
   node-releases@2.0.63: {}
+
+  nodemailer@10.6.4: {}
 
   picocolors@1.1.1: {}
 

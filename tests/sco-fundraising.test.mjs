@@ -247,3 +247,19 @@ test('Sadaqah reminder verifies the address, sends one branded email per due dat
   assert.equal(fake.calls.length, 2);
   assert.equal((await rows(db, 'SELECT id FROM subscribers')).length, 0);
 });
+
+test('SMTP test mode is restricted to one inbox and does not require an API key or marketing lists', async () => {
+  const { sadaqahMailConfig } = await import('../server/sco-services.js');
+  const db = { environment:'production', origin:'https://somalicharity1.org' };
+  const env = {
+    SCO_SADAQAH_SMTP_MODE:'test', SCO_SADAQAH_SMTP_TEST_EMAIL:'pilot@example.com',
+    SCO_BREVO_FROM:'updates@somalicharity1.org', SCO_BREVO_SMTP_USER:'smtp@example.com', SCO_BREVO_SMTP_KEY:'fixture',
+  };
+  const testMail = sadaqahMailConfig(env, db);
+  assert.equal(testMail.sadaqahOnly,true);
+  assert.equal(testMail.smtpTest,true);
+  assert.equal(testMail.canSendReminder('pilot@example.com'),true);
+  assert.equal(testMail.canSendReminder('other@example.com'),false);
+  assert.equal(sadaqahMailConfig({...env,SCO_BREVO_SMTP_KEY:''},db),null);
+  assert.equal(sadaqahMailConfig({...env,SCO_SADAQAH_SMTP_MODE:'live'},{...db,environment:'preview'}),null);
+});
