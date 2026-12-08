@@ -1,6 +1,6 @@
 import React from 'react';
 import {useLanguage} from './Language.jsx';
-import {impactMetrics,impactNotes,donorQuestions} from './impact-evidence.js';
+import {impactMetrics,donorQuestions} from './impact-evidence.js';
 import './impact-evidence.css';
 
 // Keep the reported value available to assistive technology throughout the animation.
@@ -61,7 +61,6 @@ export function ImpactNumbers({compact=false,note}){
  return <section className={'section evidence-impact'+(compact?' evidence-compact':'')} aria-labelledby="evidence-title">
   <div className="evidence-heading"><div><span className="eyebrow">{t('Saameynteenna')}</span><Heading id="evidence-title">{t('Waxqabadka SCO oo tirooyin ah')}</Heading></div><p>{note||t('Tirooyinkan waxay ka yimaadeen xogta SCO.')}</p></div>
   <div className="evidence-grid">{impactMetrics.map((metric,index)=><article className="evidence-stat" key={metric.id}><ImpactCounter value={metric.value} index={index}/><h3>{t(metric.label)}</h3><p>{t(metric.scope)}</p><a className="evidence-link" href={compact?metric.href:metric.href==='/hawlaha'?'/mashaariicda':metric.href}>{t(metric.id==='graduates'?'Eeg ardayda →':metric.id==='iftar'?'Akhri warkan →':'Eeg mashaariicda →')}</a></article>)}</div>
-  <details className="evidence-notes"><summary>{t('Tirada iyo muddada la tiriyey')}</summary>{impactNotes.map(note=><p key={note}>{t(note)}</p>)}</details>
   {compact&&<a className="evidence-more" href="/hawlaha">{t('Xogta guud ee waxqabadka')} →</a>}
  </section>;
 }
