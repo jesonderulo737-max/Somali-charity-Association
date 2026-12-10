@@ -75,7 +75,7 @@ export function GivingPortal({onProgramDonate}){
    <div className="portal-carousel">
    <div className="portal-track" ref={rail} tabIndex={0} aria-label={t('Mashaariicda la soo xulay')}>
     {featured.map((area,index)=><article className="portal-card" key={area.slug}>
-     <ProgrammePhotos project={area} priority={index===0} sizes="(max-width: 640px) 82vw, (max-width: 960px) 46vw, 32vw"/>
+     <ProgrammePhotos project={area} priority={index===0} sizes="(max-width: 640px) 82vw, (max-width: 960px) 46vw, (max-width: 1200px) 29vw, 320px"/>
      <div className="portal-card-copy"><h2>{t(area.title)}</h2><p>{t(area.description)}</p><ProjectActions project={area} onProgramDonate={onProgramDonate}/></div>
     </article>)}
    </div>
@@ -89,7 +89,7 @@ export function GivingPortal({onProgramDonate}){
     {givingFields.map(area=><button key={area.slug} type="button" aria-pressed={selected===area.slug} onClick={()=>selectProject(area.slug)}>{area[locale]}</button>)}
    </div>
    <div className="portal-selection">
-    <ProgrammePhotos key={project.slug} project={project} sizes="(max-width: 1440px) 90vw, 1288px"/>
+    <ProgrammePhotos key={project.slug} project={project} sizes="(max-width: 1220px) 90vw, 1100px"/>
     <div className="portal-selection-copy">
      <div><h3 aria-live="polite">{project[locale]}</h3><p>{locale==='ar'?project.descriptionAr:locale==='so'?project.descriptionSo:project.descriptionEn}</p></div>
      <div className="portal-actions">
