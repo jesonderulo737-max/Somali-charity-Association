@@ -18,7 +18,17 @@ const labels = {
   debts:['Eligible deductions','Deymaha la jari karo','الديون القابلة للخصم'],
   price:['Current price per gram of 24K gold','Qiimaha garaamka dahabka 24K','سعر غرام الذهب عيار ٢٤'],
   nisab:['Nisab threshold','Xadka nisaabka','حد النصاب'], pure:['85 g of pure gold','85 g oo dahab saafi ah','٨٥ غراماً من الذهب الخالص'],
-  basis:['Based on the gold price you enter.','Waxa laga xisaabiyaa qiimaha dahabka aad geliso.','يُحسب باستخدام سعر الذهب الذي تدخله.'],
+  cashNisab:['Nisab amount in your selected currency','Qaddarka nisaabka ee lacagta aad dooratay','مبلغ النصاب بالعملة المختارة'],
+  cashBasis:['Nisab is the minimum wealth threshold. Enter the amount for the gold or silver standard you follow, in the same currency as your assets.','Nisaabku waa xadka ugu yar ee hantida. Geli nisaabka dahabka ama qalinka aad raacdo, adigoo isticmaalaya isla lacagta hantidaada.','النصاب هو الحد الأدنى للمال. أدخل قيمة نصاب الذهب أو الفضة الذي تتبعه بنفس عملة أموالك.'],
+  net:['Net eligible assets','Hantida sakada ee saafiga ah','صافي الأموال الزكوية'],
+  pureWeight:['Pure gold equivalent (g)','Miisaanka dahabka saafiga ah (g)','ما يعادل الذهب الخالص (غرام)'],
+  below:['Your eligible amount is below nisab.','Hantidaadu ma gaadhin nisaabka.','أموالك الزكوية دون النصاب.'],
+  incompleteYear:['A full lunar year has not elapsed.','Sannad Hijri oo buuxa ma dhammaan.','لم يكتمل الحول القمري.'],
+  example:['Worked example','Tusaale xisaabeed','مثال توضيحي'],
+  moneyExample:['Suppose your nisab is 8,500 USD. After a full lunar year, 10,000 USD in eligible assets minus 1,000 USD in eligible deductions leaves 9,000 USD. That meets nisab, so 9,000 × 2.5% = 225 USD. With only 100 USD in eligible assets, the estimate is 0 USD.','Haddii nisaabku yahay 8,500 USD, sannad Hijri oo buuxana dhammaaday, 10,000 USD oo hanti ah marka laga jaro 1,000 USD oo deyn la jari karo waxaa hadhaya 9,000 USD. Nisaabku wuu buuxsamay: 9,000 × 2.5% = 225 USD. Haddii hantidu tahay 100 USD oo keliya, qiyaastu waa 0 USD.','إذا كان النصاب 8,500 دولار واكتمل الحول، فإن 10,000 دولار من الأموال الزكوية ناقص 1,000 دولار من الخصومات المؤهلة يساوي 9,000 دولار. وقد بلغ النصاب، فتكون الزكاة 225 دولاراً (9,000 × 2.5%). وإذا كان المال 100 دولار فقط، فالتقدير صفر.'],
+  goldExample:['After a full lunar year, 120 g of 18K gold equals 90 g of pure gold (120 × 18 ÷ 24), above the 85 g threshold used here. At an illustrative 100 USD per gram of 24K gold, 9,000 × 2.5% = 225 USD.','Sannad Hijri oo buuxa ka dib, 120 g oo dahab 18K ah waxay u dhigantaa 90 g oo dahab saafi ah (120 × 18 ÷ 24), kana badan nisaabka 85 g ee halkan lagu adeegsado. Haddii garaamka 24K tusaale ahaan yahay 100 USD, 9,000 × 2.5% = 225 USD.','بعد اكتمال الحول، يعادل 120 غراماً من ذهب عيار 18 مقدار 90 غراماً من الذهب الخالص (120 × 18 ÷ 24)، وهو فوق نصاب 85 غراماً المستخدم هنا. بسعر افتراضي قدره 100 دولار للغرام عيار 24، تكون الزكاة 225 دولاراً (9,000 × 2.5%).'],
+  stocksExample:['Suppose your nisab is 8,500 USD and you have 9,000 USD in eligible shares plus 500 USD in dividends counted separately. After a full lunar year, 9,500 × 2.5% = 237.50 USD.','Haddii nisaabku yahay 8,500 USD, saamiyada u qalmaana yihiin 9,000 USD iyo 500 USD oo faa’iido si gaar ah loo tiriyey, sannad Hijri oo buuxa ka dib 9,500 × 2.5% = 237.50 USD.','إذا كان النصاب 8,500 دولار ولديك أسهم زكوية بقيمة 9,000 دولار وأرباح منفصلة بقيمة 500 دولار، فبعد اكتمال الحول تكون الزكاة 237.50 دولاراً (9,500 × 2.5%).'],
+  livestockExample:['For example, 40 qualifying grazing sheep held for a full lunar year yield one sheep or goat under this calculator’s schedule. Enter eligible trade assets and saved proceeds separately and supply a cash nisab for that estimate.','Tusaale ahaan, 40 ido daaqa oo shuruudaha buuxiyey sannad Hijri oo buuxa waxay keenayaan hal neef oo ido ama riyo ah. Hantida ganacsiga iyo dakhliga kaydsan si gooni ah u geli, kuna dar nisaabka lacagta.','مثلاً، في 40 رأساً من الغنم السائمة المستوفية للشروط بعد اكتمال الحول شاة واحدة وفق هذه الحاسبة. أدخل أموال التجارة والعائد المدخر بشكل منفصل وأدخل نصاب النقود لتقدير زكاتها.'],
   weight:['Weight in grams','Miisaanka garaam ahaan','الوزن بالغرام'], purity:['Gold purity','Saafinimada dahabka','عيار الذهب'],
   add:['Add row','Ku dar saf','أضف صفاً'], remove:['Remove row','Ka saar safka','احذف الصف'], total:['Gold holdings','Dahabka','الذهب المملوك'],
   herds:['Grazing livestock held for a lunar year','Xoolaha daaqa ee sannad Hijri kuu buuxsamay','الأنعام السائمة التي حال عليها الحول'],
@@ -139,9 +149,10 @@ export function Zakat(){
   const reset=()=>setResult(null);
   const money=value=>new Intl.NumberFormat(locale,{style:'currency',currency}).format(value);
   const number=value=>new Intl.NumberFormat(locale).format(value);
-  const nisab=Number(price)*85;
+  const nisab=Number(price);
   function switchSection(key){
     if (key===section) return;
+    if (gold || key==='gold') setPrice('');
     setSection(key);setRows(key==='livestock'?[{id:0,kind:'camels',value:''}]:initialRows);reset();
   }
   function addRow(){
@@ -152,18 +163,21 @@ export function Zakat(){
     event.preventDefault();
     const data=new window.FormData(event.currentTarget);
     const sum=(...names)=>names.reduce((total,name)=>total+Number(data.get(name)||0),0);
-    const goldGrams=rows.reduce((total,row)=>total+Number(row.value)*Number(row.kind)/24,0);
+    const goldGrams=gold?rows.reduce((total,row)=>total+Math.round(Number(row.value)*100)*Number(row.kind),0)/2400:0;
     const amount=gold?goldGrams*Number(price):stocks?sum('stocks','dividends'):livestock?sum('trade','milk','work'):
       mode==='quick'?sum('assets'):sum('cash','bank','other');
-    const estimate=year==='short'?0:gold?(goldGrams>=85?Math.round(amount*2.5)/100:0):
-      amount===0?0:zakatEstimate(amount,sum('debts'),nisab);
+    const deductions=sum('debts');
+    const net=Math.max(0,amount-deductions);
+    const below=gold?goldGrams<85:(!livestock||amount>0)&&net<nisab;
+    const estimate=year==='short'?0:gold?(below?0:Math.round(amount*2.5)/100):
+      amount===0?0:zakatEstimate(amount,deductions,nisab);
     const animals=livestock&&year==='lunar'?Object.keys(livestockThresholds).flatMap(kind=>{
       const count=rows.filter(row=>row.kind===kind).reduce((total,row)=>total+Number(row.value),0);
       const options=livestockDue(kind,count);
       if(!options||!options[0].length)return [];
       return [options.map(option=>option.filter(([quantity])=>quantity).map(([quantity,type])=>number(quantity)+' '+t(type)).join(' + '))];
     }):[];
-    setResult({estimate,animals});
+    setResult({estimate,animals,net,goldGrams,below});
   }
   return <section className="zk" id="zakat" aria-labelledby="zakat-title">
     <div className="zk-wrap">
@@ -197,9 +211,10 @@ export function Zakat(){
               </div>
               <small id="zk-currency-hint">{t('currencyHint')}</small>
               <p className="zk-strip"><span>{t(livestock?'cashRate':'rate')}</span><strong>{year?(year==='lunar'?'2.5%':'0%'):'—'}</strong></p>
-              <label className="zk-field">{t('price')}
+              <label className="zk-field">{t(gold?'price':'cashNisab')}
                 <input type="number" min="0.01" step="0.01" inputMode="decimal" required={year==='lunar'&&(gold||!livestock)} value={price} onChange={event=>setPrice(event.target.value)}/>
               </label>
+              {!gold&&<small>{t('cashBasis')}</small>}
               {(gold||livestock)&&<fieldset className="zk-rows"><legend>{t(gold?'total':'herds')}</legend>
                 {rows.map(row=><div className="zk-row" key={row.id}>
                   <label className="zk-field">{t(gold?'purity':'species')}<select value={row.kind} onChange={event=>setRows(old=>old.map(item=>item.id===row.id?{...item,kind:event.target.value}:item))}>
@@ -218,19 +233,22 @@ export function Zakat(){
               <button type="submit" className="zk-primary zk-submit">{t('calculate')}</button>
               {result&&<div className="zk-result" role="status">
                 <h2>{t('result')}</h2>
-                {result.estimate===null?<p>{t('price')}</p>:<strong>{money(result.estimate)}</strong>}
+                {result.estimate===null?<p>{t('cashNisab')}</p>:<strong>{money(result.estimate)}</strong>}
+                <p>{gold?t('pureWeight'):t('net')} · {gold?number(result.goldGrams):money(result.net)}</p>
+                {year==='short'?<p>{t('incompleteYear')}</p>:result.below&&<p>{t('below')}</p>}
                 {livestock&&(result.animals.length?result.animals.map(options=><p key={options[0]}>{options.join(' / ')}</p>):<p>{t('zeroAnimals')}</p>)}
                 <a href="/xiriir">{t('donate')} ↗</a>
               </div>}
             </form>
             <article className="zk-card"><h2>{t(stocks?'stocks':livestock?'livestock':gold?'gold':'about')}</h2>
+              <h3>{t('example')}</h3><p>{t(section+'Example')}</p>
               <p>{t(stocks?'stockNote':livestock?'cattleNote':'guidance')}</p>
             </article>
           </div>
           <div className="zk-stack">
             <aside className="zk-card zk-nisab"><h2>{t('nisab')}</h2>
               {livestock?Object.entries(livestockThresholds).map(([kind,count])=><div key={kind}>{t(kind)} · {number(count)}+</div>):
-                <><strong>{gold||!nisab?t('pure'):money(nisab)}</strong>{!gold&&<p>{t('basis')}</p>}</>}
+                <strong>{gold?t('pure'):nisab?money(nisab):'—'}</strong>}
             </aside>
             <a className="zk-card zk-resource zk-fatwa-resource" href={fatwaRoute}><span><span className="zk-icon" data-icon="book" aria-hidden="true"/>{t('fatwa')}</span><span aria-hidden="true">↗</span></a>
             <Questions t={t} index={index}/>
