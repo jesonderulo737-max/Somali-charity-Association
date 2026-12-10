@@ -25,7 +25,7 @@ export function PeriodicSadaqah({onProgramDonate,initialSchedule}){
   so:'Adeegga xusuusinta iimaylka si ku-meel-gaar ah uma shaqaynayo. Weli waad dooran kartaa taariikh oo deeqda gacanta ku bixin kartaa.',
   ar:'تذكيرات البريد الإلكتروني غير متاحة مؤقتاً. يمكنك اختيار التاريخ والتبرع يدوياً.'
  }[locale];
- const [remindersReady,setRemindersReady]=useState(false);
+ const [remindersReady,setRemindersReady]=useState(null);
  const [schedule,setSchedule]=useState(null);
  const [month,setMonth]=useState(null);
  const [date,setDate]=useState('');
@@ -33,7 +33,7 @@ export function PeriodicSadaqah({onProgramDonate,initialSchedule}){
  const [status,setStatus]=useState('');
  const dialog=useRef(null);
  const requestVersion=useRef(0);
- useEffect(()=>{let active=true;window.fetch('/api/sco',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(active)setRemindersReady(data?.sadaqahReminders===true);}).catch(()=>{});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;window.fetch('/api/sco',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{if(active)setRemindersReady(data?.sadaqahReminders===true);}).catch(()=>{if(active)setRemindersReady(false);});return()=>{active=false;};},[]);
  useEffect(()=>{
   const choice=sadaqahSchedules.find(item=>item.id===initialSchedule);
   if(choice&&!dialog.current.open)open(choice);
@@ -65,7 +65,7 @@ export function PeriodicSadaqah({onProgramDonate,initialSchedule}){
   <h2 id="portal-periodic-title"><CalendarIcon mark="♡"/>{t('Sadqo joogto ah')}</h2>
   <div className="periodic-intro">
    <blockquote>{t('Nebigu ﷺ wuxuu sheegay in camalka Alle ugu jecel yahay kan joogtada ah, xitaa haddii uu yar yahay.')}</blockquote>
-   <p>{remindersReady?words[0]:availabilityCopy}</p>
+   <p>{remindersReady!==false?words[0]:availabilityCopy}</p>
   </div>
   <div className="periodic-grid">
    {sadaqahSchedules.map(choice=><button type="button" key={choice.id} aria-haspopup="dialog" onClick={()=>open(choice)}>
@@ -75,7 +75,7 @@ export function PeriodicSadaqah({onProgramDonate,initialSchedule}){
   <dialog className="periodic-dialog" ref={dialog} aria-labelledby="periodic-dialog-title">
    <h2 id="periodic-dialog-title">{schedule&&t(schedule.label)}</h2>
    <button type="button" className="immediate-close" aria-label={t('Xir')} onClick={()=>dialog.current.close()}>×</button>
-   <p>{remindersReady?words[1]:availabilityCopy}</p>
+   <p>{remindersReady!==false?words[1]:availabilityCopy}</p>
    <form onSubmit={requestReminder}>
    {schedule&&month&&<SadaqahCalendarPicker schedule={schedule} month={month} setMonth={setMonth}
     date={date} setDate={setDate}/>}

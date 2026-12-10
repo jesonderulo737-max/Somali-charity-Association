@@ -1,5 +1,6 @@
 // Initial public Arabic translations; untranslated legacy copy falls back to English.
 export const arabic = {
+  'Dooro jadwalka sadaqada →': 'اختر جدول الصدقة ←',
  "Bishii hore":"الشهر السابق",
  "Bisha xigta":"الشهر التالي",
  "Dooro taariikhda bilowga":"اختر تاريخ البدء",

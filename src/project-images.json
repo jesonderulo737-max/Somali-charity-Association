@@ -2,29 +2,104 @@
   "/slides/orphanage/housing-corridor.jpg": {
     "width": 1080,
     "height": 720,
-    "variants": []
+    "variants": [
+      {
+        "src": "/project-media/housing-corridor-edge640.webp",
+        "width": 640
+      },
+      {
+        "src": "/project-media/housing-corridor-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/housing-corridor-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/housing-corridor-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/housing-corridor-edge4096.webp",
+        "width": 4096
+      }
+    ]
   },
   "/slides/orphanage/interior-room.jpg": {
     "width": 1080,
     "height": 720,
-    "variants": []
+    "variants": [
+      {
+        "src": "/project-media/interior-room-edge640.webp",
+        "width": 640
+      },
+      {
+        "src": "/project-media/interior-room-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/interior-room-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/interior-room-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/interior-room-edge4096.webp",
+        "width": 4096
+      }
+    ]
   },
   "/project-media/health-care.jpg": {
     "width": 678,
     "height": 452,
-    "variants": []
+    "variants": [
+      {
+        "src": "/project-media/health-care-edge640.webp",
+        "width": 640
+      },
+      {
+        "src": "/project-media/health-care-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/health-care-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/health-care-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/health-care-edge4096.webp",
+        "width": 4096
+      }
+    ]
   },
   "/slides/food-packages.jpg": {
     "width": 914,
     "height": 609,
     "variants": [
       {
-        "src": "/project-media/food-packages-480.webp",
-        "width": 480
+        "src": "/project-media/food-packages-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/food-packages-914.webp",
-        "width": 914
+        "src": "/project-media/food-packages-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/food-packages-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/food-packages-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/food-packages-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -33,12 +108,24 @@
     "height": 1366,
     "variants": [
       {
-        "src": "/project-media/graduates-480.webp",
-        "width": 480
+        "src": "/project-media/graduates-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/graduates-960.webp",
-        "width": 960
+        "src": "/project-media/graduates-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/graduates-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/graduates-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/graduates-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -47,12 +134,24 @@
     "height": 960,
     "variants": [
       {
-        "src": "/project-media/mosque-exterior-480.webp",
-        "width": 480
+        "src": "/project-media/mosque-exterior-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/mosque-exterior-960.webp",
-        "width": 960
+        "src": "/project-media/mosque-exterior-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/mosque-exterior-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/mosque-exterior-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/mosque-exterior-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -61,12 +160,24 @@
     "height": 960,
     "variants": [
       {
-        "src": "/project-media/water-project-480.webp",
-        "width": 480
+        "src": "/project-media/water-project-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/water-project-960.webp",
-        "width": 960
+        "src": "/project-media/water-project-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/water-project-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/water-project-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/water-project-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -75,12 +186,24 @@
     "height": 640,
     "variants": [
       {
-        "src": "/project-media/main-hall-480.webp",
-        "width": 480
+        "src": "/project-media/main-hall-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/main-hall-960.webp",
-        "width": 960
+        "src": "/project-media/main-hall-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/main-hall-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/main-hall-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/main-hall-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -89,12 +212,24 @@
     "height": 1638,
     "variants": [
       {
-        "src": "/project-media/water-hose-480.webp",
-        "width": 480
+        "src": "/project-media/water-hose-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/water-hose-960.webp",
-        "width": 960
+        "src": "/project-media/water-hose-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/water-hose-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/water-hose-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/water-hose-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -103,12 +238,24 @@
     "height": 1365,
     "variants": [
       {
-        "src": "/project-media/water-point-480.webp",
-        "width": 480
+        "src": "/project-media/water-point-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/water-point-960.webp",
-        "width": 960
+        "src": "/project-media/water-point-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/water-point-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/water-point-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/water-point-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -117,12 +264,24 @@
     "height": 1440,
     "variants": [
       {
-        "src": "/project-media/relief-field-480.webp",
-        "width": 480
+        "src": "/project-media/relief-field-edge640.webp",
+        "width": 512
       },
       {
-        "src": "/project-media/relief-field-960.webp",
+        "src": "/project-media/relief-field-edge1200.webp",
         "width": 960
+      },
+      {
+        "src": "/project-media/relief-field-edge1920.webp",
+        "width": 1536
+      },
+      {
+        "src": "/project-media/relief-field-edge2880.webp",
+        "width": 2304
+      },
+      {
+        "src": "/project-media/relief-field-edge4096.webp",
+        "width": 3277
       }
     ]
   },
@@ -131,12 +290,24 @@
     "height": 960,
     "variants": [
       {
-        "src": "/project-media/food-packs-wide-480.webp",
-        "width": 480
+        "src": "/project-media/food-packs-wide-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/food-packs-wide-960.webp",
-        "width": 960
+        "src": "/project-media/food-packs-wide-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/food-packs-wide-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/food-packs-wide-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/food-packs-wide-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -145,12 +316,24 @@
     "height": 960,
     "variants": [
       {
-        "src": "/project-media/food-packs-close-480.webp",
-        "width": 480
+        "src": "/project-media/food-packs-close-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/food-packs-close-960.webp",
-        "width": 960
+        "src": "/project-media/food-packs-close-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/food-packs-close-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/food-packs-close-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/food-packs-close-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -159,12 +342,24 @@
     "height": 825,
     "variants": [
       {
-        "src": "/project-media/livelihood-tailor-480.webp",
-        "width": 480
+        "src": "/project-media/livelihood-tailor-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/livelihood-tailor-960.webp",
-        "width": 960
+        "src": "/project-media/livelihood-tailor-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/livelihood-tailor-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/livelihood-tailor-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/livelihood-tailor-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -173,12 +368,24 @@
     "height": 813,
     "variants": [
       {
-        "src": "/project-media/livelihood-market-480.webp",
-        "width": 480
+        "src": "/project-media/livelihood-market-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/livelihood-market-960.webp",
-        "width": 960
+        "src": "/project-media/livelihood-market-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/livelihood-market-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/livelihood-market-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/livelihood-market-edge4096.webp",
+        "width": 4096
       }
     ]
   },
@@ -187,12 +394,24 @@
     "height": 1280,
     "variants": [
       {
-        "src": "/project-media/education-reading-480.webp",
-        "width": 480
+        "src": "/project-media/education-reading-edge640.webp",
+        "width": 479
       },
       {
-        "src": "/project-media/education-reading-958.webp",
-        "width": 958
+        "src": "/project-media/education-reading-edge1200.webp",
+        "width": 898
+      },
+      {
+        "src": "/project-media/education-reading-edge1920.webp",
+        "width": 1437
+      },
+      {
+        "src": "/project-media/education-reading-edge2880.webp",
+        "width": 2156
+      },
+      {
+        "src": "/project-media/education-reading-edge4096.webp",
+        "width": 3066
       }
     ]
   },
@@ -201,13 +420,77 @@
     "height": 801,
     "variants": [
       {
-        "src": "/project-media/education-classroom-480.webp",
-        "width": 480
+        "src": "/project-media/education-classroom-edge640.webp",
+        "width": 640
       },
       {
-        "src": "/project-media/education-classroom-960.webp",
-        "width": 960
+        "src": "/project-media/education-classroom-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/education-classroom-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/education-classroom-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/education-classroom-edge4096.webp",
+        "width": 4096
       }
     ]
+  },
+  "/slides/orphanage/exterior.jpg": {
+    "variants": [
+      {
+        "src": "/project-media/exterior-edge640.webp",
+        "width": 640
+      },
+      {
+        "src": "/project-media/exterior-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/exterior-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/exterior-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/exterior-edge4096.webp",
+        "width": 4096
+      }
+    ],
+    "width": 1080,
+    "height": 728
+  },
+  "/slides/team-group.jpg": {
+    "variants": [
+      {
+        "src": "/project-media/team-group-edge640.webp",
+        "width": 640
+      },
+      {
+        "src": "/project-media/team-group-edge1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/project-media/team-group-edge1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/project-media/team-group-edge2880.webp",
+        "width": 2880
+      },
+      {
+        "src": "/project-media/team-group-edge4096.webp",
+        "width": 4096
+      }
+    ],
+    "width": 1440,
+    "height": 960
   }
 }

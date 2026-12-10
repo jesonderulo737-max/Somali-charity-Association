@@ -1,5 +1,6 @@
 // English display copy. Somali source text stays in the relevant components and content files.
 export const english = {
+  'Dooro jadwalka sadaqada →': 'Choose a Sadaqah schedule →',
   'Bishii hore': 'Previous month',
   'Bisha xigta': 'Next month',
   'Dooro taariikhda bilowga': 'Choose a start date',

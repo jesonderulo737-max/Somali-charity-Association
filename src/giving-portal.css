@@ -526,3 +526,76 @@ main:has(.portal-lead){
 .news-orphanage-gallery figure{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
 .news-orphanage-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--surface-soft);}
 .news-orphanage-gallery figcaption{padding:12px;line-height:1.5;}
+
+/* Shared photo treatment for campaign, donation-field and news cards. */
+.programme-photo-frame,.news-grid .news-image{background:var(--surface-soft);}
+.programme-photo-frame img,.ngo-page-hero .programme-photo-frame img,
+.news-grid .news-image img{object-fit:cover;object-position:center;}
+.news-grid .news-image{position:relative;aspect-ratio:16/10;flex:none;overflow:hidden;}
+.news-grid .news-image picture,.news-grid .news-image img{display:block;width:100%;height:100%;}
+.news-grid .news-image img{position:absolute;inset:0;}
+.portal-track{grid-auto-columns:calc((100% - 72px) / 3.25);gap:24px;padding:2px 0 10px;margin:0;scrollbar-width:none;}
+.portal-track::-webkit-scrollbar{display:none;}
+.portal-track:focus-visible{outline-offset:-2px;}
+.portal-track .portal-card{
+ display:grid;grid-template-rows:auto 1fr;align-items:stretch;
+ background:var(--surface);border:1px solid var(--border);
+}
+.portal-track .portal-card .programme-photo-frame{aspect-ratio:4/3;background:var(--surface-soft);}
+.portal-track .portal-card .programme-photo-frame::after{content:none;}
+.portal-track .portal-card .programme-photo-frame img{object-position:center 35%;}
+.portal-track .portal-card figcaption{min-height:4.6em;padding:10px 15px;background:var(--surface-soft);}
+.portal-track .portal-card-copy{position:static;padding:16px;}
+.portal-track .portal-card-copy h2{color:var(--ink);}
+.portal-track .portal-card-copy p{color:var(--muted);margin:8px 0 15px;}
+.portal-track .portal-card-copy .portal-actions a{color:var(--link);}
+.service-areas .project-filter button{
+ padding-inline:12px;min-width:44px;border:1px solid var(--border);
+ border-radius:8px;background:var(--surface);color:var(--ink);
+}
+.service-areas .project-filter button:disabled{opacity:.55;cursor:default;}
+.home-engagement ul{grid-template-columns:repeat(2,minmax(0,1fr));}
+.home-engagement li{display:flex;flex-direction:column;align-items:start;}
+.home-engagement li .text-button{margin-block-start:auto;}
+@media(max-width:640px){.home-engagement ul{grid-template-columns:1fr;}}
+.supporter-reminder-link{align-items:center;scroll-margin-top:80px;}
+.supporter-reminder-link .primary{justify-self:start;}
+main:has(.portal-lead) :is(.ngo-purpose-band,.evidence-compact,.home-engagement,.home-news,.supporter-signup){
+ padding-inline:max(clamp(16px,5.3vw,76px),calc((100vw - 1288px) / 2));
+}
+@media(max-width:960px){.portal-track{grid-auto-columns:46%;gap:16px;}}
+@media(max-width:640px){
+ .portal-track{grid-auto-columns:82%;gap:12px;margin-inline:0;padding-inline:0;}
+ [dir=rtl] .portal-track{margin-inline:0;padding-inline:0;}
+}
+
+@media(max-width:480px){
+ .site-header{padding-inline:10px;gap:5px;}
+ .site-header .header-actions{gap:4px;min-width:0;}
+ .site-header .brand{min-width:0;gap:4px;}
+ .site-header .brand img{width:28px;height:28px;}
+ .site-header .brand span{font-size:19px;}
+ .site-header .brand .brand-arabic{font-size:7px;}
+ .site-header .header-donate{padding-inline:8px;}
+ .site-header .menu span{display:none;}
+}
+
+.site-header .brand .brand-name,.site-footer .brand .brand-name{
+ display:block;font-size:17px;line-height:1.1;letter-spacing:-.02em;
+}
+.site-header .brand .brand-wordmark,.site-footer .brand .brand-wordmark{min-width:0;}
+@media(min-width:961px){
+ .site-header .brand .brand-wordmark{min-width:13ch;}
+ .site-header nav{gap:clamp(6px,1vw,15px);}
+}
+@media(min-width:641px){
+ .portal-quick.portal-quick-glossy{
+  inset:auto max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) auto;
+  width:118px;
+ }
+}
+@media(max-width:960px){.site-header .brand .brand-name{font-size:14px;}}
+@media(max-width:480px){
+ .site-header .brand .brand-wordmark{max-width:109px;}
+ .site-header .brand .brand-name{font-size:12px;}
+}

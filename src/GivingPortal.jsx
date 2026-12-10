@@ -1,6 +1,7 @@
 import React,{useRef,useState} from 'react';
 import {flushSync} from 'react-dom';
 import {useLanguage} from './Language.jsx';
+import {useCampaignRail} from './useCampaignRail.js';
 import {ProgrammePhotos} from './ProgrammePhotos.jsx';
 import {areaPath,projectAreas} from './ngo-content.js';
 import {givingFields} from './giving-fields.js';
@@ -33,6 +34,7 @@ export function GivingPortal({onProgramDonate}){
  const {t,locale}=useLanguage();
  const rail=useRef(null);
  const immediatePanel=useRef(null);
+ useCampaignRail(rail,locale==='ar'?-1:1);
  const [selected,setSelected]=useState(givingFields[0].slug);
  const project=givingFields.find(area=>area.slug===selected);
  function selectProject(slug){
@@ -42,12 +44,6 @@ export function GivingPortal({onProgramDonate}){
    return;
   }
   document.startViewTransition(()=>flushSync(()=>setSelected(slug)));
- }
- function move(direction){
-  const track=rail.current;
-  const card=track.children[0];
-  const gap=parseFloat(window.getComputedStyle(track).columnGap)||0;
-  track.scrollBy({left:direction*(locale==='ar'?-1:1)*(card.offsetWidth+gap),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  }
  return <>
   <section className="portal-lead" aria-labelledby="portal-title">
@@ -77,15 +73,11 @@ export function GivingPortal({onProgramDonate}){
     <a className="text-button" href="/mashaariicda">{t('Eeg mashaariicda →')}</a>
    </div>
    <div className="portal-carousel">
-   <div className="portal-track" ref={rail} aria-label={t('Mashaariicda la soo xulay')}>
+   <div className="portal-track" ref={rail} tabIndex={0} aria-label={t('Mashaariicda la soo xulay')}>
     {featured.map((area,index)=><article className="portal-card" key={area.slug}>
-     <ProgrammePhotos project={area} priority={index===0} sizes="(max-width: 640px) 80vw, 33vw"/>
-     <div className="portal-card-copy"><h2>{t(area.slug==='ceelasha'?'Ceelasha':area.slug==='waxbarashada'?'Waxbarashada':area.title)}</h2><p>{t(area.description)}</p><ProjectActions project={area} onProgramDonate={onProgramDonate}/></div>
+     <ProgrammePhotos project={area} priority={index===0} sizes="(max-width: 640px) 82vw, (max-width: 960px) 46vw, 32vw"/>
+     <div className="portal-card-copy"><h2>{t(area.title)}</h2><p>{t(area.description)}</p><ProjectActions project={area} onProgramDonate={onProgramDonate}/></div>
     </article>)}
-   </div>
-   <div className="portal-rail-controls">
-    <button type="button" aria-label={t('Mashruucii hore')} onClick={()=>move(-1)}>{locale==='ar'?'→':'←'}</button>
-    <button type="button" aria-label={t('Mashruuca xiga')} onClick={()=>move(1)}>{locale==='ar'?'←':'→'}</button>
    </div>
    </div>
   </section>

@@ -56,9 +56,11 @@ test('English is the default document language and Somali source copy stays loca
  for(const file of files.filter(f=>f!=='english.js'&&/\.(jsx|js|json)$/.test(f))){assert.doesNotMatch(await readFile(new URL('../src/'+file,import.meta.url),'utf8'),english,file);}
 });
 
-test('the programme rail does not autoplay and site styles respect reduced motion',async()=>{
+test('the campaign rail pauses for interaction and respects reduced motion',async()=>{
  const source=await readFile(new URL('../src/GivingPortal.jsx',import.meta.url),'utf8'),css=await readFile(new URL('../src/styles.css',import.meta.url),'utf8');
- assert.doesNotMatch(source,/setInterval/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/animation:none!important/);
+ const rail=await readFile(new URL('../src/useCampaignRail.js',import.meta.url),'utf8');
+ assert.ok(source.includes('useCampaignRail(rail,'));
+ assert.match(rail,/pointerdown/);assert.match(rail,/pointercancel/);assert.match(rail,/prefers-reduced-motion/);assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);assert.match(css,/animation:none!important/);
 });
 
 test('English covers public routes, project and news copy, and every hero slide',async()=>{

@@ -30,7 +30,7 @@ export function SiteHeader({currentPath}){
    <a href="/kafaala-qaadka">{t('Kafaala-qaadka')}</a>
    <a href="/xiriir">{t('Nala soo xiriir')}</a>
   </div>
-  <a className="brand" href="/" aria-label={t("Bogga hore ee SCO")}><img src="/sco-logo.jpeg" alt={t("Astaanta SCO")}/><span>SCO<small className="brand-arabic" lang="ar" dir="rtl">منظمة الصومال الخيرية</small></span></a>
+  <a className="brand" href="/" aria-label={t("Bogga hore ee SCO")}><img src="/sco-logo.jpeg" alt={t("Astaanta SCO")}/><span className="brand-wordmark"><span className="brand-name" lang="en">Somali Charity Organization</span><small className="brand-arabic" lang="ar" dir="rtl">منظمة الصومال الخيرية</small></span></a>
   <SiteNavigation open={open} currentPath={currentPath} onNavigate={()=>setOpen(false)} mobileTools={themeControl}/>
   <div className="header-actions">
    <a className="header-sponsorship" href="/kafaala-qaadka"

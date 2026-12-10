@@ -75,3 +75,7 @@ Use Qatar Charity's domestic homepage at /en/qa as the interaction benchmark. Le
 ## Grouped site navigation
 
 Use grouped, localized dropdowns for About, Initiatives and Programs, Relief Campaigns, Sadaqah, Sponsorship and Projects. Sadaqah groups Immediate Needs separately from Sadaqah and Kaffarat. Make destinations actionable on desktop and mobile. Use SCO pages, programs and contact channels. When SCO has not published a dedicated giving or sponsorship program, open an inquiry labeled with the selected topic.
+
+## Homepage photo cards and campaign motion
+
+Fill the homepage campaign, Donation Fields and news card image areas edge to edge. Keep real SCO source photographs or previously attributed illustrative photographs, preserve the originals and provide responsive WebP variants with a 4096-pixel long-edge option. Current campaigns advance automatically and pause on interaction, with reduced-motion support. Show the final published impact figures directly, and link to the working Periodic Sadaqah flow when general email subscriptions are unavailable.
