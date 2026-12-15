@@ -1,5 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { Analytics } from "@vercel/analytics/react";
+import { isPublicProductionPage, publicPageviewOnly } from "./visitor-analytics.js";
 import { App } from "./App.jsx";
 import { PublishedContentProvider } from "./PublishedContent.jsx";
 import { SupporterPreferences } from "./SupporterPreferences.jsx";
@@ -18,5 +20,6 @@ createRoot(document.getElementById("root")).render(
     <LanguageProvider>
       {page === "/staff" ? <StaffPortal/> : page === "/supporter" ? <SupporterPreferences/> : <PublishedContentProvider><App/></PublishedContentProvider>}
     </LanguageProvider>
+    {isPublicProductionPage(window.location) && <Analytics mode="production" beforeSend={publicPageviewOnly}/>}
   </React.StrictMode>,
 );
