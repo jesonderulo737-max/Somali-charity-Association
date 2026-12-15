@@ -7,7 +7,7 @@ export const impactMetrics=[
  {id:'education-eid',value:education.figure,label:education.unit,scope:'Waxbarashada iyo taageerada Ciidda',href:'/hawlaha'},
  {id:'food',value:food.figure,label:food.unit,scope:'Quudinta qoysaska',href:'/hawlaha'},
  {id:'iftar',value:ramadan.figure,label:'qaybood oo cunto iyo afur ah',scope:'Lix goobood oo afur iyo biyo lagu qaybiyey.',href:'/wararka/ramadan-iftar'},
- {id:'graduates',value:'40',label:'arday oo qalin-jabisay',scope:'Qalin-jabinta 2025 iyo 2026',href:'/ardayda'}
+ {id:'graduates',value:'2,000+',label:'arday agoon ah oo qalin-jabisay',scope:'40 arday ayaa helay deeq waxbarasho.',href:'/ardayda'}
 ];
 export const impactNotes=[
  'Muddada labada tiro ee waxbarashada iyo quudinta weli lama qeexin; lama xaqiijin inay yihiin dad ama qoysas aan ku celcelis lahayn.',

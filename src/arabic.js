@@ -1,5 +1,8 @@
 // Initial public Arabic translations; untranslated legacy copy falls back to English.
 export const arabic = {
+  "arday agoon ah oo qalin-jabisay": "طالباً يتيماً تخرجوا",
+  "40 arday ayaa helay deeq waxbarasho.": "حصل 40 طالباً على منح دراسية.",
+  "arday helay deeq waxbarasho": "طلاب حصلوا على منح دراسية",
   'Dooro jadwalka sadaqada →': 'اختر جدول الصدقة ←',
  "Bishii hore":"الشهر السابق",
  "Bisha xigta":"الشهر التالي",

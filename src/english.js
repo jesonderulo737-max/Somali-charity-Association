@@ -1,5 +1,8 @@
 // English display copy. Somali source text stays in the relevant components and content files.
 export const english = {
+  "arday agoon ah oo qalin-jabisay": "Orphan students graduated",
+  "40 arday ayaa helay deeq waxbarasho.": "40 students received scholarships.",
+  "arday helay deeq waxbarasho": "Scholarship recipients",
   'Dooro jadwalka sadaqada →': 'Choose a Sadaqah schedule →',
   'Bishii hore': 'Previous month',
   'Bisha xigta': 'Next month',
